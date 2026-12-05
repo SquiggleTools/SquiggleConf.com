@@ -1,0 +1,112 @@
+---
+import { overviewDays } from "./data";
+---
+
+<div class="overview-cards">
+	{overviewDays.map((day) => (
+		<div class="overview-cards-day">
+			<h3 class="overview-cards-day-name">
+				{day.day} <span class="overview-cards-date">{day.date}</span>
+			</h3>
+			<ol class="overview-cards-events">
+				{day.events.map((event) => (
+					<li>
+						<a class="overview-cards-event" href={`#${event.entryId}`}>
+							<span class="overview-cards-time">{event.time}</span>
+							<span class="overview-cards-name">{event.name}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-cards {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	}
+
+	.overview-cards-day {
+		align-content: start;
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.overview-cards-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+	}
+
+	.overview-cards-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-cards-events {
+		display: grid;
+		gap: 0.6rem;
+		grid-auto-rows: 1fr;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-cards-day + .overview-cards-day .overview-cards-events {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.overview-cards-event {
+		align-content: start;
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-rail-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusMedium);
+		color: inherit;
+		display: grid;
+		gap: 0.2rem;
+		height: 100%;
+		padding: 0.65rem 0.8rem;
+		text-decoration: none;
+		transition: border-color var(--transitionNormal);
+	}
+
+	.overview-cards-event:hover,
+	.overview-cards-event:focus-visible {
+		border-color: var(--colorAccentMedium);
+	}
+
+	.overview-cards-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-cards-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-cards-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	@media not (--widthLarge) {
+		.overview-cards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-cards-day + .overview-cards-day .overview-cards-events {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

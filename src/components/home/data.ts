@@ -20,12 +20,10 @@ import timelineFish2 from "~/assets/design/timeline-fish-2.svg?raw";
 import timelineFish3 from "~/assets/design/timeline-fish-3.svg?raw";
 import timelineFish4 from "~/assets/design/timeline-fish-4.svg?raw";
 import timelineFish5 from "~/assets/design/timeline-fish-5.svg?raw";
-import { eventDate, eventDateEve } from "~/data/event";
 
 import type {
 	ExploreChoiceData,
 	LunchSpotData,
-	OverviewDayData,
 	TalkCardData,
 	VenueData,
 	VenueId,
@@ -154,34 +152,6 @@ export const exploreChoices = [
 		title: "Rest Up",
 	},
 ] satisfies readonly ExploreChoiceData[];
-
-export const overviewDays = [
-	{
-		date: eventDateEve,
-		day: "Thursday",
-		events: [{ entryId: "launch-party", name: "Launch Party", time: "6-9pm" }],
-	},
-	{
-		date: eventDate,
-		day: "Friday",
-		events: [
-			{ entryId: "fun-run", name: "Fun Run", time: "7am" },
-			{
-				entryId: "simons-imax-theater",
-				name: "Talks in an IMAX Theater",
-				time: "9am-3:30pm",
-			},
-			{ entryId: "lunch", name: "Lunch", time: "12pm" },
-			{ entryId: "explore-boston", name: "Explore Boston", time: "3:30pm" },
-			{
-				entryId: "live-podcast-recording",
-				name: "Technical Conversations",
-				time: "6-7:30pm",
-			},
-			{ entryId: "after-party", name: "After Party", time: "7:30pm" },
-		],
-	},
-] satisfies readonly OverviewDayData[];
 
 export const venues = {
 	aquarium: {

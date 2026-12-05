@@ -42,8 +42,13 @@ export interface OverviewDayData {
 }
 
 export interface OverviewEventData {
+	alt: string;
+	endHour: number;
 	entryId: TimelineEntryId;
+	image: ImageMetadata;
+	location: string;
 	name: string;
+	startHour: number;
 	time: string;
 }
 

@@ -1,36 +1,183 @@
 ---
-import { overviewDays } from "./data";
+import OverviewAgenda from "./overview/OverviewAgenda.astro";
+import OverviewBento from "./overview/OverviewBento.astro";
+import OverviewBoardingPass from "./overview/OverviewBoardingPass.astro";
+import OverviewCards from "./overview/OverviewCards.astro";
+import OverviewChips from "./overview/OverviewChips.astro";
+import OverviewDayTabs from "./overview/OverviewDayTabs.astro";
+import OverviewEditorial from "./overview/OverviewEditorial.astro";
+import OverviewGantt from "./overview/OverviewGantt.astro";
+import OverviewPhotoCards from "./overview/OverviewPhotoCards.astro";
+import OverviewPolaroids from "./overview/OverviewPolaroids.astro";
+import OverviewRail from "./overview/OverviewRail.astro";
+import OverviewStepper from "./overview/OverviewStepper.astro";
+import OverviewSunArc from "./overview/OverviewSunArc.astro";
+import OverviewTerminal from "./overview/OverviewTerminal.astro";
+import OverviewTicker from "./overview/OverviewTicker.astro";
+import OverviewTickets from "./overview/OverviewTickets.astro";
+import OverviewTimeOfDay from "./overview/OverviewTimeOfDay.astro";
+import OverviewTransit from "./overview/OverviewTransit.astro";
+import OverviewVenues from "./overview/OverviewVenues.astro";
+import OverviewVerticalTimeline from "./overview/OverviewVerticalTimeline.astro";
+
+const explorations = [
+	{
+		component: OverviewCards,
+		description: "A card per event, split by day.",
+		name: "Card grid",
+	},
+	{
+		component: OverviewAgenda,
+		description: "Rows of time, event, and location under each day.",
+		name: "Agenda table",
+	},
+	{
+		component: OverviewChips,
+		description: "Wrapping pills that read like a sentence.",
+		name: "Pill chips",
+	},
+	{
+		component: OverviewRail,
+		description: "Dots on a line with labels above and below.",
+		name: "Horizontal rail",
+	},
+	{
+		component: OverviewGantt,
+		description: "Bars placed on a 6am to 10pm axis.",
+		name: "Hour scale",
+	},
+	{
+		component: OverviewTransit,
+		description: "A subway line where each venue is a station.",
+		name: "Transit map",
+	},
+	{
+		component: OverviewTickets,
+		description: "Perforated tickets with the time on the stub.",
+		name: "Ticket stubs",
+	},
+	{
+		component: OverviewPhotoCards,
+		description: "Cards topped with a photo of each event.",
+		name: "Photo cards",
+	},
+	{
+		component: OverviewBento,
+		description: "Mixed-size photo tiles with the talks largest.",
+		name: "Bento grid",
+	},
+	{
+		component: OverviewEditorial,
+		description: "Oversized times in a magazine-style list.",
+		name: "Editorial type",
+	},
+	{
+		component: OverviewDayTabs,
+		description: "Tabs to switch between Thursday and Friday.",
+		name: "Day tabs",
+	},
+	{
+		component: OverviewSunArc,
+		description: "Events placed along the arc of the day.",
+		name: "Sun arc",
+	},
+	{
+		component: OverviewTimeOfDay,
+		description: "Morning, afternoon, and evening columns.",
+		name: "Time of day",
+	},
+	{
+		component: OverviewVenues,
+		description: "Events grouped under the place they happen.",
+		name: "By venue",
+	},
+	{
+		component: OverviewStepper,
+		description: "Numbered steps joined by a progress line.",
+		name: "Stepper",
+	},
+	{
+		component: OverviewTicker,
+		description: "A slow scrolling ticker of the whole schedule.",
+		name: "Ticker",
+	},
+	{
+		component: OverviewPolaroids,
+		description: "Tilted instant photos with handwritten captions.",
+		name: "Polaroids",
+	},
+	{
+		component: OverviewBoardingPass,
+		description: "The schedule as a travel itinerary.",
+		name: "Boarding pass",
+	},
+	{
+		component: OverviewVerticalTimeline,
+		description: "A compact two-column timeline per day.",
+		name: "Vertical timeline",
+	},
+	{
+		component: OverviewTerminal,
+		description: "A CLI printout of the schedule with links.",
+		name: "Terminal",
+	},
+];
 ---
 
-<section aria-labelledby="overview" class="schedule-overview">
+<section
+	aria-labelledby="overview"
+	class="schedule-overview"
+	data-overview-gallery
+>
 	<h2 class="schedule-overview-label" id="overview">
 		Overview
 	</h2>
-	<div class="schedule-overview-days">
-		{overviewDays.map((day) => (
-			<div class="schedule-overview-day">
-				<h3 class="schedule-overview-day-name">
-					{day.day} <span class="schedule-overview-date">{day.date}</span>
-				</h3>
-				<ol class="schedule-overview-events">
-					{day.events.map((event) => (
-						<li>
-							<a class="schedule-overview-event" href={`#${event.entryId}`}>
-								<span class="schedule-overview-time">{event.time}</span>
-								<span class="schedule-overview-name">{event.name}</span>
-							</a>
-						</li>
-					))}
-				</ol>
-			</div>
-		))}
+	<div class="schedule-overview-switcher">
+		<button
+			aria-label="Previous exploration"
+			class="schedule-overview-step"
+			data-overview-step="-1"
+			type="button"
+		>
+			<svg aria-hidden="true" viewBox="0 0 12 12">
+				<path d="M8 1.5 3.5 6 8 10.5"></path>
+			</svg>
+		</button>
+		<p aria-live="polite" class="schedule-overview-status">
+			<span data-overview-number>1</span> / {explorations.length}:{" "}
+			<strong data-overview-name>{explorations[0]?.name}</strong>
+			<span class="schedule-overview-description" data-overview-description>
+				{explorations[0]?.description}
+			</span>
+		</p>
+		<button
+			aria-label="Next exploration"
+			class="schedule-overview-step"
+			data-overview-step="1"
+			type="button"
+		>
+			<svg aria-hidden="true" viewBox="0 0 12 12">
+				<path d="M4 1.5 8.5 6 4 10.5"></path>
+			</svg>
+		</button>
 	</div>
+	{explorations.map(({ component: Exploration, description, name }, index) => (
+		<div
+			class="schedule-overview-exploration"
+			data-description={description}
+			data-name={name}
+			data-overview-exploration
+			hidden={index !== 0}
+		>
+			<Exploration />
+		</div>
+	))}
 </section>
 
 <style>
 	.schedule-overview {
 		display: grid;
-		gap: 1.5rem;
+		gap: 1.25rem;
 		margin: 0 auto 3rem;
 		max-width: var(--sizeContentAreaWide);
 		padding: 0 1rem;
@@ -60,90 +207,143 @@ import { overviewDays } from "./data";
 		height: 1px;
 	}
 
-	.schedule-overview-days {
-		display: grid;
-		gap: 1.25rem;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	.schedule-overview-switcher {
+		align-items: center;
+		display: flex;
+		gap: 0.75rem;
+		justify-content: center;
 	}
 
-	.schedule-overview-day {
-		align-content: start;
-		display: grid;
-		gap: 0.6rem;
-	}
-
-	.schedule-overview-day-name {
-		color: var(--colorHeading);
-		font-family: var(--fontFamilyHeading);
-		font-size: var(--fontSizeSmall);
-		font-weight: var(--fontWeightBold);
-		margin: 0;
-	}
-
-	.schedule-overview-date {
+	.schedule-overview-status {
 		color: var(--colorMuted);
-		font-weight: var(--fontWeightMedium);
-	}
-
-	.schedule-overview-events {
-		display: grid;
-		gap: 0.6rem;
-		grid-auto-rows: 1fr;
-		list-style: none;
+		font-size: var(--fontSizeSmaller);
 		margin: 0;
-		padding: 0;
+		text-align: center;
 	}
 
-	.schedule-overview-day + .schedule-overview-day .schedule-overview-events {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	.schedule-overview-status strong {
+		color: var(--colorHeading);
 	}
 
-	.schedule-overview-event {
-		align-content: start;
-		backdrop-filter: var(--backdropFrosted);
+	.schedule-overview-description {
+		display: block;
+		font-size: var(--fontSizeCaption);
+	}
+
+	.schedule-overview-step {
+		appearance: none;
 		background: var(--timeline-rail-background);
 		border: 1px solid var(--timeline-rail-border-color);
-		border-radius: var(--radiusMedium);
-		color: inherit;
+		border-radius: var(--radiusPill);
+		color: var(--colorHeading);
+		cursor: pointer;
 		display: grid;
-		gap: 0.2rem;
-		height: 100%;
-		padding: 0.65rem 0.8rem;
-		text-decoration: none;
-		transition: border-color var(--transitionNormal);
+		height: 2rem;
+		margin: 0;
+		padding: 0;
+		place-items: center;
+		width: 2rem;
 	}
 
-	.schedule-overview-event:hover,
-	.schedule-overview-event:focus-visible {
+	.schedule-overview-step:hover {
 		border-color: var(--colorAccentMedium);
 	}
 
-	.schedule-overview-event:focus-visible {
+	.schedule-overview-step:focus-visible {
 		outline: 2px solid var(--colorAccentMedium);
 		outline-offset: 2px;
 	}
 
-	.schedule-overview-time {
-		color: var(--colorMuted);
-		font-size: var(--fontSizeCaption);
-		font-weight: var(--fontWeightBold);
+	.schedule-overview-step svg {
+		fill: none;
+		height: 0.75rem;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.75;
+		width: 0.75rem;
 	}
 
-	.schedule-overview-name {
-		color: var(--colorHeading);
-		font-family: var(--fontFamilyHeading);
-		font-size: var(--fontSizeSmaller);
-		font-weight: var(--fontWeightBold);
-		line-height: 1.2;
-	}
-
-	@media not (--widthLarge) {
-		.schedule-overview-days {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.schedule-overview-day + .schedule-overview-day .schedule-overview-events {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	.schedule-overview-exploration[hidden] {
+		display: none;
 	}
 </style>
+
+<script>
+	for (const gallery of document.querySelectorAll<HTMLElement>(
+		"[data-overview-gallery]",
+	)) {
+		const explorations = [
+			...gallery.querySelectorAll<HTMLElement>("[data-overview-exploration]"),
+		];
+		const number = gallery.querySelector("[data-overview-number]");
+		const name = gallery.querySelector("[data-overview-name]");
+		const description = gallery.querySelector("[data-overview-description]");
+		let activeIndex = 0;
+
+		const show = (index: number) => {
+			activeIndex = (index + explorations.length) % explorations.length;
+			for (const [explorationIndex, exploration] of explorations.entries()) {
+				exploration.hidden = explorationIndex !== activeIndex;
+			}
+
+			const active = explorations.at(activeIndex);
+			if (number) {
+				number.textContent = `${activeIndex + 1}`;
+			}
+			if (name) {
+				name.textContent = active?.dataset.name ?? "";
+			}
+			if (description) {
+				description.textContent = active?.dataset.description ?? "";
+			}
+
+			const url = new URL(window.location.href);
+			url.searchParams.set("overview", `${activeIndex + 1}`);
+			window.history.replaceState(window.history.state, "", url);
+		};
+
+		const requested = Number(
+			new URLSearchParams(window.location.search).get("overview"),
+		);
+		if (requested >= 1 && requested <= explorations.length) {
+			show(requested - 1);
+		}
+
+		for (const button of gallery.querySelectorAll<HTMLButtonElement>(
+			"[data-overview-step]",
+		)) {
+			button.addEventListener("click", () => {
+				show(activeIndex + Number(button.dataset.overviewStep));
+			});
+		}
+
+		document.addEventListener("keydown", (event) => {
+			if (
+				(event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+				event.altKey ||
+				event.ctrlKey ||
+				event.metaKey ||
+				event.shiftKey ||
+				event.defaultPrevented
+			) {
+				return;
+			}
+
+			const focused = document.activeElement;
+			if (focused && focused !== document.body && !gallery.contains(focused)) {
+				return;
+			}
+
+			if (
+				focused instanceof HTMLElement &&
+				focused.closest("[role=tablist], [data-overview-own-keys]")
+			) {
+				return;
+			}
+
+			event.preventDefault();
+			show(activeIndex + (event.key === "ArrowLeft" ? -1 : 1));
+		});
+	}
+</script>
