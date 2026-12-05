@@ -1,7 +1,307 @@
 ---
 import { overviewDays } from "./data";
+
+type Period = "afternoon" | "evening" | "morning" | "night";
+
+const periodLabels: Record<Period, string> = {
+	afternoon: "Afternoon",
+	evening: "Evening",
+	morning: "Morning",
+	night: "Night",
+};
+
+const periodOf = (hour: number, isEve: boolean): Period => {
+	if (isEve) {
+		return "night";
+	}
+	if (hour < 12) {
+		return "morning";
+	}
+	return hour < 17 ? "afternoon" : "evening";
+};
+
+const days = overviewDays.map((day, dayIndex) => {
+	const periods: { events: (typeof day.events)[number][]; period: Period }[] =
+		[];
+	for (const event of day.events) {
+		const period = periodOf(
+			event.startHour,
+			dayIndex === 0 && overviewDays.length > 1,
+		);
+		const existing = periods.find((entry) => entry.period === period);
+		if (existing) {
+			existing.events.push(event);
+		} else {
+			periods.push({ events: [event], period });
+		}
+	}
+	return { ...day, periods };
+});
 ---
 
-<p class="overview-timeofday-stub">
-	Time of day: {overviewDays.length} days to explore.
-</p>
+<div class="overview-time-of-day">
+	{days.map((day) => (
+		<div
+			class="overview-time-of-day-day"
+			style={`--time-of-day-columns: ${day.periods.length}`}
+		>
+			<h3 class="overview-time-of-day-name">
+				{day.day} <span class="overview-time-of-day-date">{day.date}</span>
+			</h3>
+			<div class="overview-time-of-day-periods">
+				{day.periods.map(({ events, period }) => (
+					<section
+						class:list={[
+							"overview-time-of-day-period",
+							`overview-time-of-day-${period}`,
+						]}
+					>
+						<h4 class="overview-time-of-day-label">
+							<span aria-hidden="true" class="overview-time-of-day-icon">
+								{period === "night" && (
+									<svg viewBox="0 0 24 24">
+										<path d="M15.5 4.5a7.5 7.5 0 1 0 5 11.6 6 6 0 0 1-5-11.6Z" />
+										<path d="M6 3.5v3M4.5 5h3M8.5 9.5v2M7.5 10.5h2" />
+									</svg>
+								)}
+								{period === "morning" && (
+									<svg viewBox="0 0 24 24">
+										<path d="M6.5 16a5.5 5.5 0 0 1 11 0" />
+										<path d="M2.5 19.5h19M12 5v2.5M4.6 9.1l1.8 1.8M19.4 9.1l-1.8 1.8M2.5 16h1.5M20 16h1.5" />
+									</svg>
+								)}
+								{period === "afternoon" && (
+									<svg viewBox="0 0 24 24">
+										<circle cx="12" cy="12" r="4.5" />
+										<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+									</svg>
+								)}
+								{period === "evening" && (
+									<svg viewBox="0 0 24 24">
+										<path d="M7 15a5 5 0 0 1 10 0" />
+										<path d="M2.5 15h19M5.5 18.5h13M9 21.5h6M18.5 4v2.5M17.25 5.25h2.5M13 6.5v1.5M12.25 7.25h1.5" />
+									</svg>
+								)}
+							</span>
+							{periodLabels[period]}
+						</h4>
+						<ol class="overview-time-of-day-events">
+							{events.map((event) => (
+								<li>
+									<a
+										class="overview-time-of-day-event"
+										href={`#${event.entryId}`}
+									>
+										<span class="overview-time-of-day-time">{event.time}</span>
+										<span class="overview-time-of-day-event-name">
+											{event.name}
+										</span>
+										<span class="overview-time-of-day-location">
+											{event.location}
+										</span>
+									</a>
+								</li>
+							))}
+						</ol>
+					</section>
+				))}
+			</div>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-time-of-day {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	}
+
+	.overview-time-of-day-day {
+		align-content: start;
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.overview-time-of-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+	}
+
+	.overview-time-of-day-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-time-of-day-periods {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(var(--time-of-day-columns), minmax(0, 1fr));
+	}
+
+	.overview-time-of-day-period {
+		--time-of-day-tint: var(--colorBlue2);
+		--time-of-day-ink: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarkness)
+		);
+
+		align-content: start;
+		backdrop-filter: var(--backdropFrosted);
+		background:
+			linear-gradient(
+				to bottom,
+				rgb(from var(--time-of-day-tint) r g b / 22%),
+				transparent 75%
+			),
+			var(--timeline-rail-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusMedium);
+		display: grid;
+		gap: 0.6rem;
+		height: 100%;
+		padding: 0.75rem 0.85rem 0.85rem;
+	}
+
+	.overview-time-of-day-night {
+		--time-of-day-tint: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorViolet) var(--themeDarkness)
+		);
+		--time-of-day-ink: color-mix(
+			in srgb,
+			var(--colorBlue4),
+			var(--colorBlue1) var(--themeDarkness)
+		);
+	}
+
+	.overview-time-of-day-morning {
+		--time-of-day-tint: var(--colorSunrise);
+		--time-of-day-ink: color-mix(
+			in srgb,
+			var(--colorTerminalOrange),
+			var(--colorSunrise) var(--themeDarkness)
+		);
+	}
+
+	.overview-time-of-day-evening {
+		--time-of-day-tint: var(--colorViolet);
+		--time-of-day-ink: color-mix(
+			in srgb,
+			var(--colorViolet),
+			var(--colorWhiteIsh) calc(var(--themeDarkness) * 0.35)
+		);
+	}
+
+	.overview-time-of-day-label {
+		align-items: center;
+		color: var(--colorHeading);
+		display: flex;
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		gap: 0.5rem;
+		letter-spacing: 0.08em;
+		margin: 0;
+		text-transform: uppercase;
+	}
+
+	.overview-time-of-day-icon {
+		background: rgb(from var(--time-of-day-tint) r g b / 22%);
+		border-radius: var(--radiusPill);
+		color: var(--time-of-day-ink);
+		display: grid;
+		flex: none;
+		height: 2rem;
+		place-items: center;
+		width: 2rem;
+	}
+
+	.overview-time-of-day-icon svg {
+		fill: none;
+		height: 1.25rem;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.75;
+		width: 1.25rem;
+	}
+
+	.overview-time-of-day-events {
+		display: grid;
+		gap: 0.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-time-of-day-event {
+		border-left: 2px solid rgb(from var(--time-of-day-tint) r g b / 55%);
+		border-radius: 0 var(--radiusSmall) var(--radiusSmall) 0;
+		color: inherit;
+		display: grid;
+		gap: 0.05rem;
+		padding: 0.3rem 0.5rem;
+		text-decoration: none;
+		transition:
+			background-color var(--transitionNormal),
+			border-color var(--transitionNormal);
+	}
+
+	.overview-time-of-day-event:hover,
+	.overview-time-of-day-event:focus-visible {
+		background: rgb(from var(--time-of-day-tint) r g b / 12%);
+		border-left-color: var(--time-of-day-ink);
+	}
+
+	.overview-time-of-day-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-time-of-day-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-time-of-day-event-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-time-of-day-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+	}
+
+	@media not (--widthLarge) {
+		.overview-time-of-day {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-time-of-day-periods {
+			gap: 0.6rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-time-of-day-period {
+			column-gap: 0.75rem;
+			grid-template-columns: 6.25rem minmax(0, 1fr);
+		}
+
+		.overview-time-of-day-label {
+			align-items: start;
+			flex-direction: column;
+			gap: 0.35rem;
+		}
+	}
+</style>

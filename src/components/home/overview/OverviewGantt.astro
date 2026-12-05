@@ -1,7 +1,334 @@
 ---
 import { overviewDays } from "./data";
+
+const firstHour = 6;
+const lastHour = 22;
+const totalHours = lastHour - firstHour;
+const shortHours = 2.5;
+const labelHours = 2;
+
+const formatHour = (hour: number) =>
+	hour === 12 ? "12pm" : hour < 12 ? `${hour}am` : `${hour - 12}pm`;
+
+const axisHours = Array.from(
+	{ length: totalHours / 2 + 1 },
+	(_, index) => firstHour + index * 2,
+);
+
+const days = overviewDays.map((day) => {
+	const laneEnds: number[] = [];
+	const events = day.events.map((event) => {
+		const duration = event.endHour - event.startHour;
+		const freeLane = laneEnds.findIndex((end) => end <= event.startHour);
+		const lane = freeLane === -1 ? laneEnds.length : freeLane;
+		laneEnds[lane] = event.endHour + (duration < shortHours ? labelHours : 0);
+
+		return {
+			...event,
+			lane,
+			left: ((event.startHour - firstHour) / totalHours) * 100,
+			width: (duration / totalHours) * 100,
+		};
+	});
+
+	return { ...day, events, lanes: laneEnds.length };
+});
+
+const columns = days.map((day) => `minmax(0, ${day.lanes}fr)`).join(" ");
 ---
 
-<p class="overview-gantt-stub">
-	Hour scale: {overviewDays.length} days to explore.
-</p>
+<div class="overview-hours">
+	<div
+		class="overview-hours-chart"
+		style={`--overview-hours-columns: ${columns}`}
+	>
+		<div aria-hidden="true" class="overview-hours-axis">
+			{axisHours.map((hour) => (
+				<span
+					class="overview-hours-tick"
+					style={`--overview-hours-at: ${((hour - firstHour) / totalHours) * 100}%`}
+				>
+					{formatHour(hour)}
+				</span>
+			))}
+		</div>
+		{days.map((day, index) => (
+			<>
+				<h3
+					class="overview-hours-day"
+					style={`--overview-hours-column: ${index + 2}`}
+				>
+					{day.day} <span class="overview-hours-date">{day.date}</span>
+				</h3>
+				<ol
+					class="overview-hours-track"
+					style={`--overview-hours-column: ${index + 2}; --overview-hours-lanes: ${day.lanes}`}
+				>
+					{day.events.map((event) => (
+						<li
+							class="overview-hours-item"
+							style={`--overview-hours-lane: ${event.lane}; --overview-hours-left: ${event.left}%; --overview-hours-width: ${event.width}%`}
+						>
+							<a class="overview-hours-event" href={`#${event.entryId}`}>
+								<span class="overview-hours-time">{event.time}</span>
+								<span class="overview-hours-name">{event.name}</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</>
+		))}
+	</div>
+</div>
+
+<style>
+	.overview-hours {
+		--overview-hours-lane-height: 2.85rem;
+		--overview-hours-lane-gap: 0.35rem;
+		--overview-hours-line: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue4) r g b / 14%),
+			rgb(from var(--colorBlue1) r g b / 16%) var(--themeDarkness)
+		);
+
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+
+	.overview-hours-chart {
+		align-items: center;
+		gap: 0.6rem 1rem;
+		display: grid;
+		grid-template-columns: 8.5rem minmax(0, 1fr);
+		padding-bottom: 0.25rem;
+		position: relative;
+	}
+
+	.overview-hours-axis {
+		grid-column: 2;
+		height: 1.25rem;
+		position: relative;
+	}
+
+	.overview-hours-tick {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		left: var(--overview-hours-at);
+		position: absolute;
+		top: 0;
+		transform: translateX(-50%);
+		white-space: nowrap;
+	}
+
+	.overview-hours-tick:first-child {
+		transform: none;
+	}
+
+	.overview-hours-tick:last-child {
+		transform: translateX(-100%);
+	}
+
+	.overview-hours-track::before {
+		background:
+			repeating-linear-gradient(
+				to right,
+				var(--overview-hours-line) 0 1px,
+				transparent 1px 6.25%
+			),
+			linear-gradient(
+				to right,
+				transparent 75%,
+				color-mix(
+						in srgb,
+						rgb(from var(--colorBlue3) r g b / 8%),
+						rgb(from var(--colorBlue5) r g b / 35%) var(--themeDarkness)
+					)
+					75%
+			);
+		border-inline-end: 1px solid var(--overview-hours-line);
+		content: "";
+		inset: -0.3rem 0;
+		position: absolute;
+	}
+
+	.overview-hours-day {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		grid-column: 1;
+		line-height: 1.2;
+		margin: 0;
+	}
+
+	.overview-hours-date {
+		color: var(--colorMuted);
+		display: block;
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-hours-track {
+		grid-column: 2;
+		height: calc(
+			var(--overview-hours-lanes) * var(--overview-hours-lane-height) +
+				(var(--overview-hours-lanes) - 1) * var(--overview-hours-lane-gap)
+		);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		position: relative;
+	}
+
+	.overview-hours-item {
+		height: var(--overview-hours-lane-height);
+		left: var(--overview-hours-left);
+		position: absolute;
+		top: calc(
+			var(--overview-hours-lane) *
+				(var(--overview-hours-lane-height) + var(--overview-hours-lane-gap))
+		);
+		width: var(--overview-hours-width);
+	}
+
+	.overview-hours-event {
+		align-content: center;
+		background: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue3) r g b / 16%),
+			rgb(from var(--colorBlue2) r g b / 20%) var(--themeDarkness)
+		);
+		border-inline-start: 3px solid var(--colorAccentMedium);
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		height: 100%;
+		padding-inline: 0.5rem;
+		text-decoration: none;
+		transition: background-color var(--transitionNormal);
+		white-space: nowrap;
+	}
+
+	.overview-hours-event:hover,
+	.overview-hours-event:focus-visible {
+		background: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue3) r g b / 30%),
+			rgb(from var(--colorBlue2) r g b / 36%) var(--themeDarkness)
+		);
+	}
+
+	.overview-hours-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-hours-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-hours-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.25;
+	}
+
+	@media not (--widthLarge) {
+		.overview-hours {
+			--overview-hours-length: 30rem;
+			--overview-hours-lane-gap: 0.3rem;
+		}
+
+		.overview-hours-chart {
+			align-items: end;
+			gap: 0.75rem 0.5rem;
+			grid-template-columns: 2.75rem var(--overview-hours-columns);
+		}
+
+		.overview-hours-axis {
+			grid-column: 1;
+			grid-row: 2;
+			height: var(--overview-hours-length);
+		}
+
+		.overview-hours-tick {
+			left: auto;
+			right: 0;
+			top: var(--overview-hours-at);
+			transform: translateY(-50%);
+		}
+
+		.overview-hours-tick:first-child {
+			transform: none;
+		}
+
+		.overview-hours-tick:last-child {
+			transform: translateY(-100%);
+		}
+
+		.overview-hours-day {
+			grid-column: var(--overview-hours-column);
+			grid-row: 1;
+		}
+
+		.overview-hours-track {
+			grid-column: var(--overview-hours-column);
+			grid-row: 2;
+			height: var(--overview-hours-length);
+		}
+
+		.overview-hours-track::before {
+			background:
+				repeating-linear-gradient(
+					to bottom,
+					var(--overview-hours-line) 0 1px,
+					transparent 1px 6.25%
+				),
+				linear-gradient(
+					to bottom,
+					transparent 75%,
+					color-mix(
+							in srgb,
+							rgb(from var(--colorBlue3) r g b / 8%),
+							rgb(from var(--colorBlue5) r g b / 35%) var(--themeDarkness)
+						)
+						75%
+				);
+			border-block-end: 1px solid var(--overview-hours-line);
+			border-inline-end: none;
+			inset: 0 -0.25rem;
+		}
+
+		.overview-hours-item {
+			--overview-hours-lane-width: calc(
+				(
+						100% - (var(--overview-hours-lanes) - 1) *
+							var(--overview-hours-lane-gap)
+					) /
+					var(--overview-hours-lanes)
+			);
+
+			height: var(--overview-hours-width);
+			left: calc(
+				var(--overview-hours-lane) *
+					(var(--overview-hours-lane-width) + var(--overview-hours-lane-gap))
+			);
+			top: var(--overview-hours-left);
+			width: var(--overview-hours-lane-width);
+		}
+
+		.overview-hours-event {
+			align-content: start;
+			border-block-start: 3px solid var(--colorAccentMedium);
+			border-inline-start: none;
+			padding: 0.3rem 0.4rem;
+			white-space: normal;
+		}
+	}
+</style>

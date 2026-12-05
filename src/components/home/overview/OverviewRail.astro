@@ -2,6 +2,258 @@
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-rail-stub">
-	Horizontal rail: {overviewDays.length} days to explore.
-</p>
+<div class="overview-rail">
+	{overviewDays.map((day) => (
+		<div
+			class="overview-rail-day"
+			style={`--overview-rail-count: ${day.events.length}`}
+		>
+			<h3 class="overview-rail-day-name">
+				{day.day} <span class="overview-rail-date">{day.date}</span>
+			</h3>
+			<ol class="overview-rail-events">
+				{day.events.map((event) => (
+					<li class="overview-rail-item">
+						<a class="overview-rail-event" href={`#${event.entryId}`}>
+							<span aria-hidden="true" class="overview-rail-dot" />
+							<span class="overview-rail-label">
+								<span class="overview-rail-time">{event.time}</span>
+								<span class="overview-rail-name">{event.name}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-rail {
+		--overview-rail-label-space: 3.25rem;
+		--overview-rail-line: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue3) r g b / 45%),
+			rgb(from var(--colorBlue2) r g b / 45%) var(--themeDarkness)
+		);
+
+		display: grid;
+		grid-template-columns: minmax(0, 2.2fr) minmax(0, 7fr);
+		padding-block: var(--overview-rail-label-space);
+		position: relative;
+	}
+
+	.overview-rail::before {
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--overview-rail-line) 1.5rem,
+			var(--overview-rail-line) calc(100% - 1.5rem),
+			transparent
+		);
+		content: "";
+		height: 2px;
+		inset-inline: 0;
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.overview-rail-day {
+		align-items: center;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		position: relative;
+	}
+
+	.overview-rail-day-name {
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-cap-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusPill);
+		color: var(--timeline-cap-color);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		margin: 0 0 0 1.25rem;
+		padding: 0.3rem 0.8rem;
+		white-space: nowrap;
+	}
+
+	.overview-rail-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-rail-events {
+		display: grid;
+		grid-template-columns: repeat(var(--overview-rail-count), minmax(0, 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-rail-item {
+		display: grid;
+		justify-items: center;
+		position: relative;
+	}
+
+	.overview-rail-event {
+		color: inherit;
+		display: grid;
+		justify-items: center;
+		text-decoration: none;
+	}
+
+	.overview-rail-dot {
+		background: var(--colorAccentMedium);
+		border: 3px solid
+			color-mix(
+				in srgb,
+				var(--colorWhite),
+				var(--colorBlue5) var(--themeDarkness)
+			);
+		border-radius: var(--radiusPill);
+		box-shadow: 0 0 0 1px var(--overview-rail-line);
+		height: 1rem;
+		transition: transform var(--transitionNormal);
+		width: 1rem;
+	}
+
+	.overview-rail-label {
+		display: grid;
+		gap: 0.1rem;
+		left: 50%;
+		max-width: 12rem;
+		position: absolute;
+		text-align: center;
+		transform: translateX(-50%);
+		width: max-content;
+	}
+
+	.overview-rail-item:nth-child(odd) .overview-rail-label {
+		bottom: calc(100% + 0.6rem);
+	}
+
+	.overview-rail-item:nth-child(even) .overview-rail-label {
+		top: calc(100% + 0.6rem);
+	}
+
+	.overview-rail-item::after {
+		background: var(--overview-rail-line);
+		content: "";
+		height: 0.45rem;
+		left: 50%;
+		position: absolute;
+		width: 1px;
+	}
+
+	.overview-rail-item:nth-child(odd)::after {
+		bottom: calc(100% + 0.1rem);
+	}
+
+	.overview-rail-item:nth-child(even)::after {
+		top: calc(100% + 0.1rem);
+	}
+
+	.overview-rail-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-rail-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-rail-event:hover .overview-rail-dot,
+	.overview-rail-event:focus-visible .overview-rail-dot {
+		transform: scale(1.3);
+	}
+
+	.overview-rail-event:hover .overview-rail-name {
+		color: var(--colorAccentMedium);
+	}
+
+	.overview-rail-event:focus-visible {
+		outline: none;
+	}
+
+	.overview-rail-event:focus-visible .overview-rail-label {
+		border-radius: var(--radiusSmall);
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 3px;
+	}
+
+	@media not (--widthLarge) {
+		.overview-rail {
+			gap: 1.25rem;
+			grid-template-columns: minmax(0, 1fr);
+			padding-block: 0;
+		}
+
+		.overview-rail::before {
+			display: none;
+		}
+
+		.overview-rail-day {
+			gap: 0.6rem;
+			grid-template-columns: minmax(0, 1fr);
+			place-items: start;
+		}
+
+		.overview-rail-day-name {
+			margin: 0;
+		}
+
+		.overview-rail-events {
+			gap: 0.85rem;
+			grid-template-columns: minmax(0, 1fr);
+			margin-inline-start: 0.85rem;
+			position: relative;
+		}
+
+		.overview-rail-events::before {
+			background: var(--overview-rail-line);
+			bottom: 0.5rem;
+			content: "";
+			left: 0.5rem;
+			position: absolute;
+			top: 0.5rem;
+			transform: translateX(-50%);
+			width: 2px;
+		}
+
+		.overview-rail-item {
+			justify-items: start;
+		}
+
+		.overview-rail-item::after {
+			display: none;
+		}
+
+		.overview-rail-event {
+			column-gap: 0.75rem;
+			grid-template-columns: auto minmax(0, 1fr);
+			place-items: center start;
+		}
+
+		.overview-rail-item .overview-rail-label {
+			align-items: baseline;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 0.5rem;
+			inset: auto;
+			max-width: none;
+			position: static;
+			text-align: start;
+			transform: none;
+			width: auto;
+		}
+	}
+</style>

@@ -2,6 +2,136 @@
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-agenda-stub">
-	Agenda table: {overviewDays.length} days to explore.
-</p>
+<div class="overview-agenda">
+	{overviewDays.map((day) => (
+		<div class="overview-agenda-day">
+			<h3 class="overview-agenda-heading">
+				<span class="overview-agenda-day-name">{day.day}</span>
+				<span class="overview-agenda-date">{day.date}</span>
+			</h3>
+			<ol class="overview-agenda-rows">
+				{day.events.map((event) => (
+					<li class="overview-agenda-row">
+						<a class="overview-agenda-link" href={`#${event.entryId}`}>
+							<span class="overview-agenda-time">{event.time}</span>
+							<span class="overview-agenda-name">{event.name}</span>
+							<span class="overview-agenda-location">{event.location}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-agenda {
+		display: grid;
+		gap: 1.5rem 2.5rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+
+	.overview-agenda-day {
+		align-content: start;
+		container-type: inline-size;
+		display: grid;
+	}
+
+	.overview-agenda-heading {
+		align-items: baseline;
+		border-bottom: 2px solid var(--colorAccentMedium);
+		display: flex;
+		gap: 0.6rem;
+		margin: 0;
+		padding-bottom: 0.4rem;
+	}
+
+	.overview-agenda-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.overview-agenda-date {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-agenda-rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-agenda-row {
+		border-bottom: 1px solid var(--timeline-rail-border-color);
+	}
+
+	.overview-agenda-link {
+		align-items: baseline;
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		column-gap: 1.25rem;
+		display: grid;
+		grid-template-columns: 6.25rem minmax(0, 1fr) auto;
+		padding: 0.45rem 0.5rem;
+		text-decoration: none;
+		transition: background-color var(--transitionNormal);
+	}
+
+	.overview-agenda-link:hover,
+	.overview-agenda-link:focus-visible {
+		background: var(--timeline-rail-background);
+	}
+
+	.overview-agenda-link:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 1px;
+	}
+
+	.overview-agenda-time {
+		color: var(--timeline-time-color);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-agenda-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.25;
+	}
+
+	.overview-agenda-link:hover .overview-agenda-name {
+		color: var(--colorAccentMedium);
+	}
+
+	.overview-agenda-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		text-align: end;
+	}
+
+	@container (width < 26rem) {
+		.overview-agenda-link {
+			grid-template-columns: 6.25rem minmax(0, 1fr);
+			row-gap: 0.1rem;
+		}
+
+		.overview-agenda-location {
+			grid-column: 2;
+			text-align: start;
+		}
+	}
+
+	@media not (--widthLarge) {
+		.overview-agenda {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

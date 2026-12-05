@@ -1,7 +1,548 @@
 ---
 import { overviewDays } from "./data";
+
+const [thursday, friday] = overviewDays;
+
+const dayStart = 6;
+const dayLength = 16;
+const width = 1000;
+const height = 300;
+const centerX = 500;
+const centerY = 262;
+const radiusX = 440;
+const radiusY = 215;
+
+const angleOf = (hour: number) => (Math.PI * (hour - dayStart)) / dayLength;
+
+const pointOn = (hour: number, extra = 0) => {
+	const angle = angleOf(hour);
+	return {
+		x: centerX - (radiusX + extra) * Math.cos(angle),
+		y: centerY - (radiusY + extra) * Math.sin(angle),
+	};
+};
+
+const round = (value: number) => Math.round(value * 100) / 100;
+
+const colorAt = (progress: number) =>
+	progress < 0.5
+		? `color-mix(in srgb, var(--sun-arc-dawn), var(--colorBlue2) ${round(progress * 200)}%)`
+		: `color-mix(in srgb, var(--colorBlue2), var(--colorViolet) ${round((progress - 0.5) * 200)}%)`;
+
+const segmentCount = 48;
+const segments = Array.from({ length: segmentCount }, (_, index) => {
+	const from = pointOn(dayStart + (dayLength * index) / segmentCount);
+	const to = pointOn(dayStart + (dayLength * (index + 1)) / segmentCount);
+	return {
+		color: colorAt((index + 0.5) / segmentCount),
+		path: `M${round(from.x)} ${round(from.y)} L${round(to.x)} ${round(to.y)}`,
+	};
+});
+
+const hourMarks = [
+	{ hour: 9, label: "9am" },
+	{ hour: 12, label: "Noon" },
+	{ hour: 15, label: "3pm" },
+	{ hour: 18, label: "6pm" },
+	{ hour: 21, label: "9pm" },
+].map((mark) => {
+	const inner = pointOn(mark.hour, -6);
+	const outer = pointOn(mark.hour, 6);
+	const text = pointOn(mark.hour, 24);
+	return {
+		...mark,
+		path: `M${round(inner.x)} ${round(inner.y)} L${round(outer.x)} ${round(outer.y)}`,
+		textX: round(text.x),
+		textY: round(text.y + 4),
+	};
+});
+
+const fridayStops = (friday?.events ?? []).map((event, index) => {
+	const angle = angleOf(event.startHour);
+	const point = pointOn(event.startHour);
+	const anchor = pointOn(event.startHour, -18);
+	return {
+		...event,
+		color: colorAt((event.startHour - dayStart) / dayLength),
+		number: index + 1,
+		style: [
+			`--sun-arc-left: ${round((anchor.x / width) * 100)}%`,
+			`--sun-arc-top: ${round((anchor.y / height) * 100)}%`,
+			`--sun-arc-dot-left: ${round((point.x / width) * 100)}%`,
+			`--sun-arc-dot-top: ${round((point.y / height) * 100)}%`,
+			`--sun-arc-ux: ${round(-Math.cos(angle))}`,
+			`--sun-arc-uy: ${round(-Math.sin(angle))}`,
+		].join("; "),
+		x: round(point.x),
+		y: round(point.y),
+	};
+});
+
+const arcPath = `M${centerX - radiusX} ${centerY} A${radiusX} ${radiusY} 0 0 1 ${centerX + radiusX} ${centerY}`;
+
+const thursdayEvent = thursday?.events[0];
+const miniAngle = angleOf(thursdayEvent?.startHour ?? 18);
+const miniDot = {
+	x: round(60 - 48 * Math.cos(miniAngle)),
+	y: round(58 - 48 * Math.sin(miniAngle)),
+};
 ---
 
-<p class="overview-sunarc-stub">
-	Sun arc: {overviewDays.length} days to explore.
-</p>
+<div class="overview-sun-arc">
+	{thursday && thursdayEvent && (
+		<div class="overview-sun-arc-eve">
+			<svg
+				aria-hidden="true"
+				class="overview-sun-arc-eve-art"
+				viewBox="0 0 120 66"
+			>
+				<path
+					class="overview-sun-arc-eve-path"
+					d="M12 58 A48 48 0 0 1 108 58"
+				/>
+				<line
+					class="overview-sun-arc-horizon"
+					x1="0"
+					x2="120"
+					y1="58"
+					y2="58"
+				/>
+				<circle
+					class="overview-sun-arc-dot"
+					cx={miniDot.x}
+					cy={miniDot.y}
+					r="5"
+					style={`fill: ${colorAt((thursdayEvent.startHour - dayStart) / dayLength)}`}
+				/>
+				<path
+					class="overview-sun-arc-moon"
+					d="M110 2 a8 8 0 1 0 8 11 a6 6 0 0 1 -8 -11 z"
+				/>
+			</svg>
+			<h3 class="overview-sun-arc-day">
+				{thursday.day}{" "}
+				<span class="overview-sun-arc-date">{thursday.date}</span>
+			</h3>
+			<p class="overview-sun-arc-eyebrow">The night before</p>
+			<a class="overview-sun-arc-eve-link" href={`#${thursdayEvent.entryId}`}>
+				<span class="overview-sun-arc-time">{thursdayEvent.time}</span>
+				<span class="overview-sun-arc-name">{thursdayEvent.name}</span>
+				<span class="overview-sun-arc-location">{thursdayEvent.location}</span>
+			</a>
+		</div>
+	)}
+	{friday && (
+		<div class="overview-sun-arc-main">
+			<div class="overview-sun-arc-sky">
+				<svg
+					aria-hidden="true"
+					class="overview-sun-arc-art"
+					viewBox={`0 0 ${width} ${height}`}
+				>
+					<path class="overview-sun-arc-fill" d={`${arcPath} Z`} />
+					<line
+						class="overview-sun-arc-horizon"
+						x1="12"
+						x2={width - 12}
+						y1={centerY}
+						y2={centerY}
+					/>
+					{segments.map((segment) => (
+						<path
+							class="overview-sun-arc-segment"
+							d={segment.path}
+							style={`stroke: ${segment.color}`}
+						/>
+					))}
+					<g class="overview-sun-arc-marks">
+						{hourMarks.map((mark) => (
+							<>
+								<path class="overview-sun-arc-tick" d={mark.path} />
+								<text
+									class="overview-sun-arc-hour"
+									text-anchor="middle"
+									x={mark.textX}
+									y={mark.textY}
+								>
+									{mark.label}
+								</text>
+							</>
+						))}
+					</g>
+					<g class="overview-sun-arc-sun">
+						<circle cx={centerX - radiusX} cy={centerY} r="13" />
+						{Array.from({ length: 7 }, (_, index) => {
+							const angle = (Math.PI * index) / 6;
+							const x = centerX - radiusX;
+							return (
+								<line
+									x1={round(x - 19 * Math.cos(angle))}
+									x2={round(x - 27 * Math.cos(angle))}
+									y1={round(centerY - 19 * Math.sin(angle))}
+									y2={round(centerY - 27 * Math.sin(angle))}
+								/>
+							);
+						})}
+					</g>
+					<path
+						class="overview-sun-arc-moon"
+						d={`M${centerX + radiusX - 2} ${centerY - 17} a15 15 0 1 0 15 20 a12 12 0 0 1 -15 -20 z`}
+					/>
+					{fridayStops.map((stop) => (
+						<circle
+							class="overview-sun-arc-dot"
+							cx={stop.x}
+							cy={stop.y}
+							r="8"
+							style={`fill: ${stop.color}`}
+						/>
+					))}
+				</svg>
+				<h3 class="overview-sun-arc-day overview-sun-arc-friday">
+					{friday.day} <span class="overview-sun-arc-date">{friday.date}</span>
+				</h3>
+				<ol class="overview-sun-arc-stops">
+					{fridayStops.map((stop) => (
+						<li class="overview-sun-arc-stop" style={stop.style}>
+							<a class="overview-sun-arc-label" href={`#${stop.entryId}`}>
+								<span class="overview-sun-arc-time">{stop.time}</span>
+								<span class="overview-sun-arc-name">{stop.name}</span>
+							</a>
+						</li>
+					))}
+				</ol>
+				<div aria-hidden="true" class="overview-sun-arc-numbers">
+					{fridayStops.map((stop) => (
+						<span class="overview-sun-arc-number" style={stop.style}>
+							{stop.number}
+						</span>
+					))}
+				</div>
+			</div>
+			<ol class="overview-sun-arc-list">
+				{fridayStops.map((stop) => (
+					<li>
+						<a class="overview-sun-arc-row" href={`#${stop.entryId}`}>
+							<span
+								aria-hidden="true"
+								class="overview-sun-arc-row-number"
+								style={`background: ${stop.color}`}
+							>
+								{stop.number}
+							</span>
+							<span class="overview-sun-arc-time">{stop.time}</span>
+							<span class="overview-sun-arc-name">{stop.name}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	)}
+</div>
+
+<style>
+	.overview-sun-arc {
+		--sun-arc-dawn: color-mix(
+			in srgb,
+			var(--colorSunrise),
+			var(--colorTerminalOrange) calc(45% - var(--themeDarkness) / 4)
+		);
+		--sun-arc-night: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue1) var(--themeDarkness)
+		);
+
+		align-items: end;
+		display: grid;
+		gap: 1.5rem;
+		grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+	}
+
+	.overview-sun-arc-eve {
+		border-right: 1px dashed var(--timeline-rail-border-color);
+		display: grid;
+		gap: 0.15rem;
+		padding: 0 1.25rem 0.75rem 0;
+	}
+
+	.overview-sun-arc-eve-art {
+		margin-bottom: 0.35rem;
+		overflow: visible;
+		width: 6.5rem;
+	}
+
+	.overview-sun-arc-eve-path {
+		fill: none;
+		stroke: var(--timeline-rail-border-color);
+		stroke-dasharray: 3 5;
+		stroke-linecap: round;
+		stroke-width: 2.5;
+	}
+
+	.overview-sun-arc-eyebrow {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-style: italic;
+		margin: 0 0 0.35rem;
+	}
+
+	.overview-sun-arc-eve-link {
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		gap: 0.1rem;
+		text-decoration: none;
+	}
+
+	.overview-sun-arc-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+	}
+
+	.overview-sun-arc-main {
+		max-width: 58rem;
+		width: 100%;
+	}
+
+	.overview-sun-arc-sky {
+		aspect-ratio: 1000 / 300;
+		position: relative;
+	}
+
+	.overview-sun-arc-art {
+		display: block;
+		height: 100%;
+		inset: 0;
+		overflow: visible;
+		position: absolute;
+		width: 100%;
+	}
+
+	.overview-sun-arc-fill {
+		fill: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue2) r g b / 7%),
+			rgb(from var(--colorBlue2) r g b / 5%) var(--themeDarkness)
+		);
+	}
+
+	.overview-sun-arc-horizon {
+		stroke: var(--timeline-rail-border-color);
+		stroke-linecap: round;
+		stroke-width: 1.5;
+	}
+
+	.overview-sun-arc-segment {
+		fill: none;
+		stroke-linecap: round;
+		stroke-width: 6;
+	}
+
+	.overview-sun-arc-tick {
+		stroke: var(--timeline-rail-border-color);
+		stroke-linecap: round;
+		stroke-width: 2;
+	}
+
+	.overview-sun-arc-hour {
+		fill: var(--colorMuted);
+		font-size: 15px;
+		font-weight: var(--fontWeightSemibold);
+	}
+
+	.overview-sun-arc-sun {
+		fill: var(--sun-arc-dawn);
+		stroke: var(--sun-arc-dawn);
+		stroke-linecap: round;
+		stroke-width: 3.5;
+	}
+
+	.overview-sun-arc-moon {
+		fill: color-mix(
+			in srgb,
+			var(--colorViolet),
+			var(--colorWhiteIsh) calc(var(--themeDarkness) * 0.6)
+		);
+	}
+
+	.overview-sun-arc-dot {
+		stroke: var(--colorBackground);
+		stroke-width: 3;
+	}
+
+	.overview-sun-arc-day {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+	}
+
+	.overview-sun-arc-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+		white-space: nowrap;
+	}
+
+	.overview-sun-arc-friday {
+		bottom: 17%;
+		left: 50%;
+		position: absolute;
+		text-align: center;
+		transform: translate(-50%, 0);
+		white-space: nowrap;
+	}
+
+	.overview-sun-arc-stops {
+		inset: 0;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		pointer-events: none;
+		position: absolute;
+	}
+
+	.overview-sun-arc-stop,
+	.overview-sun-arc-number {
+		left: var(--sun-arc-left);
+		position: absolute;
+		top: var(--sun-arc-top);
+		transform: translate(
+			calc(-50% - 50% * var(--sun-arc-ux)),
+			calc(-50% - 50% * var(--sun-arc-uy))
+		);
+	}
+
+	.overview-sun-arc-label {
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		gap: 0.05rem;
+		padding: 0.15rem 0.3rem;
+		pointer-events: auto;
+		text-align: center;
+		text-decoration: none;
+		transition: background-color var(--transitionNormal);
+		white-space: nowrap;
+	}
+
+	.overview-sun-arc-label:hover,
+	.overview-sun-arc-eve-link:hover .overview-sun-arc-name,
+	.overview-sun-arc-row:hover .overview-sun-arc-name {
+		text-decoration: underline;
+		text-decoration-color: var(--colorAccentMedium);
+		text-underline-offset: 0.2em;
+	}
+
+	.overview-sun-arc-label:focus-visible,
+	.overview-sun-arc-eve-link:focus-visible,
+	.overview-sun-arc-row:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-sun-arc-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-sun-arc-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-sun-arc-numbers,
+	.overview-sun-arc-list {
+		display: none;
+	}
+
+	@media not (--widthLarge) {
+		.overview-sun-arc {
+			gap: 1.25rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-sun-arc-eve {
+			align-items: center;
+			border-bottom: 1px dashed var(--timeline-rail-border-color);
+			border-right: none;
+			column-gap: 0.85rem;
+			grid-template-columns: auto minmax(0, 1fr);
+			padding: 0 0 1rem;
+		}
+
+		.overview-sun-arc-eve-art {
+			grid-row: span 3;
+			margin: 0;
+			width: 4.5rem;
+		}
+
+		.overview-sun-arc-eyebrow {
+			margin: 0;
+		}
+
+		.overview-sun-arc-eve-link {
+			grid-column: 2;
+		}
+
+		.overview-sun-arc-hour {
+			display: none;
+		}
+
+		.overview-sun-arc-friday {
+			bottom: 14%;
+			font-size: var(--fontSizeSmaller);
+		}
+
+		.overview-sun-arc-stops {
+			display: none;
+		}
+
+		.overview-sun-arc-numbers {
+			display: block;
+			inset: 0;
+			position: absolute;
+		}
+
+		.overview-sun-arc-number {
+			color: var(--colorHeading);
+			font-size: var(--fontSizeCaption);
+			font-weight: var(--fontWeightBold);
+		}
+
+		.overview-sun-arc-list {
+			display: grid;
+			gap: 0.4rem;
+			list-style: none;
+			margin: 0.75rem 0 0;
+			padding: 0;
+		}
+
+		.overview-sun-arc-row {
+			align-items: baseline;
+			border-radius: var(--radiusSmall);
+			color: inherit;
+			display: grid;
+			gap: 0.6rem;
+			grid-template-columns: 1.4rem 6.5rem minmax(0, 1fr);
+			text-decoration: none;
+		}
+
+		.overview-sun-arc-row-number {
+			align-self: center;
+			border-radius: var(--radiusPill);
+			color: var(--colorBlue5);
+			display: grid;
+			font-size: 0.75rem;
+			font-weight: var(--fontWeightBold);
+			height: 1.4rem;
+			place-items: center;
+			width: 1.4rem;
+		}
+	}
+</style>

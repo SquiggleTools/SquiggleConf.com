@@ -1,7 +1,208 @@
 ---
+import { Image } from "astro:assets";
+
 import { overviewDays } from "./data";
+
+const total = overviewDays.reduce((sum, day) => sum + day.events.length, 0);
 ---
 
-<p class="overview-photocards-stub">
-	Photo cards: {overviewDays.length} days to explore.
-</p>
+<div
+	class="overview-photo-cards"
+	style={`--overview-photo-cards-total: ${total}`}
+>
+	{overviewDays.map((day) => (
+		<div
+			class="overview-photo-cards-day"
+			style={`--overview-photo-cards-count: ${day.events.length}`}
+		>
+			<h3 class="overview-photo-cards-day-name">
+				{day.day} <span class="overview-photo-cards-date">{day.date}</span>
+			</h3>
+			<ol class="overview-photo-cards-list">
+				{day.events.map((event) => (
+					<li class="overview-photo-cards-item">
+						<a class="overview-photo-cards-card" href={`#${event.entryId}`}>
+							<span class="overview-photo-cards-frame">
+								<Image
+									alt=""
+									class="overview-photo-cards-image"
+									sizes="(min-width: 900px) 10rem, 11rem"
+									src={event.image}
+									widths={[240, 360, 480]}
+								/>
+							</span>
+							<span class="overview-photo-cards-text">
+								<span class="overview-photo-cards-time">{event.time}</span>
+								<span class="overview-photo-cards-name">{event.name}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-photo-cards {
+		--overview-photo-cards-gap: 0.7rem;
+
+		display: grid;
+		gap: var(--overview-photo-cards-gap);
+		grid-template-columns:
+			calc(
+				(
+						100% - (var(--overview-photo-cards-total) - 1) *
+							var(--overview-photo-cards-gap)
+					) /
+					var(--overview-photo-cards-total)
+			)
+			minmax(0, 1fr);
+	}
+
+	.overview-photo-cards-day {
+		display: grid;
+		gap: 0.6rem;
+		grid-template-rows: auto 1fr;
+		min-width: 0;
+	}
+
+	.overview-photo-cards-day-name {
+		align-self: end;
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+		margin: 0;
+	}
+
+	.overview-photo-cards-date {
+		color: var(--colorMuted);
+		display: block;
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+		letter-spacing: 0.04em;
+	}
+
+	.overview-photo-cards-list {
+		display: grid;
+		gap: var(--overview-photo-cards-gap);
+		grid-template-columns: repeat(
+			var(--overview-photo-cards-count),
+			minmax(0, 1fr)
+		);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-photo-cards-item {
+		display: flex;
+	}
+
+	.overview-photo-cards-card {
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-rail-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusMedium);
+		color: inherit;
+		display: grid;
+		flex: 1;
+		grid-template-rows: auto 1fr;
+		overflow: hidden;
+		text-decoration: none;
+		transition:
+			border-color var(--transitionNormal),
+			transform var(--transitionNormal) var(--transitionEaseOut);
+	}
+
+	.overview-photo-cards-card:hover,
+	.overview-photo-cards-card:focus-visible {
+		border-color: var(--colorAccentMedium);
+		transform: translateY(-2px);
+	}
+
+	.overview-photo-cards-card:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-photo-cards-frame {
+		aspect-ratio: 4 / 3;
+		background: rgb(from var(--colorBlue3) r g b / 20%);
+		display: block;
+		overflow: hidden;
+	}
+
+	.overview-photo-cards-image {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		transition: transform var(--transitionNormal) var(--transitionEaseOut);
+		width: 100%;
+	}
+
+	.overview-photo-cards-card:hover .overview-photo-cards-image,
+	.overview-photo-cards-card:focus-visible .overview-photo-cards-image {
+		transform: scale(1.05);
+	}
+
+	.overview-photo-cards-text {
+		align-content: start;
+		display: grid;
+		gap: 0.15rem;
+		padding: 0.55rem 0.7rem 0.7rem;
+	}
+
+	.overview-photo-cards-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-photo-cards-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	@media not (--widthLarge) {
+		.overview-photo-cards {
+			display: flex;
+			gap: 0.7rem;
+			margin: 0 -1rem;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			padding: 0 1rem 0.75rem;
+			scroll-padding-inline: 1rem;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: thin;
+		}
+
+		.overview-photo-cards-day {
+			flex: none;
+		}
+
+		.overview-photo-cards-list {
+			grid-template-columns: repeat(var(--overview-photo-cards-count), 10.5rem);
+		}
+
+		.overview-photo-cards-day-name {
+			left: 0;
+			position: sticky;
+			white-space: nowrap;
+			width: max-content;
+		}
+
+		.overview-photo-cards-date {
+			display: inline;
+		}
+
+		.overview-photo-cards-item {
+			scroll-snap-align: start;
+		}
+	}
+</style>

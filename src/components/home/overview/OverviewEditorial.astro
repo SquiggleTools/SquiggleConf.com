@@ -1,7 +1,225 @@
 ---
 import { overviewDays } from "./data";
+
+function formatStart(hour: number) {
+	const whole = Math.floor(hour);
+	const minutes = Math.round((hour - whole) * 60);
+	const display = whole % 12 || 12;
+
+	return {
+		clock: minutes
+			? `${display}:${String(minutes).padStart(2, "0")}`
+			: `${display}`,
+		meridiem: whole >= 12 ? "pm" : "am",
+	};
+}
+
+const days = overviewDays.map((day) => ({
+	...day,
+	events: day.events.map((event) => ({
+		...event,
+		start: formatStart(event.startHour),
+		until: event.time.split("-")[1],
+	})),
+}));
 ---
 
-<p class="overview-editorial-stub">
-	Editorial type: {overviewDays.length} days to explore.
-</p>
+<div class="overview-editorial">
+	{days.map((day) => (
+		<div class="overview-editorial-day">
+			<h3 class="overview-editorial-day-name">
+				{day.day}
+				<span class="overview-editorial-date">{day.date}</span>
+			</h3>
+			<ol class="overview-editorial-list">
+				{day.events.map((event) => (
+					<li class="overview-editorial-item">
+						<a class="overview-editorial-row" href={`#${event.entryId}`}>
+							<span class="overview-editorial-time">
+								{event.start.clock}
+								<span class="overview-editorial-meridiem">
+									{event.start.meridiem}
+								</span>
+							</span>
+							<span class="overview-editorial-text">
+								<span class="overview-editorial-name">{event.name}</span>
+								<span class="overview-editorial-meta">
+									<span class="overview-editorial-location">
+										{event.location}
+									</span>
+									{event.until && (
+										<span class="overview-editorial-until">
+											until {event.until}
+										</span>
+									)}
+								</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-editorial {
+		display: grid;
+		gap: 1.25rem 2.5rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+
+	.overview-editorial-day {
+		align-content: start;
+		display: grid;
+	}
+
+	.overview-editorial-day-name {
+		align-items: baseline;
+		border-bottom: 2px solid var(--colorHeading);
+		color: var(--colorHeading);
+		display: flex;
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeMedium);
+		font-style: italic;
+		font-weight: var(--fontWeightBold);
+		gap: 0.6rem;
+		justify-content: space-between;
+		margin: 0;
+		padding-bottom: 0.35rem;
+	}
+
+	.overview-editorial-date {
+		color: var(--colorMuted);
+		font-family: var(--fontFamilyBody);
+		font-size: var(--fontSizeCaption);
+		font-style: normal;
+		font-variant: small-caps;
+		font-weight: var(--fontWeightSemibold);
+		letter-spacing: 0.08em;
+		text-transform: lowercase;
+	}
+
+	.overview-editorial-list {
+		column-gap: 2.5rem;
+		display: grid;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-editorial-day + .overview-editorial-day .overview-editorial-list {
+		grid-auto-flow: column;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(3, auto);
+	}
+
+	.overview-editorial-item {
+		border-bottom: 1px solid var(--timeline-rail-border-color);
+		display: flex;
+	}
+
+	.overview-editorial-row {
+		align-items: center;
+		color: inherit;
+		display: grid;
+		flex: 1;
+		gap: 1rem;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		padding: 0.55rem 0;
+		text-decoration: none;
+	}
+
+	.overview-editorial-row:focus-visible {
+		border-radius: var(--radiusSmall);
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-editorial-time {
+		color: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarknessText)
+		);
+		display: flex;
+		font-family: var(--fontFamilyHeading);
+		font-size: clamp(1.9rem, 3vw, 2.4rem);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--fontWeightLight);
+		gap: 0.12em;
+		justify-content: end;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		transition: color var(--transitionNormal);
+		white-space: nowrap;
+	}
+
+	.overview-editorial-meridiem {
+		font-size: 0.4em;
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.06em;
+		padding-top: 0.2em;
+	}
+
+	.overview-editorial-row:hover .overview-editorial-time,
+	.overview-editorial-row:focus-visible .overview-editorial-time {
+		color: var(--colorHeading);
+	}
+
+	.overview-editorial-text {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.overview-editorial-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+		text-decoration: underline transparent;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color var(--transitionNormal);
+	}
+
+	.overview-editorial-row:hover .overview-editorial-name,
+	.overview-editorial-row:focus-visible .overview-editorial-name {
+		text-decoration-color: var(--colorAccentMedium);
+	}
+
+	.overview-editorial-meta {
+		color: var(--colorMuted);
+		display: flex;
+		flex-wrap: wrap;
+		font-size: var(--fontSizeCaption);
+		gap: 0 0.6rem;
+	}
+
+	.overview-editorial-location {
+		font-variant: small-caps;
+		font-weight: var(--fontWeightSemibold);
+		letter-spacing: 0.06em;
+		text-transform: lowercase;
+	}
+
+	.overview-editorial-until {
+		font-style: italic;
+	}
+
+	@media not (--widthLarge) {
+		.overview-editorial {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-editorial-day + .overview-editorial-day .overview-editorial-list {
+			grid-auto-flow: row;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+		}
+
+		.overview-editorial-row {
+			grid-template-columns: 4.75rem minmax(0, 1fr);
+		}
+	}
+</style>

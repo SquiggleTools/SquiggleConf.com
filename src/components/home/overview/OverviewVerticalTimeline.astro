@@ -2,6 +2,182 @@
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-verticaltimeline-stub">
-	Vertical timeline: {overviewDays.length} days to explore.
-</p>
+<div class="overview-vertical">
+	{overviewDays.map((day) => (
+		<div class="overview-vertical-day">
+			<h3 class="overview-vertical-day-name">
+				{day.day} <span class="overview-vertical-date">{day.date}</span>
+			</h3>
+			<ol class="overview-vertical-events">
+				{day.events.map((event) => (
+					<li>
+						<a class="overview-vertical-event" href={`#${event.entryId}`}>
+							<span class="overview-vertical-time">{event.time}</span>
+							<span aria-hidden="true" class="overview-vertical-node"></span>
+							<span class="overview-vertical-text">
+								<span class="overview-vertical-name">{event.name}</span>
+								<span class="overview-vertical-location">{event.location}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-vertical {
+		--overview-vertical-time-width: 5.75rem;
+		--overview-vertical-rail-width: 1.25rem;
+		--overview-vertical-gap: 0.65rem;
+
+		display: grid;
+		gap: 1rem 3rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.overview-vertical-day {
+		align-content: start;
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.overview-vertical-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+		padding-left: calc(
+			var(--overview-vertical-time-width) +
+				var(--overview-vertical-rail-width) + var(--overview-vertical-gap) * 2
+		);
+	}
+
+	.overview-vertical-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-vertical-events {
+		display: grid;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		position: relative;
+	}
+
+	.overview-vertical-events::before {
+		background: linear-gradient(
+			to bottom,
+			transparent,
+			var(--timeline-rail-border-color) 0.9rem,
+			var(--timeline-rail-border-color) calc(100% - 0.9rem),
+			transparent
+		);
+		bottom: -0.35rem;
+		content: "";
+		left: calc(
+			var(--overview-vertical-time-width) + var(--overview-vertical-gap) +
+				var(--overview-vertical-rail-width) / 2 - 1px
+		);
+		position: absolute;
+		top: -0.35rem;
+		width: 2px;
+	}
+
+	.overview-vertical-event {
+		align-items: start;
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		gap: var(--overview-vertical-gap);
+		grid-template-columns:
+			var(--overview-vertical-time-width) var(--overview-vertical-rail-width)
+			minmax(0, 1fr);
+		padding: 0.35rem 0;
+		position: relative;
+		text-decoration: none;
+	}
+
+	.overview-vertical-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-vertical-time {
+		color: var(--timeline-time-color);
+		font-size: var(--fontSizeCaption);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--fontWeightBold);
+		line-height: 1.5rem;
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.overview-vertical-node {
+		background: var(--colorBackground);
+		border: 2px solid var(--colorAccentMedium);
+		border-radius: var(--radiusPill);
+		height: 0.8rem;
+		justify-self: center;
+		margin-top: 0.35rem;
+		transition:
+			background-color var(--transitionNormal),
+			transform var(--transitionNormal) var(--transitionEaseOut);
+		width: 0.8rem;
+	}
+
+	.overview-vertical-event:hover .overview-vertical-node,
+	.overview-vertical-event:focus-visible .overview-vertical-node {
+		background: var(--colorAccentMedium);
+		transform: scale(1.3);
+	}
+
+	.overview-vertical-text {
+		align-items: baseline;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.6rem;
+		line-height: 1.5rem;
+	}
+
+	.overview-vertical-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		transition: color var(--transitionNormal);
+	}
+
+	.overview-vertical-event:hover .overview-vertical-name,
+	.overview-vertical-event:focus-visible .overview-vertical-name {
+		color: var(--colorAccentMedium);
+	}
+
+	.overview-vertical-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		line-height: 1.2;
+	}
+
+	@media not (--widthLarge) {
+		.overview-vertical {
+			--overview-vertical-time-width: 5.25rem;
+			--overview-vertical-rail-width: 1rem;
+			--overview-vertical-gap: 0.5rem;
+
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-vertical-text {
+			display: grid;
+			line-height: 1.3;
+		}
+
+		.overview-vertical-name {
+			line-height: 1.5rem;
+		}
+	}
+</style>

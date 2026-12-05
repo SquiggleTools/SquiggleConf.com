@@ -1,7 +1,245 @@
 ---
 import { overviewDays } from "./data";
+
+const steps = overviewDays.flatMap((day, dayIndex) =>
+	day.events.map((event, eventIndex) => ({
+		...event,
+		day: eventIndex === 0 ? day : undefined,
+		dayEnds:
+			eventIndex === day.events.length - 1 &&
+			dayIndex < overviewDays.length - 1,
+		number:
+			overviewDays
+				.slice(0, dayIndex)
+				.reduce((total, previous) => total + previous.events.length, 0) +
+			eventIndex +
+			1,
+	})),
+);
 ---
 
-<p class="overview-stepper-stub">
-	Stepper: {overviewDays.length} days to explore.
-</p>
+<ol class="overview-stepper">
+	{steps.map((step) => (
+		<li
+			class:list={[
+				"overview-stepper-step",
+				step.dayEnds && "overview-stepper-overnight",
+			]}
+			style={step.day && `--stepper-span: ${step.day.events.length}`}
+		>
+			{step.day && (
+				<h3 class="overview-stepper-day">
+					<span>
+						{step.day.day}{" "}
+						<span class="overview-stepper-date">{step.day.date}</span>
+					</span>
+				</h3>
+			)}
+			<a class="overview-stepper-link" href={`#${step.entryId}`}>
+				<span aria-hidden="true" class="overview-stepper-number">
+					{step.number}
+				</span>
+				<span class="overview-stepper-text">
+					<span class="overview-stepper-time">{step.time}</span>
+					<span class="overview-stepper-name">{step.name}</span>
+					<span class="overview-stepper-location">{step.location}</span>
+				</span>
+			</a>
+		</li>
+	))}
+</ol>
+
+<style>
+	.overview-stepper {
+		--stepper-circle: 2.25rem;
+		--stepper-gap: 1rem;
+		--stepper-line: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarkness)
+		);
+
+		display: grid;
+		gap: var(--stepper-gap);
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		list-style: none;
+		margin: 0;
+		padding: 2.5rem 0 0;
+	}
+
+	.overview-stepper-step {
+		position: relative;
+	}
+
+	.overview-stepper-step:not(:last-child)::before {
+		background: linear-gradient(
+			to right,
+			var(--stepper-line),
+			rgb(from var(--stepper-line) r g b / 45%)
+		);
+		border-radius: var(--radiusPill);
+		content: "";
+		height: 3px;
+		left: calc(var(--stepper-circle) + 0.4rem);
+		position: absolute;
+		right: calc(-1 * var(--stepper-gap) + 0.4rem);
+		top: calc(var(--stepper-circle) / 2 - 1.5px);
+	}
+
+	.overview-stepper-overnight:not(:last-child)::before {
+		background: repeating-linear-gradient(
+			to right,
+			var(--timeline-rail-border-color) 0 0.35rem,
+			transparent 0.35rem 0.65rem
+		);
+	}
+
+	.overview-stepper-day {
+		align-items: center;
+		bottom: calc(100% + 0.75rem);
+		color: var(--colorHeading);
+		display: flex;
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		gap: 0.6rem;
+		left: 0;
+		margin: 0;
+		position: absolute;
+		white-space: nowrap;
+		width: calc(
+			var(--stepper-span) * 100% + (var(--stepper-span) - 1) *
+				var(--stepper-gap)
+		);
+	}
+
+	.overview-stepper-day::after {
+		background: var(--timeline-rail-border-color);
+		content: "";
+		flex: 1;
+		height: 1px;
+		margin-right: 1rem;
+	}
+
+	.overview-stepper-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-stepper-link {
+		border-radius: var(--radiusMedium);
+		color: inherit;
+		display: grid;
+		gap: 0.55rem;
+		justify-items: start;
+		text-decoration: none;
+	}
+
+	.overview-stepper-link:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 4px;
+	}
+
+	.overview-stepper-number {
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-rail-background);
+		border: 2px solid var(--stepper-line);
+		border-radius: var(--radiusPill);
+		color: var(--colorHeading);
+		display: grid;
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		height: var(--stepper-circle);
+		place-items: center;
+		transition:
+			background-color var(--transitionNormal),
+			color var(--transitionNormal);
+		width: var(--stepper-circle);
+	}
+
+	.overview-stepper-link:hover .overview-stepper-number,
+	.overview-stepper-link:focus-visible .overview-stepper-number {
+		background: var(--stepper-line);
+		color: var(--colorBackground);
+	}
+
+	.overview-stepper-text {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.overview-stepper-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-stepper-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	.overview-stepper-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+	}
+
+	.overview-stepper-link:hover .overview-stepper-name {
+		text-decoration: underline;
+		text-decoration-color: var(--colorAccentMedium);
+		text-underline-offset: 0.2em;
+	}
+
+	@media not (--widthLarge) {
+		.overview-stepper {
+			--stepper-gap: 1.1rem;
+
+			grid-auto-flow: row;
+			grid-template-columns: minmax(0, 1fr);
+			padding: 0;
+		}
+
+		.overview-stepper-step:not(:last-child)::before {
+			background: linear-gradient(
+				to bottom,
+				var(--stepper-line),
+				rgb(from var(--stepper-line) r g b / 45%)
+			);
+			height: auto;
+			inset: calc(var(--stepper-circle) + 0.3rem) auto
+				calc(-1 * var(--stepper-gap) + 0.3rem)
+				calc(var(--stepper-circle) / 2 - 1.5px);
+			width: 3px;
+		}
+
+		.overview-stepper-overnight:not(:last-child)::before {
+			background: repeating-linear-gradient(
+				to bottom,
+				var(--timeline-rail-border-color) 0 0.35rem,
+				transparent 0.35rem 0.65rem
+			);
+		}
+
+		.overview-stepper-day {
+			margin: 0 0 0.75rem;
+			position: static;
+			width: auto;
+		}
+
+		.overview-stepper-step:has(.overview-stepper-day)::before {
+			top: calc(var(--stepper-circle) + 2.6rem);
+		}
+
+		.overview-stepper-link {
+			align-items: start;
+			column-gap: 0.85rem;
+			grid-template-columns: var(--stepper-circle) minmax(0, 1fr);
+		}
+	}
+</style>

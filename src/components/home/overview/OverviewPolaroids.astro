@@ -1,7 +1,211 @@
 ---
+import { Image } from "astro:assets";
+
 import { overviewDays } from "./data";
+
+const tilts = [-4, 3, -2.5, 4, -3, 2, -4.5];
+let tiltIndex = 0;
+const days = overviewDays.map((day) => ({
+	...day,
+	events: day.events.map((event) => ({
+		...event,
+		tilt: tilts[tiltIndex++ % tilts.length],
+	})),
+}));
 ---
 
-<p class="overview-polaroids-stub">
-	Polaroids: {overviewDays.length} days to explore.
-</p>
+<div class="overview-polaroids">
+	{days.map((day) => (
+		<div class="overview-polaroids-day">
+			<h3 class="overview-polaroids-day-name">
+				{day.day}, <span class="overview-polaroids-date">{day.date}</span>
+			</h3>
+			<ol class="overview-polaroids-events">
+				{day.events.map((event) => (
+					<li
+						class="overview-polaroids-item"
+						style={{ "--overview-polaroids-tilt": `${event.tilt}deg` }}
+					>
+						<a class="overview-polaroids-card" href={`#${event.entryId}`}>
+							<Image
+								alt=""
+								class="overview-polaroids-photo"
+								sizes="(width >= 900px) 9rem, 8rem"
+								src={event.image}
+								widths={[160, 320]}
+							/>
+							<span class="overview-polaroids-caption">
+								<span class="overview-polaroids-time">{event.time}</span>
+								<span class="overview-polaroids-name">{event.name}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-polaroids {
+		--overview-polaroids-width: clamp(6.5rem, (100cqi - 9.5rem) / 7, 9rem);
+		--overview-polaroids-frame: color-mix(
+			in srgb,
+			var(--colorWhite),
+			color-mix(in srgb, var(--colorCream) 88%, var(--colorBlue1))
+				var(--themeDarkness)
+		);
+		--overview-polaroids-ink: rgb(from var(--colorBlue5) r g b / 86%);
+		--overview-polaroids-shadow: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue4) r g b / 22%),
+			rgb(from var(--colorBlue5) r g b / 55%) var(--themeDarkness)
+		);
+
+		container-type: inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2rem;
+		justify-content: center;
+	}
+
+	.overview-polaroids-day {
+		align-content: start;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.overview-polaroids-day-name {
+		color: var(--colorHeading);
+		contain: inline-size;
+		font-family: "Shantell Sans", cursive;
+		font-size: var(--fontSizeSmaller);
+		font-weight: 400;
+		margin: 0;
+		padding-inline: 0.5rem;
+		white-space: nowrap;
+	}
+
+	.overview-polaroids-date {
+		color: var(--colorMuted);
+	}
+
+	.overview-polaroids-events {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0.5rem;
+	}
+
+	.overview-polaroids-item {
+		position: relative;
+		transform: rotate(var(--overview-polaroids-tilt));
+		transition: transform var(--transitionNormal) var(--transitionEaseOut);
+	}
+
+	.overview-polaroids-item::before {
+		background: rgb(from var(--colorFrost1) r g b / 58%);
+		box-shadow: 0 1px 2px rgb(from var(--colorBlue5) r g b / 12%);
+		content: "";
+		height: 0.9rem;
+		left: 50%;
+		position: absolute;
+		top: -0.4rem;
+		transform: translateX(-50%)
+			rotate(calc(var(--overview-polaroids-tilt) * -1.5));
+		width: 2.75rem;
+		z-index: 1;
+	}
+
+	.overview-polaroids-item:hover,
+	.overview-polaroids-item:focus-within {
+		transform: rotate(0deg) translateY(-0.35rem) scale(1.04);
+		z-index: 2;
+	}
+
+	.overview-polaroids-card {
+		background: var(--overview-polaroids-frame);
+		border-radius: 2px;
+		box-shadow:
+			0 0.15rem 0.3rem var(--overview-polaroids-shadow),
+			0 0.6rem 1.2rem var(--overview-polaroids-shadow);
+		color: var(--overview-polaroids-ink);
+		display: grid;
+		gap: 0.35rem;
+		padding: 0.45rem 0.45rem 0.55rem;
+		text-decoration: none;
+		transition: box-shadow var(--transitionNormal);
+		width: var(--overview-polaroids-width);
+	}
+
+	.overview-polaroids-card:hover,
+	.overview-polaroids-card:focus-visible {
+		box-shadow:
+			0 0.3rem 0.6rem var(--overview-polaroids-shadow),
+			0 1.1rem 2rem var(--overview-polaroids-shadow);
+	}
+
+	.overview-polaroids-card:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 3px;
+	}
+
+	.overview-polaroids-photo {
+		aspect-ratio: 1;
+		display: block;
+		height: auto;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.overview-polaroids-caption {
+		display: grid;
+		font-family: "Shantell Sans", cursive;
+		line-height: 1.15;
+		min-height: 2.4rem;
+		padding-inline: 0.1rem;
+		text-align: center;
+	}
+
+	.overview-polaroids-time {
+		font-size: var(--fontSizeCaption);
+		opacity: 0.75;
+	}
+
+	.overview-polaroids-name {
+		font-size: var(--fontSizeSmaller);
+		text-wrap: balance;
+	}
+
+	@media not (--widthLarge) {
+		.overview-polaroids {
+			--overview-polaroids-width: 8.5rem;
+
+			flex-wrap: nowrap;
+			gap: 0.5rem;
+			justify-content: start;
+			margin-inline: -1rem;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			padding-inline: 1rem;
+			scroll-padding-inline: 1rem;
+			scroll-snap-type: x mandatory;
+			scrollbar-width: none;
+		}
+
+		.overview-polaroids-day {
+			flex: none;
+		}
+
+		.overview-polaroids-events {
+			flex-wrap: nowrap;
+			padding-block: 0.6rem 1rem;
+		}
+
+		.overview-polaroids-item {
+			scroll-snap-align: start;
+		}
+	}
+</style>

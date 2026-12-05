@@ -2,6 +2,327 @@
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-boardingpass-stub">
-	Boarding pass: {overviewDays.length} days to explore.
-</p>
+<div class="overview-boarding">
+	{overviewDays.map((day, dayIndex) => (
+		<article class="overview-boarding-pass">
+			<h3 class="overview-boarding-day">
+				{day.day} <span class="overview-boarding-date">{day.date}</span>
+			</h3>
+			<span aria-hidden="true" class="overview-boarding-route">
+				BOS
+				<svg class="overview-boarding-plane" viewBox="0 0 16 16">
+					<path d="M15 8 9.5 5V1.75a1.5 1.5 0 0 0-3 0V5L1 8v1.75l5.5-1.5v3.5L4.75 13v1.25L8 13.5l3.25.75V13L9.5 11.75v-3.5l5.5 1.5Z" />
+				</svg>
+				BOS
+			</span>
+			<ol class="overview-boarding-legs">
+				{day.events.map((event) => (
+					<li>
+						<a class="overview-boarding-leg" href={`#${event.entryId}`}>
+							<span class="overview-boarding-field">
+								<span class="overview-boarding-label overview-boarding-departs">
+									Departs
+								</span>
+								<span class="overview-boarding-time">{event.time}</span>
+							</span>
+							<span class="overview-boarding-name">{event.name}</span>
+							<span class="overview-boarding-gate">
+								<span class="overview-boarding-label">Gate</span>{" "}
+								{event.location}
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+			<div aria-hidden="true" class="overview-boarding-stub">
+				<span class="overview-boarding-stub-fields">
+					<span class="overview-boarding-field">
+						<span class="overview-boarding-label">Pass</span>
+						<span class="overview-boarding-stub-value">
+							SQ{String(dayIndex + 1).padStart(2, "0")}
+						</span>
+					</span>
+					<span class="overview-boarding-field">
+						<span class="overview-boarding-label">Seat</span>
+						<span class="overview-boarding-stub-value">Any</span>
+					</span>
+				</span>
+				<span class="overview-boarding-barcode"></span>
+			</div>
+		</article>
+	))}
+</div>
+
+<style>
+	.overview-boarding {
+		--overview-boarding-stub: 7rem;
+		--overview-boarding-notch: 0.6rem;
+		--overview-boarding-paper: color-mix(
+			in srgb,
+			rgb(from var(--colorWhite) r g b / 82%),
+			rgb(from var(--colorBlue4) r g b / 88%) var(--themeDarkness)
+		);
+		--overview-boarding-ink: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue5) var(--themeDarkness)
+		);
+		--overview-boarding-tear: color-mix(
+			in srgb,
+			rgb(from var(--colorBlue4) r g b / 30%),
+			rgb(from var(--colorBlue1) r g b / 35%) var(--themeDarkness)
+		);
+
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+	}
+
+	.overview-boarding-pass {
+		--overview-boarding-mask-at: calc(100% - var(--overview-boarding-stub));
+
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--overview-boarding-paper);
+		box-shadow: inset 0 0 0 1px var(--timeline-rail-border-color);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--overview-boarding-stub);
+		grid-template-rows: auto 1fr;
+		mask:
+			radial-gradient(
+					circle at var(--overview-boarding-mask-at) 0,
+					transparent var(--overview-boarding-notch),
+					var(--colorWhite) calc(var(--overview-boarding-notch) + 0.5px)
+				)
+				top / 100% 51% no-repeat,
+			radial-gradient(
+					circle at var(--overview-boarding-mask-at) 100%,
+					transparent var(--overview-boarding-notch),
+					var(--colorWhite) calc(var(--overview-boarding-notch) + 0.5px)
+				)
+				bottom / 100% 51% no-repeat;
+	}
+
+	.overview-boarding-day,
+	.overview-boarding-route {
+		align-items: center;
+		background: var(--colorAccentMedium);
+		color: var(--overview-boarding-ink);
+		display: flex;
+		margin: 0;
+		min-height: 2.4rem;
+	}
+
+	.overview-boarding-day {
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		gap: 0.35rem;
+		padding: 0.3rem 1.15rem;
+		white-space: nowrap;
+	}
+
+	.overview-boarding-date {
+		font-weight: var(--fontWeightMedium);
+		opacity: 0.8;
+	}
+
+	.overview-boarding-route {
+		border-left: 2px dashed rgb(from var(--overview-boarding-ink) r g b / 45%);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		gap: 0.3rem;
+		justify-content: center;
+		letter-spacing: 0.1em;
+	}
+
+	.overview-boarding-plane {
+		fill: currentcolor;
+		height: 0.85rem;
+		transform: rotate(90deg);
+		width: 0.85rem;
+	}
+
+	.overview-boarding-legs {
+		display: grid;
+		gap: 0.1rem 0.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0.55rem 0.75rem 0.7rem;
+	}
+
+	.overview-boarding-leg {
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		gap: 0.05rem;
+		padding: 0.35rem 0.4rem;
+		text-decoration: none;
+		transition: background-color var(--transitionNormal);
+	}
+
+	.overview-boarding-leg:hover,
+	.overview-boarding-leg:focus-visible {
+		background: rgb(from var(--colorBlue2) r g b / 14%);
+	}
+
+	.overview-boarding-leg:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: -2px;
+	}
+
+	.overview-boarding-field {
+		align-items: baseline;
+		display: flex;
+		gap: 0.4rem;
+	}
+
+	.overview-boarding-label {
+		color: var(--colorMuted);
+		font-size: 0.68rem;
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.overview-boarding-time {
+		color: var(--colorAccentMedium);
+		font-size: var(--fontSizeCaption);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-boarding-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-boarding-leg:hover .overview-boarding-name,
+	.overview-boarding-leg:focus-visible .overview-boarding-name {
+		text-decoration: underline;
+		text-decoration-color: var(--colorAccentMedium);
+		text-underline-offset: 0.2em;
+	}
+
+	.overview-boarding-gate {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		line-height: 1.3;
+	}
+
+	.overview-boarding-stub {
+		align-content: space-between;
+		border-left: 2px dashed var(--overview-boarding-tear);
+		display: grid;
+		gap: 0.75rem;
+		padding: 0.75rem 0.9rem 0.9rem;
+	}
+
+	.overview-boarding-stub-fields {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.overview-boarding-stub .overview-boarding-field {
+		display: grid;
+		gap: 0;
+	}
+
+	.overview-boarding-stub-value {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.06em;
+		line-height: 1.1;
+	}
+
+	.overview-boarding-barcode {
+		background:
+			repeating-linear-gradient(
+				90deg,
+				transparent 0 17px,
+				var(--overview-boarding-paper) 17px 19px
+			),
+			repeating-linear-gradient(
+				90deg,
+				var(--colorHeading) 0 2px,
+				transparent 2px 3px,
+				var(--colorHeading) 3px 4px,
+				transparent 4px 6px,
+				var(--colorHeading) 6px 9px,
+				transparent 9px 10px,
+				var(--colorHeading) 10px 11px,
+				transparent 11px 14px
+			);
+		display: block;
+		height: 2.25rem;
+		opacity: 0.85;
+	}
+
+	@media not (--widthLarge) {
+		.overview-boarding {
+			--overview-boarding-stub: 3.75rem;
+
+			gap: 1rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-boarding-pass {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-rows: auto 1fr var(--overview-boarding-stub);
+			mask:
+				radial-gradient(
+						circle at 0 var(--overview-boarding-mask-at),
+						transparent var(--overview-boarding-notch),
+						var(--colorWhite) calc(var(--overview-boarding-notch) + 0.5px)
+					)
+					left / 51% 100% no-repeat,
+				radial-gradient(
+						circle at 100% var(--overview-boarding-mask-at),
+						transparent var(--overview-boarding-notch),
+						var(--colorWhite) calc(var(--overview-boarding-notch) + 0.5px)
+					)
+					right / 51% 100% no-repeat;
+		}
+
+		.overview-boarding-day {
+			padding-inline: 1rem 0.5rem;
+		}
+
+		.overview-boarding-route {
+			border-left: none;
+			padding-inline: 0.5rem 1rem;
+		}
+
+		.overview-boarding-legs {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding: 0.4rem 0.5rem 0.5rem;
+		}
+
+		.overview-boarding-departs {
+			display: none;
+		}
+
+		.overview-boarding-stub {
+			align-items: center;
+			border-left: none;
+			border-top: 2px dashed var(--overview-boarding-tear);
+			grid-column: 1 / -1;
+			grid-template-columns: auto minmax(0, 1fr);
+			padding: 0.5rem 1rem;
+		}
+
+		.overview-boarding-stub-fields {
+			display: flex;
+			gap: 1.25rem;
+		}
+
+		.overview-boarding-barcode {
+			height: 1.9rem;
+		}
+	}
+</style>

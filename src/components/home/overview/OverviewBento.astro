@@ -1,7 +1,260 @@
 ---
+import { Image } from "astro:assets";
+
 import { overviewDays } from "./data";
+
+const featuredEntryId = "simons-imax-theater";
 ---
 
-<p class="overview-bento-stub">
-	Bento grid: {overviewDays.length} days to explore.
-</p>
+<div class="overview-mosaic">
+	{overviewDays.map((day) => (
+		<div class="overview-mosaic-day">
+			<h3 class="overview-mosaic-day-name">
+				{day.day} <span class="overview-mosaic-date">{day.date}</span>
+			</h3>
+			<ol class="overview-mosaic-grid">
+				{day.events.map((event, index) => (
+					<li
+						class:list={[
+							"overview-mosaic-tile",
+							event.entryId === featuredEntryId
+								? "overview-mosaic-featured"
+								: index > 0 && "overview-mosaic-compact",
+						]}
+					>
+						<a class="overview-mosaic-link" href={`#${event.entryId}`}>
+							<Image
+								alt=""
+								class="overview-mosaic-image"
+								sizes={
+									event.entryId === featuredEntryId
+										? "(min-width: 900px) 30rem, 100vw"
+										: "(min-width: 900px) 15rem, 50vw"
+								}
+								src={event.image}
+								widths={
+									event.entryId === featuredEntryId
+										? [480, 800, 1200]
+										: [320, 480, 720]
+								}
+							/>
+							<span class="overview-mosaic-caption">
+								<span class="overview-mosaic-time">{event.time}</span>
+								<span class="overview-mosaic-name">{event.name}</span>
+								<span class="overview-mosaic-location">{event.location}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-mosaic {
+		--overview-mosaic-gap: 0.6rem;
+		--overview-mosaic-row: 7.25rem;
+		--overview-mosaic-scrim: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue5) var(--themeDarkness)
+		);
+
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+	}
+
+	.overview-mosaic-day {
+		display: grid;
+		gap: 0.6rem;
+		grid-template-rows: auto 1fr;
+	}
+
+	.overview-mosaic-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+	}
+
+	.overview-mosaic-date {
+		color: var(--colorMuted);
+		display: block;
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+		letter-spacing: 0.04em;
+	}
+
+	.overview-mosaic-grid {
+		display: grid;
+		gap: var(--overview-mosaic-gap);
+		grid-template-rows: repeat(2, var(--overview-mosaic-row));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-mosaic-day + .overview-mosaic-day .overview-mosaic-grid {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.overview-mosaic-tile {
+		display: flex;
+		min-width: 0;
+	}
+
+	.overview-mosaic-day:first-child .overview-mosaic-tile {
+		grid-row: span 2;
+	}
+
+	.overview-mosaic-day
+		+ .overview-mosaic-day
+		.overview-mosaic-tile:first-child {
+		grid-row: span 2;
+	}
+
+	.overview-mosaic-featured {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+
+	.overview-mosaic-link {
+		background: rgb(from var(--colorBlue3) r g b / 25%);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusLarge);
+		color: inherit;
+		display: grid;
+		flex: 1;
+		isolation: isolate;
+		overflow: hidden;
+		position: relative;
+		text-decoration: none;
+		transition: border-color var(--transitionNormal);
+	}
+
+	.overview-mosaic-link:hover,
+	.overview-mosaic-link:focus-visible {
+		border-color: var(--colorAccentMedium);
+	}
+
+	.overview-mosaic-link:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-mosaic-image {
+		height: 100%;
+		inset: 0;
+		object-fit: cover;
+		position: absolute;
+		transition: transform 600ms var(--transitionEaseOut);
+		width: 100%;
+		z-index: -1;
+	}
+
+	.overview-mosaic-link:hover .overview-mosaic-image,
+	.overview-mosaic-link:focus-visible .overview-mosaic-image {
+		transform: scale(1.04);
+	}
+
+	.overview-mosaic-caption {
+		align-content: end;
+		background: linear-gradient(
+			to top,
+			rgb(from var(--overview-mosaic-scrim) r g b / 90%) 0%,
+			rgb(from var(--overview-mosaic-scrim) r g b / 72%) 45%,
+			rgb(from var(--overview-mosaic-scrim) r g b / 0%) 100%
+		);
+		display: grid;
+		gap: 0.1rem;
+		padding: 2.5rem 0.85rem 0.7rem;
+	}
+
+	.overview-mosaic-time {
+		color: var(--colorAccentMedium);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-mosaic-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.15;
+	}
+
+	.overview-mosaic-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		line-height: 1.2;
+	}
+
+	.overview-mosaic-featured .overview-mosaic-caption {
+		padding: 4rem 1.1rem 1rem;
+	}
+
+	.overview-mosaic-featured .overview-mosaic-name {
+		font-size: var(--fontSizeLarge);
+	}
+
+	.overview-mosaic-compact .overview-mosaic-caption {
+		padding: 1.75rem 0.75rem 0.6rem;
+	}
+
+	.overview-mosaic-compact .overview-mosaic-location {
+		display: none;
+	}
+
+	@media not (--widthLarge) {
+		.overview-mosaic {
+			--overview-mosaic-row: 6.5rem;
+
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-mosaic-grid {
+			grid-template-rows: none;
+		}
+
+		.overview-mosaic-day + .overview-mosaic-day .overview-mosaic-grid {
+			grid-auto-rows: var(--overview-mosaic-row);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.overview-mosaic-day:first-child .overview-mosaic-grid {
+			grid-auto-rows: var(--overview-mosaic-row);
+		}
+
+		.overview-mosaic-day:first-child .overview-mosaic-tile {
+			grid-row: auto;
+		}
+
+		.overview-mosaic-day
+			+ .overview-mosaic-day
+			.overview-mosaic-tile:first-child {
+			grid-column: span 2;
+			grid-row: auto;
+		}
+
+		.overview-mosaic-featured {
+			grid-row: span 2;
+		}
+
+		.overview-mosaic-featured .overview-mosaic-name {
+			font-size: var(--fontSizeMedium);
+		}
+
+		.overview-mosaic-date {
+			display: inline;
+		}
+
+		.overview-mosaic-caption,
+		.overview-mosaic-compact .overview-mosaic-caption {
+			padding: 1.25rem 0.8rem 0.65rem;
+		}
+	}
+</style>

@@ -2,6 +2,218 @@
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-tickets-stub">
-	Ticket stubs: {overviewDays.length} days to explore.
-</p>
+<div class="overview-tickets">
+	{overviewDays.map((day) => (
+		<div class="overview-tickets-day">
+			<h3 class="overview-tickets-day-name">
+				{day.day} <span class="overview-tickets-date">{day.date}</span>
+			</h3>
+			<ol class="overview-tickets-list">
+				{day.events.map((event) => (
+					<li class="overview-tickets-item">
+						<a class="overview-tickets-ticket" href={`#${event.entryId}`}>
+							<span class="overview-tickets-stub">
+								<span class="overview-tickets-weekday">
+									{day.day.slice(0, 3)}
+								</span>
+								<span class="overview-tickets-time">{event.time}</span>
+							</span>
+							<span class="overview-tickets-body">
+								<span class="overview-tickets-name">{event.name}</span>
+								<span class="overview-tickets-location">{event.location}</span>
+							</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-tickets {
+		--overview-tickets-notch: 0.45rem;
+		--overview-tickets-stub: 5.75rem;
+
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	}
+
+	.overview-tickets-day {
+		align-content: start;
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.overview-tickets-day-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+		margin: 0;
+	}
+
+	.overview-tickets-date {
+		color: var(--colorMuted);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-tickets-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-tickets-item {
+		display: flex;
+		flex: 1 1 15rem;
+	}
+
+	.overview-tickets-ticket {
+		color: inherit;
+		display: grid;
+		filter: drop-shadow(
+			0 0.35rem 0.6rem
+				color-mix(
+					in srgb,
+					rgb(from var(--colorBlue5) r g b / 8%),
+					rgb(from var(--colorBlue5) r g b / 30%) var(--themeDarkness)
+				)
+		);
+		flex: 1;
+		grid-template-columns: var(--overview-tickets-stub) minmax(0, 1fr);
+		min-height: 4.25rem;
+		text-decoration: none;
+		transition: transform var(--transitionNormal) var(--transitionEaseOut);
+	}
+
+	.overview-tickets-ticket:hover {
+		transform: translateY(-2px);
+	}
+
+	.overview-tickets-ticket:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 3px;
+	}
+
+	.overview-tickets-stub,
+	.overview-tickets-body {
+		display: grid;
+		mask:
+			radial-gradient(
+					circle at var(--overview-tickets-notch-x) 0,
+					transparent var(--overview-tickets-notch),
+					var(--colorBlue5) calc(var(--overview-tickets-notch) + 0.5px)
+				)
+				top / 100% 51% no-repeat,
+			radial-gradient(
+					circle at var(--overview-tickets-notch-x) 100%,
+					transparent var(--overview-tickets-notch),
+					var(--colorBlue5) calc(var(--overview-tickets-notch) + 0.5px)
+				)
+				bottom / 100% 51% no-repeat;
+	}
+
+	.overview-tickets-stub {
+		--overview-tickets-notch-x: 100%;
+
+		align-content: center;
+		background: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarkness)
+		);
+		border-radius: var(--radiusMedium) 0 0 var(--radiusMedium);
+		color: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue5) var(--themeDarknessText)
+		);
+		gap: 0.1rem;
+		justify-items: center;
+		padding: 0.5rem 0.6rem;
+		text-align: center;
+		transition: background-color var(--transitionNormal);
+	}
+
+	.overview-tickets-ticket:hover .overview-tickets-stub,
+	.overview-tickets-ticket:focus-visible .overview-tickets-stub {
+		background: color-mix(
+			in srgb,
+			var(--colorBlue4),
+			var(--colorLagoon) var(--themeDarkness)
+		);
+	}
+
+	.overview-tickets-weekday {
+		font-size: 0.68rem;
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.14em;
+		opacity: 0.8;
+		text-transform: uppercase;
+	}
+
+	.overview-tickets-time {
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.15;
+	}
+
+	.overview-tickets-body {
+		--overview-tickets-notch-x: 0;
+
+		align-content: center;
+		background: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue4) var(--themeDarkness)
+		);
+		border-radius: 0 var(--radiusMedium) var(--radiusMedium) 0;
+		gap: 0.15rem;
+		padding: 0.55rem 0.9rem 0.55rem 1rem;
+		position: relative;
+	}
+
+	.overview-tickets-body::before {
+		border-left: 2px dashed
+			color-mix(
+				in srgb,
+				rgb(from var(--colorBlue4) r g b / 30%),
+				rgb(from var(--colorBlue1) r g b / 35%) var(--themeDarkness)
+			);
+		bottom: calc(var(--overview-tickets-notch) + 0.2rem);
+		content: "";
+		left: 0;
+		position: absolute;
+		top: calc(var(--overview-tickets-notch) + 0.2rem);
+	}
+
+	.overview-tickets-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+	}
+
+	.overview-tickets-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		line-height: 1.25;
+	}
+
+	@media not (--widthLarge) {
+		.overview-tickets {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-tickets-item {
+			flex-basis: 100%;
+		}
+	}
+</style>

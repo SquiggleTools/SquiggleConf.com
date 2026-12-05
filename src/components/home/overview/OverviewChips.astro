@@ -1,7 +1,139 @@
 ---
+import { Image } from "astro:assets";
+
 import { overviewDays } from "./data";
 ---
 
-<p class="overview-chips-stub">
-	Pill chips: {overviewDays.length} days to explore.
-</p>
+<div class="overview-chips">
+	{overviewDays.map((day) => (
+		<div class="overview-chips-day">
+			<h3 class="overview-chips-day-name">
+				{day.day} <span class="overview-chips-date">{day.date}</span>
+			</h3>
+			<ol class="overview-chips-events">
+				{day.events.map((event) => (
+					<li class="overview-chips-item">
+						<a class="overview-chips-event" href={`#${event.entryId}`}>
+							<Image
+								alt=""
+								class="overview-chips-image"
+								sizes="1.75rem"
+								src={event.image}
+								widths={[56, 112]}
+							/>
+							<span class="overview-chips-time">{event.time}</span>
+							<span class="overview-chips-name">{event.name}</span>
+						</a>
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+</div>
+
+<style>
+	.overview-chips {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 0.5rem;
+		justify-content: center;
+	}
+
+	.overview-chips-day,
+	.overview-chips-events {
+		display: contents;
+	}
+
+	.overview-chips-day + .overview-chips-day .overview-chips-day-name {
+		margin-inline-start: 0.75rem;
+	}
+
+	.overview-chips-day-name {
+		background: var(--colorAccentMedium);
+		border-radius: var(--radiusPill);
+		color: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue5) var(--themeDarkness)
+		);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.02em;
+		margin: 0;
+		padding: 0.4rem 0.85rem;
+	}
+
+	.overview-chips-date {
+		font-weight: var(--fontWeightMedium);
+		opacity: 0.8;
+	}
+
+	.overview-chips-item {
+		display: flex;
+	}
+
+	.overview-chips-event {
+		align-items: center;
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-rail-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusPill);
+		color: inherit;
+		display: inline-flex;
+		gap: 0.45rem;
+		padding: 0.2rem 0.85rem 0.2rem 0.2rem;
+		text-decoration: none;
+		transition:
+			border-color var(--transitionNormal),
+			transform var(--transitionNormal);
+		white-space: nowrap;
+	}
+
+	.overview-chips-event:hover,
+	.overview-chips-event:focus-visible {
+		border-color: var(--colorAccentMedium);
+		transform: translateY(-1px);
+	}
+
+	.overview-chips-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-chips-image {
+		border-radius: var(--radiusPill);
+		height: 1.75rem;
+		object-fit: cover;
+		width: 1.75rem;
+	}
+
+	.overview-chips-time {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-chips-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	@media not (--widthLarge) {
+		.overview-chips {
+			gap: 0.45rem 0.35rem;
+			justify-content: start;
+		}
+
+		.overview-chips-day + .overview-chips-day .overview-chips-day-name {
+			margin-inline-start: 0;
+		}
+
+		.overview-chips-event {
+			white-space: normal;
+		}
+	}
+</style>

@@ -1,7 +1,347 @@
 ---
 import { overviewDays } from "./data";
+
+const copies = [false, true];
 ---
 
-<p class="overview-ticker-stub">
-	Ticker: {overviewDays.length} days to explore.
-</p>
+<div class="overview-ticker" data-overview-ticker>
+	<button
+		aria-label="Pause the schedule ticker"
+		aria-pressed="false"
+		class="overview-ticker-toggle"
+		data-overview-ticker-toggle
+		type="button"
+	>
+		<svg aria-hidden="true" class="overview-ticker-pause" viewBox="0 0 12 12">
+			<path d="M3.5 2v8M8.5 2v8"></path>
+		</svg>
+		<svg aria-hidden="true" class="overview-ticker-play" viewBox="0 0 12 12">
+			<path d="M3.5 1.75v8.5L10 6Z"></path>
+		</svg>
+	</button>
+	<div class="overview-ticker-viewport">
+		<div class="overview-ticker-track">
+			{copies.map((duplicate) => (
+				<ul
+					aria-hidden={duplicate ? "true" : undefined}
+					class="overview-ticker-list"
+					inert={duplicate}
+				>
+					{overviewDays.map((day) => (
+						<>
+							<li class="overview-ticker-day">
+								{day.day} <span class="overview-ticker-date">{day.date}</span>
+							</li>
+							{day.events.map((event) => (
+								<li class="overview-ticker-item">
+									<a class="overview-ticker-event" href={`#${event.entryId}`}>
+										<span class="overview-ticker-time">{event.time}</span>
+										<span class="overview-ticker-name">{event.name}</span>
+										<span class="overview-ticker-location">
+											{event.location}
+										</span>
+									</a>
+									<svg
+										aria-hidden="true"
+										class="overview-ticker-squiggle"
+										viewBox="0 0 22 8"
+									>
+										<path d="M1 4q2.5-5 5 0t5 0 5 0 5 0" />
+									</svg>
+								</li>
+							))}
+						</>
+					))}
+				</ul>
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.overview-ticker {
+		align-items: center;
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-rail-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusPill);
+		display: grid;
+		gap: 0.5rem;
+		grid-template-columns: auto minmax(0, 1fr);
+		padding: 0.35rem 0.35rem 0.35rem 0.4rem;
+	}
+
+	.overview-ticker-toggle {
+		appearance: none;
+		background: var(--timeline-cap-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusPill);
+		color: var(--timeline-cap-color);
+		cursor: pointer;
+		display: grid;
+		height: 2.5rem;
+		margin: 0;
+		padding: 0;
+		place-items: center;
+		transition: border-color var(--transitionNormal);
+		width: 2.5rem;
+	}
+
+	.overview-ticker-toggle:hover {
+		border-color: var(--colorAccentMedium);
+	}
+
+	.overview-ticker-toggle:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-ticker-toggle svg {
+		fill: none;
+		height: 0.85rem;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2;
+		width: 0.85rem;
+	}
+
+	.overview-ticker-play {
+		fill: currentcolor;
+	}
+
+	.overview-ticker-toggle .overview-ticker-play,
+	.overview-ticker[data-paused] .overview-ticker-pause {
+		display: none;
+	}
+
+	.overview-ticker[data-paused] .overview-ticker-play {
+		display: block;
+	}
+
+	.overview-ticker-viewport {
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			var(--colorBlue5) 2.5rem,
+			var(--colorBlue5) calc(100% - 2.5rem),
+			transparent
+		);
+		overflow: hidden;
+		padding: 0.3rem 0;
+	}
+
+	.overview-ticker-track {
+		animation: overview-ticker-scroll 70s linear infinite;
+		display: flex;
+		width: max-content;
+	}
+
+	.overview-ticker-viewport:hover .overview-ticker-track,
+	.overview-ticker:focus-within .overview-ticker-track,
+	.overview-ticker[data-paused] .overview-ticker-track {
+		animation-play-state: paused;
+	}
+
+	@keyframes overview-ticker-scroll {
+		from {
+			transform: translateX(0);
+		}
+
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	.overview-ticker-list {
+		align-items: center;
+		display: flex;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-ticker-day {
+		background: var(--timeline-cap-background);
+		border-radius: var(--radiusPill);
+		color: var(--timeline-cap-color);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.08em;
+		margin-right: 1.25rem;
+		padding: 0.3rem 0.8rem;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.overview-ticker-date {
+		font-weight: var(--fontWeightMedium);
+		opacity: 0.8;
+	}
+
+	.overview-ticker-item {
+		align-items: center;
+		display: flex;
+		gap: 1.25rem;
+		margin-right: 1.25rem;
+	}
+
+	.overview-ticker-event {
+		align-items: baseline;
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: flex;
+		gap: 0.5rem;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.overview-ticker-event:hover .overview-ticker-name {
+		text-decoration: underline;
+		text-decoration-color: var(--colorAccentMedium);
+		text-underline-offset: 0.2em;
+	}
+
+	.overview-ticker-event:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 3px;
+	}
+
+	.overview-ticker-time,
+	.overview-ticker-name {
+		white-space: nowrap;
+	}
+
+	.overview-ticker-time {
+		color: var(--colorAccentMedium);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-ticker-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-ticker-location {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeSmaller);
+	}
+
+	.overview-ticker-squiggle {
+		fill: none;
+		flex: none;
+		height: 0.5rem;
+		stroke: rgb(from var(--colorAccentMedium) r g b / 60%);
+		stroke-linecap: round;
+		stroke-width: 1.75;
+		width: 1.4rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.overview-ticker {
+			border-radius: var(--radiusLarge);
+			grid-template-columns: minmax(0, 1fr);
+			padding: 0.75rem 1rem;
+		}
+
+		.overview-ticker-toggle,
+		.overview-ticker-list + .overview-ticker-list,
+		.overview-ticker-squiggle {
+			display: none;
+		}
+
+		.overview-ticker-viewport {
+			mask-image: none;
+		}
+
+		.overview-ticker-track {
+			width: auto;
+		}
+
+		.overview-ticker-list {
+			flex-wrap: wrap;
+			row-gap: 0.6rem;
+		}
+
+		.overview-ticker-item {
+			margin-right: 1.75rem;
+		}
+
+		.overview-ticker-event {
+			column-gap: 0.5rem;
+			flex-wrap: wrap;
+			white-space: normal;
+		}
+	}
+
+	:global(html.motion-paused) .overview-ticker {
+		border-radius: var(--radiusLarge);
+		grid-template-columns: minmax(0, 1fr);
+		padding: 0.75rem 1rem;
+	}
+
+	:global(html.motion-paused) .overview-ticker-toggle,
+	:global(html.motion-paused) .overview-ticker-list + .overview-ticker-list,
+	:global(html.motion-paused) .overview-ticker-squiggle {
+		display: none;
+	}
+
+	:global(html.motion-paused) .overview-ticker-viewport {
+		mask-image: none;
+	}
+
+	:global(html.motion-paused) .overview-ticker-track {
+		width: auto;
+	}
+
+	:global(html.motion-paused) .overview-ticker-list {
+		flex-wrap: wrap;
+		row-gap: 0.6rem;
+	}
+
+	:global(html.motion-paused) .overview-ticker-item {
+		margin-right: 1.75rem;
+	}
+
+	:global(html.motion-paused) .overview-ticker-event {
+		column-gap: 0.5rem;
+		flex-wrap: wrap;
+		white-space: normal;
+	}
+
+	@media not (--widthLarge) {
+		.overview-ticker-toggle {
+			height: 2.25rem;
+			width: 2.25rem;
+		}
+
+		.overview-ticker-name {
+			font-size: var(--fontSizeSmaller);
+		}
+
+		.overview-ticker-time,
+		.overview-ticker-location {
+			font-size: var(--fontSizeCaption);
+		}
+	}
+</style>
+
+<script>
+	for (const ticker of document.querySelectorAll<HTMLElement>(
+		"[data-overview-ticker]",
+	)) {
+		const toggle = ticker.querySelector<HTMLButtonElement>(
+			"[data-overview-ticker-toggle]",
+		);
+
+		toggle?.addEventListener("click", () => {
+			const paused = !ticker.hasAttribute("data-paused");
+			ticker.toggleAttribute("data-paused", paused);
+			toggle.setAttribute("aria-pressed", `${paused}`);
+		});
+	}
+</script>

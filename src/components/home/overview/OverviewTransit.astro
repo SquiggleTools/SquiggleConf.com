@@ -1,7 +1,346 @@
 ---
 import { overviewDays } from "./data";
+
+const venues = [
+	...new Set(overviewDays.flatMap((day) => day.events.map((e) => e.location))),
+];
+
+const venueColor = (location: string) =>
+	`--overview-transit-color: var(--overview-transit-venue-${venues.indexOf(location)})`;
 ---
 
-<p class="overview-transit-stub">
-	Transit map: {overviewDays.length} days to explore.
-</p>
+<div class="overview-transit">
+	<div class="overview-transit-lines">
+		{overviewDays.map((day) => (
+			<div
+				class="overview-transit-line"
+				style={`--overview-transit-count: ${day.events.length}`}
+			>
+				<h3 class="overview-transit-day">
+					<span class="overview-transit-day-name">{day.day}</span>
+					<span class="overview-transit-date">{day.date}</span>
+				</h3>
+				<ol class="overview-transit-stops">
+					{day.events.map((event) => (
+						<li
+							class="overview-transit-stop"
+							style={venueColor(event.location)}
+						>
+							<a class="overview-transit-link" href={`#${event.entryId}`}>
+								<span class="overview-transit-time">{event.time}</span>
+								<span aria-hidden="true" class="overview-transit-station" />
+								<span class="overview-transit-name">
+									{event.name}
+									<span class="overview-transit-hidden">
+										at {event.location}
+									</span>
+								</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</div>
+		))}
+	</div>
+	<ul aria-label="Venues" class="overview-transit-legend">
+		{venues.map((venue) => (
+			<li class="overview-transit-venue" style={venueColor(venue)}>
+				{venue}
+			</li>
+		))}
+	</ul>
+</div>
+
+<style>
+	.overview-transit {
+		--overview-transit-venue-0: var(--colorViolet);
+		--overview-transit-venue-1: var(--colorAccentMedium);
+		--overview-transit-venue-2: var(--colorTerminalOrange);
+		--overview-transit-venue-3: color-mix(
+			in srgb,
+			color-mix(
+				in srgb,
+				color-mix(in srgb, var(--colorBlue2), var(--colorSunrise)) 70%,
+				var(--colorBlue4)
+			),
+			color-mix(in srgb, var(--colorSunrise) 60%, var(--colorBlue2))
+				var(--themeDarkness)
+		);
+		--overview-transit-venue-4: color-mix(
+			in srgb,
+			var(--colorUnhappyStrong),
+			var(--colorUnhappy) var(--themeDarkness)
+		);
+		--overview-transit-station-fill: color-mix(
+			in srgb,
+			var(--colorWhite),
+			var(--colorBlue5) var(--themeDarkness)
+		);
+		--overview-transit-thickness: 0.5rem;
+		--overview-transit-time-height: 1.6rem;
+		--overview-transit-station-size: 1.15rem;
+
+		display: grid;
+		gap: 1rem;
+	}
+
+	.overview-transit-lines {
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 6fr);
+	}
+
+	.overview-transit-line {
+		align-content: start;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.overview-transit-day {
+		align-items: baseline;
+		display: flex;
+		gap: 0.5rem;
+		justify-self: start;
+		margin: 0;
+	}
+
+	.overview-transit-day-name {
+		background: var(--colorHeading);
+		border-radius: var(--radiusSmall);
+		color: var(--overview-transit-station-fill);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+		letter-spacing: 0.06em;
+		padding: 0.15rem 0.5rem;
+		text-transform: uppercase;
+	}
+
+	.overview-transit-date {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+	}
+
+	.overview-transit-stops {
+		display: grid;
+		grid-template-columns: repeat(
+			var(--overview-transit-count),
+			minmax(0, 1fr)
+		);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-transit-stop {
+		display: grid;
+		position: relative;
+	}
+
+	.overview-transit-stop::before {
+		background: var(--overview-transit-color);
+		content: "";
+		height: var(--overview-transit-thickness);
+		inset-inline: 0;
+		position: absolute;
+		top: calc(
+			var(--overview-transit-time-height) +
+				(
+					var(--overview-transit-station-size) -
+						var(--overview-transit-thickness)
+				) /
+				2
+		);
+	}
+
+	.overview-transit-stop:first-child::before {
+		border-end-start-radius: var(--radiusPill);
+		border-start-start-radius: var(--radiusPill);
+		left: calc(50% - 1.25rem);
+	}
+
+	.overview-transit-stop:last-child::before {
+		border-end-end-radius: var(--radiusPill);
+		border-start-end-radius: var(--radiusPill);
+		right: calc(50% - 1.25rem);
+	}
+
+	.overview-transit-stop:only-child::before {
+		left: 12%;
+		right: 12%;
+	}
+
+	.overview-transit-link {
+		border-radius: var(--radiusSmall);
+		color: inherit;
+		display: grid;
+		grid-template-rows:
+			var(--overview-transit-time-height) var(--overview-transit-station-size)
+			auto;
+		justify-items: center;
+		padding-bottom: 0.25rem;
+		position: relative;
+		row-gap: 0;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.overview-transit-link:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.overview-transit-time {
+		align-self: start;
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightBold);
+	}
+
+	.overview-transit-station {
+		background: var(--overview-transit-station-fill);
+		border: 0.22rem solid var(--colorHeading);
+		border-radius: var(--radiusPill);
+		height: var(--overview-transit-station-size);
+		transition: transform var(--transitionNormal);
+		width: var(--overview-transit-station-size);
+	}
+
+	.overview-transit-link:hover .overview-transit-station,
+	.overview-transit-link:focus-visible .overview-transit-station {
+		transform: scale(1.25);
+	}
+
+	.overview-transit-name {
+		color: var(--colorHeading);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightBold);
+		line-height: 1.2;
+		padding: 0.5rem 0.35rem 0;
+	}
+
+	.overview-transit-link:hover .overview-transit-name {
+		text-decoration: underline;
+		text-decoration-color: var(--overview-transit-color);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+	}
+
+	.overview-transit-hidden {
+		block-size: 1px;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		overflow: hidden;
+		position: absolute;
+		white-space: nowrap;
+	}
+
+	.overview-transit-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.25rem;
+		justify-content: center;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.overview-transit-venue {
+		align-items: center;
+		color: var(--colorMuted);
+		display: flex;
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightMedium);
+		gap: 0.45rem;
+	}
+
+	.overview-transit-venue::before {
+		background: var(--overview-transit-color);
+		border-radius: var(--radiusPill);
+		content: "";
+		height: 0.4rem;
+		width: 1.25rem;
+	}
+
+	@media not (--widthLarge) {
+		.overview-transit-lines {
+			gap: 1.25rem;
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-transit-stops {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-transit-stop::before {
+			bottom: 0;
+			height: auto;
+			inset-inline: auto;
+			left: calc(
+				(
+						var(--overview-transit-station-size) -
+							var(--overview-transit-thickness)
+					) /
+					2
+			);
+			top: 0;
+			width: var(--overview-transit-thickness);
+		}
+
+		.overview-transit-stop:first-child::before {
+			border-radius: var(--radiusPill) var(--radiusPill) 0 0;
+			left: calc(
+				(
+						var(--overview-transit-station-size) -
+							var(--overview-transit-thickness)
+					) /
+					2
+			);
+			right: auto;
+			top: 0.35rem;
+		}
+
+		.overview-transit-stop:last-child::before {
+			border-radius: 0 0 var(--radiusPill) var(--radiusPill);
+			bottom: 0.35rem;
+			right: auto;
+		}
+
+		.overview-transit-stop:only-child::before {
+			border-radius: var(--radiusPill);
+			bottom: 0;
+			top: 0;
+		}
+
+		.overview-transit-link {
+			align-items: center;
+			column-gap: 0.75rem;
+			grid-template:
+				"station name time" auto
+				/ var(--overview-transit-station-size) minmax(0, 1fr) auto;
+			padding-block: 0.45rem;
+			text-align: start;
+		}
+
+		.overview-transit-station {
+			grid-area: station;
+		}
+
+		.overview-transit-name {
+			grid-area: name;
+			justify-self: start;
+			padding: 0;
+		}
+
+		.overview-transit-time {
+			align-self: center;
+			grid-area: time;
+		}
+
+		.overview-transit-legend {
+			justify-content: start;
+		}
+	}
+</style>
