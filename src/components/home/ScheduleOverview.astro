@@ -132,7 +132,13 @@ const explorations = [
 	<h2 class="schedule-overview-label" id="overview">
 		Overview
 	</h2>
-	<div class="schedule-overview-switcher">
+	<div
+		aria-label="Overview explorations"
+		class="schedule-overview-switcher"
+		data-overview-switcher
+		popover="manual"
+		role="group"
+	>
 		<button
 			aria-label="Previous exploration"
 			class="schedule-overview-step"
@@ -208,16 +214,31 @@ const explorations = [
 	}
 
 	.schedule-overview-switcher {
+		backdrop-filter: var(--backdropFrosted);
+		background: var(--timeline-cap-background);
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusLarge);
+		box-shadow: 0 0.5rem 1.5rem rgb(from var(--colorBlue5) r g b / 30%);
+		color: inherit;
+		gap: 0.75rem;
+		inset: auto 1rem 1rem auto;
+		margin: 0;
+		max-width: min(22rem, calc(100vw - 2rem));
+		padding: 0.5rem 0.65rem;
+		position: fixed;
+	}
+
+	.schedule-overview-switcher:popover-open {
 		align-items: center;
 		display: flex;
-		gap: 0.75rem;
-		justify-content: center;
 	}
 
 	.schedule-overview-status {
 		color: var(--colorMuted);
+		flex: 1;
 		font-size: var(--fontSizeSmaller);
 		margin: 0;
+		min-width: 0;
 		text-align: center;
 	}
 
@@ -302,6 +323,18 @@ const explorations = [
 			url.searchParams.set("overview", `${activeIndex + 1}`);
 			window.history.replaceState(window.history.state, "", url);
 		};
+
+		const switcher = gallery.querySelector<HTMLElement>(
+			"[data-overview-switcher]",
+		);
+		if (switcher) {
+			new IntersectionObserver((entries) => {
+				const visible = !!entries.at(-1)?.isIntersecting;
+				if (visible !== switcher.matches(":popover-open")) {
+					switcher.togglePopover(visible);
+				}
+			}).observe(gallery);
+		}
 
 		const requested = Number(
 			new URLSearchParams(window.location.search).get("overview"),
