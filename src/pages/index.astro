@@ -39,6 +39,7 @@ import PhotoMarquee from "~/components/home/PhotoMarquee.astro";
 import PhotoTabs from "~/components/home/PhotoTabs.astro";
 import PostcardGallery from "~/components/home/PostcardGallery.astro";
 import ScheduleOverview from "~/components/home/ScheduleOverview.astro";
+import SectionLabel from "~/components/home/SectionLabel.astro";
 import TerminalShopButton from "~/components/home/TerminalShopButton.astro";
 import TimelineCopy from "~/components/home/timeline/TimelineCopy.astro";
 import TimelineDayCap from "~/components/home/timeline/TimelineDayCap.astro";
@@ -154,6 +155,9 @@ const eventSchema = {
 			<CfpOpens />
 			<ScheduleOverview />
 			<CfpApply />
+			<div class="timeline-label">
+				<SectionLabel id="timeline">Timeline</SectionLabel>
+			</div>
 			<TimelineGrid>
 				<TimelineDayCap date={eventDateEve} day="Thursday">
 					<div class="timeline-grid-intro">
@@ -704,6 +708,14 @@ const eventSchema = {
 		.top :global(.postcard-flip) {
 			margin-top: 0.5rem;
 		}
+	}
+
+	.timeline-label {
+		margin: 0 auto 1.25rem;
+		max-width: var(--sizeContentAreaWide);
+		padding: 0 1rem;
+		position: relative;
+		z-index: 1;
 	}
 
 	.timeline-grid-intro {
