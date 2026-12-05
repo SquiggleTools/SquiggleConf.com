@@ -47,6 +47,11 @@ export interface PhotoData {
 	image: ImageMetadata;
 }
 
+export interface PhotoHighlightData extends PhotoData {
+	description: string;
+	title: string;
+}
+
 export interface TalkCardData extends PersonCardData {
 	title: string;
 }

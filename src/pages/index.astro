@@ -35,6 +35,7 @@ import LunchCarousel from "~/components/home/LunchCarousel.astro";
 import LunchMap from "~/components/home/LunchMap.astro";
 import PersonCard from "~/components/home/PersonCard.astro";
 import PhotoMarquee from "~/components/home/PhotoMarquee.astro";
+import PhotoTabs from "~/components/home/PhotoTabs.astro";
 import PostcardGallery from "~/components/home/PostcardGallery.astro";
 import TerminalShopButton from "~/components/home/TerminalShopButton.astro";
 import TimelineCopy from "~/components/home/timeline/TimelineCopy.astro";
@@ -53,8 +54,7 @@ import TimelineSection from "~/components/home/timeline/TimelineSection.astro";
 import TimelineTalksTurtle from "~/components/home/timeline/TimelineTalksTurtle.astro";
 import TimelineVenue from "~/components/home/timeline/TimelineVenue.astro";
 import {
-	urbanWildBowlingPhotos,
-	urbanWildLoungePhotos,
+	urbanWildAfterPartyHighlights,
 	urbanWildVenuePhotos,
 } from "~/components/home/urbanWildPhotos";
 import Registration from "~/components/Registration.astro";
@@ -553,25 +553,10 @@ const eventSchema = {
 					<TimelineCopy>
 						<p>SquiggleConf isn't over yet! There's more!</p>
 					</TimelineCopy>
-					<TimelineCopy class="afterparty-copy" heading="Arcade Bowling">
-						<p>
-							Urban Wild has interactive arcade bowling that projects minigames
-							onto the lanes!
-						</p>
-					</TimelineCopy>
-					<PhotoMarquee
-						ariaLabel="Arcade bowling photos"
-						photos={urbanWildBowlingPhotos}
-					/>
-					<TimelineCopy class="afterparty-copy" heading="Chillax">
-						<p>
-							Plenty of places to hang with the other devs you met throughout
-							the day!
-						</p>
-					</TimelineCopy>
-					<PhotoMarquee
-						ariaLabel="Lounge and patio photos"
-						photos={urbanWildLoungePhotos}
+					<PhotoTabs
+						ariaLabel="After party highlights"
+						highlights={urbanWildAfterPartyHighlights}
+						id="after-party-highlights"
 					/>
 				</TimelineEntry>
 
@@ -767,10 +752,6 @@ const eventSchema = {
 
 	.imax-collage {
 		margin: 1.9rem 0 1.1rem;
-	}
-
-	.afterparty-copy {
-		margin-top: 1.25rem;
 	}
 
 	.fun-run-collage {
