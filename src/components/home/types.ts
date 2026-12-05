@@ -46,7 +46,6 @@ export interface OverviewEventData {
 	location: string;
 	name: string;
 	startHour: number;
-	time: string;
 }
 
 export interface PersonCardData {

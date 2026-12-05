@@ -96,9 +96,6 @@ const days = overviewDays.map((day, dayIndex) => {
 											class="overview-time-of-day-event"
 											href={`#${event.entryId}`}
 										>
-											<span class="overview-time-of-day-time">
-												{event.time}
-											</span>
 											<span class="overview-time-of-day-event-name">
 												{event.name}
 											</span>
@@ -301,12 +298,6 @@ const days = overviewDays.map((day, dayIndex) => {
 	.overview-time-of-day-event:focus-visible {
 		outline: 2px solid var(--colorAccentMedium);
 		outline-offset: 2px;
-	}
-
-	.overview-time-of-day-time {
-		color: var(--colorMuted);
-		font-size: var(--fontSizeCaption);
-		font-weight: var(--fontWeightBold);
 	}
 
 	.overview-time-of-day-event-name {
