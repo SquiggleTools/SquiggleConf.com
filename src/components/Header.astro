@@ -217,19 +217,25 @@ const ticketsButton = {
 	}
 
 	.header-links:popover-open {
+		backdrop-filter: var(--backdropFrosted);
 		background: color-mix(
 			in srgb,
-			var(--colorWhite),
-			var(--colorBlue4) var(--themeDarkness)
+			rgb(from var(--colorFrost1) r g b / 88%),
+			rgb(from var(--colorBlue5) r g b / 94%) var(--themeDarkness)
 		);
 		border: 1px solid
 			color-mix(
 				in srgb,
 				rgb(from var(--colorBlue4) r g b / 18%),
-				var(--colorBlue3) var(--themeDarkness)
+				rgb(from var(--colorBlue3) r g b / 80%) var(--themeDarkness)
 			);
 		border-radius: var(--radiusLarge);
-		box-shadow: 0 0.5rem 1.5rem var(--colorTextShadow);
+		box-shadow: 0 0.75rem 2rem
+			color-mix(
+				in srgb,
+				rgb(from var(--colorBlue4) r g b / 18%),
+				rgb(from var(--colorBlue5) r g b / 60%) var(--themeDarkness)
+			);
 		color: inherit;
 		display: flex;
 		flex-direction: column;
@@ -238,7 +244,7 @@ const ticketsButton = {
 		font-weight: var(--fontWeightBold);
 		gap: 0.5rem;
 		height: auto;
-		inset: 1.5rem 5vw auto auto;
+		inset: calc(1rem - 1px) calc(5vw - 0.5rem - 1px) auto auto;
 		line-height: 1.5;
 		margin: 0;
 		min-width: min(20rem, 100vw - 2rem);
@@ -250,7 +256,7 @@ const ticketsButton = {
 	}
 
 	.header-no-logo .header-links:popover-open {
-		top: calc(5vw - 0.6rem);
+		top: calc(5vw - 1.1rem - 1px);
 	}
 
 	.header-links:popover-open .header-button {
