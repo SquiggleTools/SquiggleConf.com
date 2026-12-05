@@ -19,14 +19,14 @@ export const urbanWildAfterPartyHighlights: readonly PhotoHighlightData[] = [
 	{
 		alt: "Bowling lanes lit by projected games",
 		description:
-			"Urban Wild has interactive arcade bowling that projects minigames onto the lanes!",
+			"Urban Wild has interactive arcade bowling that projects minigames onto the lanes.",
 		image: projectedLanes,
 		title: "Arcade Bowling",
 	},
 	{
 		alt: "Orange sofas and blue booths in the lounge",
 		description:
-			"Plenty of places to hang with the other devs you met throughout the day!",
+			"Plenty of places to hang with the other devs you met throughout the day.",
 		image: loungeBooths,
 		title: "Chillax",
 	},

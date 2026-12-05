@@ -44,10 +44,10 @@ const responses: Record<Outcome, { message: string; status: number }> = {
 	},
 	invalid: { message: "Please enter a valid email address.", status: 400 },
 	pending: {
-		message: "Almost there! Check your email to confirm your subscription.",
+		message: "Almost there. Check your email to confirm your subscription.",
 		status: 200,
 	},
-	subscribed: { message: "Thanks for signing up!", status: 200 },
+	subscribed: { message: "Thanks for signing up.", status: 200 },
 	unavailable: { message: "Newsletter signup is unavailable", status: 503 },
 	unverified: {
 		message: "We couldn't verify your signup. Please try again.",
