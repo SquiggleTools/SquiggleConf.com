@@ -21,6 +21,7 @@ import harbor from "~/assets/stills/boston-harbor.webp";
 import Button from "~/components/Button.astro";
 import DeepSeaSurface from "~/components/DeepSeaSurface.astro";
 import Hero from "~/components/hero/Hero.astro";
+import CfpApply from "~/components/home/cfp/CfpApply.astro";
 import CfpOpens from "~/components/home/cfp/CfpOpens.astro";
 import Collage from "~/components/home/Collage.astro";
 import {
@@ -152,6 +153,7 @@ const eventSchema = {
 			<TimelineFishLayer swimUntil="talks-morning" />
 			<CfpOpens />
 			<ScheduleOverview />
+			<CfpApply />
 			<TimelineGrid>
 				<TimelineDayCap date={eventDateEve} day="Thursday">
 					<div class="timeline-grid-intro">

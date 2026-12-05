@@ -1,39 +1,23 @@
 ---
 import Bubbles from "~/components/Bubbles.astro";
 import LightRays from "~/components/LightRays.astro";
-import { cfpCloseDate } from "~/data/event";
-import { currentYear } from "~/data/years";
 
-import TimelineHeading from "../timeline/TimelineHeading.astro";
 import CfpPerson from "./CfpPerson.astro";
 import { cfpLineup } from "./data";
 ---
 
 <section
-	aria-labelledby="cfp-opens-heading"
+	aria-labelledby="cfp-opens-label"
 	class="cfp-opens"
 	data-pause-offscreen
 >
 	<LightRays />
 	<Bubbles class="cfp-opens-bubbles" count={42} />
 	<div class="cfp-opens-inner">
-		<div class="cfp-opens-headline">
-			<p class="cfp-opens-eyebrow" id="call-for-proposals">
-				<a href="#call-for-proposals">Call for proposals</a>
-			</p>
-			<TimelineHeading
-				class="cfp-opens-heading"
-				id="cfp-opens-heading"
-				level="h2"
-			>
-				CFP Open Until{" "}
-				<span class="cfp-opens-date">
-					{cfpCloseDate}, {currentYear}
-				</span>
-			</TimelineHeading>
-		</div>
-		<p class="cfp-opens-label">Launch Lineup</p>
-		<ul aria-label="Launch lineup" class="cfp-opens-people">
+		<h2 class="cfp-opens-label" id="cfp-opens-label">
+			Launch Lineup
+		</h2>
+		<ul aria-labelledby="cfp-opens-label" class="cfp-opens-people">
 			{cfpLineup.map((person) => (
 				<CfpPerson person={person} />
 			))}
@@ -66,53 +50,6 @@ import { cfpLineup } from "./data";
 		max-width: var(--sizeContentAreaWide);
 		position: relative;
 		z-index: 1;
-	}
-
-	.cfp-opens-headline {
-		display: grid;
-		gap: 0.25rem;
-		margin-bottom: calc(-0.5 * clamp(2.5rem, 5vw, 4rem));
-	}
-
-	.cfp-opens-eyebrow {
-		color: color-mix(
-			in srgb,
-			var(--colorBlue4),
-			var(--colorBlue1) var(--themeDarknessText)
-		);
-		font-family: var(--fontFamilyHeading);
-		font-size: var(--fontSizeSmall);
-		font-weight: var(--fontWeightSemibold);
-		letter-spacing: 0.08em;
-		margin: 0;
-		scroll-margin-top: 2rem;
-		text-transform: uppercase;
-	}
-
-	.cfp-opens-eyebrow a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.cfp-opens-eyebrow a:is(:hover, :focus-visible) {
-		text-decoration: underline;
-	}
-
-	.cfp-opens-heading {
-		font-size: min(clamp(2rem, 5vw, 3.75rem), 11vw);
-		font-style: italic;
-		line-height: 1.05;
-		margin: 0;
-	}
-
-	.cfp-opens-date {
-		color: color-mix(
-			in srgb,
-			var(--colorBlue3),
-			var(--colorBlue2) var(--themeDarknessText)
-		);
-		text-shadow: 0 0 2rem rgb(from var(--colorBlue2) r g b / 15%);
-		white-space: nowrap;
 	}
 
 	.cfp-opens-label {
@@ -174,10 +111,6 @@ import { cfpLineup } from "./data";
 	}
 
 	@media not (--widthLarge) {
-		.cfp-opens-headline {
-			text-align: center;
-		}
-
 		.cfp-opens {
 			--cfp-avatar-size: min(5rem, 25vw);
 		}

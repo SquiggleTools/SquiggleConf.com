@@ -1,0 +1,88 @@
+---
+import Button from "~/components/Button.astro";
+import { cfpCloseDate } from "~/data/event";
+import { links } from "~/data/links";
+import { currentYear } from "~/data/years";
+
+import TimelineHeading from "../timeline/TimelineHeading.astro";
+---
+
+<section aria-labelledby="cfp-apply-heading" class="cfp-apply">
+	<p class="cfp-apply-eyebrow" id="call-for-proposals">
+		<a href="#call-for-proposals">Call for proposals</a>
+	</p>
+	<TimelineHeading class="cfp-apply-heading" id="cfp-apply-heading" level="h2">
+		CFP Open Until{" "}
+		<span class="cfp-apply-date">
+			{cfpCloseDate}, {currentYear}
+		</span>
+	</TimelineHeading>
+	<Button
+		as="a"
+		class="cfp-apply-button"
+		href={links.cfp}
+		size="large"
+		variant="emphasized"
+	>
+		Apply to the CFP
+	</Button>
+</section>
+
+<style>
+	.cfp-apply {
+		display: grid;
+		gap: 0.25rem;
+		justify-items: center;
+		margin: 0 auto 4rem;
+		max-width: var(--sizeContentAreaWide);
+		padding: 0 1rem;
+		position: relative;
+		text-align: center;
+		z-index: 1;
+	}
+
+	.cfp-apply-eyebrow {
+		color: color-mix(
+			in srgb,
+			var(--colorBlue4),
+			var(--colorBlue1) var(--themeDarknessText)
+		);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightSemibold);
+		letter-spacing: 0.08em;
+		margin: 0;
+		scroll-margin-top: 2rem;
+		text-transform: uppercase;
+	}
+
+	.cfp-apply-eyebrow a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.cfp-apply-eyebrow a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+
+	.cfp-apply-heading {
+		font-size: min(clamp(2rem, 5vw, 3.75rem), 11vw);
+		font-style: italic;
+		line-height: 1.05;
+		margin: 0;
+	}
+
+	.cfp-apply-date {
+		color: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarknessText)
+		);
+		text-shadow: 0 0 2rem rgb(from var(--colorBlue2) r g b / 15%);
+		white-space: nowrap;
+	}
+
+	.cfp-apply :global(.cfp-apply-button) {
+		margin-top: 1.5rem;
+	}
+</style>
