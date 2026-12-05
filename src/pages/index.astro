@@ -37,6 +37,7 @@ import PersonCard from "~/components/home/PersonCard.astro";
 import PhotoMarquee from "~/components/home/PhotoMarquee.astro";
 import PhotoTabs from "~/components/home/PhotoTabs.astro";
 import PostcardGallery from "~/components/home/PostcardGallery.astro";
+import ScheduleOverview from "~/components/home/ScheduleOverview.astro";
 import TerminalShopButton from "~/components/home/TerminalShopButton.astro";
 import TimelineCopy from "~/components/home/timeline/TimelineCopy.astro";
 import TimelineDayCap from "~/components/home/timeline/TimelineDayCap.astro";
@@ -150,6 +151,7 @@ const eventSchema = {
 		<TimelineSection>
 			<TimelineFishLayer swimUntil="talks-morning" />
 			<CfpOpens />
+			<ScheduleOverview />
 			<TimelineGrid>
 				<TimelineDayCap date={eventDateEve} day="Thursday">
 					<div class="timeline-grid-intro">
