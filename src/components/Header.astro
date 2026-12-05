@@ -30,7 +30,7 @@ function getAriaCurrent(href: string) {
 }
 
 const navLinks = [
-	{ href: "/articles", text: "Articles" },
+	{ href: "/info", text: "Info" },
 	{ href: "https://shop.squiggle.tools", text: "Shop" },
 	...(year === currentYear ? [] : [{ href: "/", text: currentYear }]),
 ].map(({ href, text }) => ({
