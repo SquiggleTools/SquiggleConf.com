@@ -1,5 +1,6 @@
 ---
 import Button from "~/components/Button.astro";
+import FadedPanel from "~/components/FadedPanel.astro";
 import { cfpCloseDate } from "~/data/event";
 import { links } from "~/data/links";
 import { currentYear } from "~/data/years";
@@ -8,37 +9,47 @@ import TimelineHeading from "../timeline/TimelineHeading.astro";
 ---
 
 <section aria-labelledby="cfp-apply-heading" class="cfp-apply">
-	<p class="cfp-apply-eyebrow" id="call-for-proposals">
-		<a href="#call-for-proposals">Call for proposals</a>
-	</p>
-	<TimelineHeading class="cfp-apply-heading" id="cfp-apply-heading" level="h2">
-		CFP Open Until{" "}
-		<span class="cfp-apply-date">
-			{cfpCloseDate}, {currentYear}
-		</span>
-	</TimelineHeading>
-	<Button
-		as="a"
-		class="cfp-apply-button"
-		href={links.cfp}
-		size="large"
-		variant="emphasized"
-	>
-		Apply to the CFP
-	</Button>
+	<FadedPanel class="cfp-apply-panel">
+		<p class="cfp-apply-eyebrow" id="call-for-proposals">
+			<a href="#call-for-proposals">Call for proposals</a>
+		</p>
+		<TimelineHeading
+			class="cfp-apply-heading"
+			id="cfp-apply-heading"
+			level="h2"
+		>
+			CFP Open Until{" "}
+			<span class="cfp-apply-date">
+				{cfpCloseDate}, {currentYear}
+			</span>
+		</TimelineHeading>
+		<Button
+			as="a"
+			class="cfp-apply-button"
+			href={links.cfp}
+			size="large"
+			variant="emphasized"
+		>
+			Apply to the CFP
+		</Button>
+	</FadedPanel>
 </section>
 
 <style>
 	.cfp-apply {
-		display: grid;
-		gap: 0.25rem;
-		justify-items: center;
 		margin: 0 auto 4rem;
 		max-width: var(--sizeContentAreaWide);
 		padding: 0 1rem;
 		position: relative;
-		text-align: center;
 		z-index: 1;
+	}
+
+	.cfp-apply :global(.cfp-apply-panel) {
+		display: grid;
+		gap: 0.25rem;
+		justify-items: center;
+		padding-block: clamp(2rem, 5vw, 3rem);
+		text-align: center;
 	}
 
 	.cfp-apply-eyebrow {
