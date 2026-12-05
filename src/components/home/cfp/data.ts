@@ -34,7 +34,6 @@ export const cfpLaunchSpeakers = [
 		qualification: "AI Dx at WorkOS",
 	},
 	{
-		detail: "fireside chat host",
 		image: dillonMulroy,
 		name: "Dillon Mulroy",
 		qualification: "engineer at Anthropic",
