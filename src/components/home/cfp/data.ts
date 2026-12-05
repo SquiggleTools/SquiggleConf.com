@@ -1,7 +1,9 @@
+import dillonMulroy from "~/assets/avatars/dillon-mulroy.webp";
 import fredKSchott from "~/assets/avatars/fred-k-schott.webp";
 import kadiKraman from "~/assets/avatars/kadi-kraman.webp";
 import maddyMontaquila from "~/assets/avatars/maddy-montaquila.webp";
 import nickNisi from "~/assets/avatars/nick-nisi.webp";
+import ryanDahl from "~/assets/avatars/ryan-dahl.webp";
 import thePrimeagen from "~/assets/avatars/theprimeagen.webp";
 import tjDevries from "~/assets/avatars/tj-devries.webp";
 import syntax from "~/assets/logos/syntax.svg";
@@ -31,6 +33,12 @@ export const cfpLaunchSpeakers = [
 		name: "Nick Nisi",
 		qualification: "AI Dx at WorkOS",
 	},
+	{
+		detail: "fireside chat host",
+		image: dillonMulroy,
+		name: "Dillon Mulroy",
+		qualification: "engineer at Anthropic",
+	},
 ] satisfies readonly CfpPersonData[];
 
 export const cfpHosts = [
@@ -43,6 +51,12 @@ export const cfpHosts = [
 		image: syntax,
 		name: "Syntax.fm",
 		qualification: "live podcast recording",
+	},
+	{
+		detail: "fireside chat",
+		image: ryanDahl,
+		name: "Ryan Dahl",
+		qualification: "creator of Node.js and Deno",
 	},
 	{
 		detail: "MC",

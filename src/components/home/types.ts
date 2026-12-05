@@ -6,6 +6,7 @@ export type CollageLayout =
 	| "avatar-trio"
 	| "duo"
 	| "feature-five"
+	| "feature-pair"
 	| "trio"
 	| "trio-compact";
 

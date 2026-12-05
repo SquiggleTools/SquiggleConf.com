@@ -8,12 +8,8 @@ import funrun2 from "~/assets/2027/fun-run-2.webp";
 import milkcookies1 from "~/assets/2027/milkcookies-1.webp";
 import milkcookies2 from "~/assets/2027/milkcookies-2.webp";
 import milkcookies3 from "~/assets/2027/milkcookies-3.webp";
+import simonsTheaterSeats from "~/assets/2027/simons-theater-seats.webp";
 import simonsTheater from "~/assets/2027/simons-theater.webp";
-import urbanwild1 from "~/assets/2027/urbanwild-1.webp";
-import urbanwild2 from "~/assets/2027/urbanwild-2.webp";
-import urbanwild3 from "~/assets/2027/urbanwild-3.webp";
-import urbanwild4 from "~/assets/2027/urbanwild-4.webp";
-import urbanwild5 from "~/assets/2027/urbanwild-5.webp";
 import dillonMulroy from "~/assets/avatars/dillon-mulroy.webp";
 import ryanDahl from "~/assets/avatars/ryan-dahl.webp";
 import scottTolinski from "~/assets/avatars/scott-tolinski.webp";
@@ -56,7 +52,11 @@ import TimelineRail from "~/components/home/timeline/TimelineRail.astro";
 import TimelineSection from "~/components/home/timeline/TimelineSection.astro";
 import TimelineTalksTurtle from "~/components/home/timeline/TimelineTalksTurtle.astro";
 import TimelineVenue from "~/components/home/timeline/TimelineVenue.astro";
-import { urbanWildPhotos } from "~/components/home/urbanWildPhotos";
+import {
+	urbanWildBowlingPhotos,
+	urbanWildLoungePhotos,
+	urbanWildVenuePhotos,
+} from "~/components/home/urbanWildPhotos";
 import Registration from "~/components/Registration.astro";
 import SponsorsAndPartners from "~/components/SponsorsAndPartners.astro";
 import {
@@ -257,23 +257,28 @@ const eventSchema = {
 					time="8am"
 					venue="aquarium"
 				>
-					<TimelineMedia>
-						<TimelineImage
-							alt="Presenter on stage inside the Simons IMAX Theater"
-							class="event-image-wide"
-							effect="zoom"
-							size={224}
-							src={simonsTheater}
-							zoomOrigin="top right"
-						/>
-						<TimelineCopy>
-							<p>
-								The talks take place in an IMAX theater. That means super
-								comfortable seats, great visibility, and a 60ft high screen.
-							</p>
-							<p>Also, a penguin exhibit next door.</p>
-						</TimelineCopy>
-					</TimelineMedia>
+					<Collage
+						ariaLabel="Simons IMAX Theater photos"
+						class="imax-collage"
+						layout="feature-pair"
+						photos={[
+							{
+								alt: "Presenter on stage inside the Simons IMAX Theater",
+								src: simonsTheater,
+							},
+							{
+								alt: "Rows of seats facing the Simons IMAX Theater screen",
+								src: simonsTheaterSeats,
+							},
+						]}
+					/>
+					<TimelineCopy>
+						<p>
+							The talks take place in an IMAX theater. That means super
+							comfortable seats, great visibility, and a 60ft high screen.
+						</p>
+						<p>Also, a penguin exhibit next door.</p>
+					</TimelineCopy>
 				</TimelineEntry>
 
 				<TimelineRail span={2} time="9am" />
@@ -439,21 +444,32 @@ const eventSchema = {
 					time="6pm"
 					venue="urbanWild"
 				>
-					<PhotoMarquee
-						ariaLabel="Urban Wild photos"
-						photos={urbanWildPhotos}
-					/>
 					<TimelineCopy>
 						<p>
 							The rest of the night takes place at Urban Wild Boston. Also the
 							last clue of the Scavenger Hunt may or may not be here.......
 						</p>
 					</TimelineCopy>
+					<PhotoMarquee
+						ariaLabel="Urban Wild venue photos"
+						photos={urbanWildVenuePhotos}
+					/>
+					<TimelineCopy>
+						<p>
+							<TimelineLink href="https://maps.app.goo.gl/NnTnFpXjLDjF1TLv9">
+								Urban Wild Boston
+							</TimelineLink>{" "}
+							is a nearby sprawling entertainment venue, bar, and restaurant
+							featuring high-tech digital bowling, live music, and
+							indoor-outdoor lawn games. The Urban Wild stage will host the rest
+							of the night's events.
+						</p>
+					</TimelineCopy>
 				</TimelineEntry>
 
 				<TimelineEntry
 					entryId="live-podcast-recording"
-					heading="Live Podcast Recording"
+					heading="Syntax.fm with ThePrimeagen"
 					time="6pm"
 					venue="urbanWild"
 				>
@@ -500,7 +516,8 @@ const eventSchema = {
 
 				<TimelineEntry
 					entryId="fireside-chat"
-					heading="Fireside Chat: The Fight for the JavaScript Trademark"
+					heading="Fireside Chat with Ryan Dahl"
+					subtitle="The Fight for the JavaScript Trademark"
 					time="7pm"
 					venue="urbanWild"
 				>
@@ -533,41 +550,29 @@ const eventSchema = {
 					timeMode="range"
 					venue="urbanWild"
 				>
-					<Collage
-						ariaLabel="After party collage"
-						class="afterparty-collage"
-						layout="feature-five"
-						photos={[
-							{
-								alt: "Urban Wild lounge with orange sofas under string lights",
-								src: urbanwild1,
-							},
-							{
-								alt: "Bowler mid-throw on a lane with a glowing score display",
-								src: urbanwild2,
-							},
-							{
-								alt: "Urban Wild bar and lounge seating under purple lights",
-								src: urbanwild3,
-							},
-							{
-								alt: "Mural-covered entrance tunnel at Urban Wild",
-								src: urbanwild4,
-							},
-							{
-								alt: "Friends bowling beneath overhead scoreboards",
-								src: urbanwild5,
-							},
-						]}
-					/>
 					<TimelineCopy>
+						<p>SquiggleConf isn't over yet! There's more!</p>
+					</TimelineCopy>
+					<TimelineCopy class="afterparty-copy" heading="Arcade Bowling">
 						<p>
-							After the podcast and fireside chat, we'll switch into party mode
-							at Urban Wild: video arcade bowling, lots of light bites and
-							refreshments, and most of all—a chance to hang with everyone you
-							just met at the conference!
+							Urban Wild has interactive arcade bowling that projects minigames
+							onto the lanes!
 						</p>
 					</TimelineCopy>
+					<PhotoMarquee
+						ariaLabel="Arcade bowling photos"
+						photos={urbanWildBowlingPhotos}
+					/>
+					<TimelineCopy class="afterparty-copy" heading="Chillax">
+						<p>
+							Plenty of places to hang with the other devs you met throughout
+							the day!
+						</p>
+					</TimelineCopy>
+					<PhotoMarquee
+						ariaLabel="Lounge and patio photos"
+						photos={urbanWildLoungePhotos}
+					/>
 				</TimelineEntry>
 
 				<TimelineRail bottom time="9pm" />
@@ -760,8 +765,12 @@ const eventSchema = {
 		margin-bottom: 1rem;
 	}
 
-	.afterparty-collage {
+	.imax-collage {
 		margin: 1.9rem 0 1.1rem;
+	}
+
+	.afterparty-copy {
+		margin-top: 1.25rem;
 	}
 
 	.fun-run-collage {
@@ -778,11 +787,6 @@ const eventSchema = {
 	.fireside-copy {
 		align-content: center;
 		align-self: center;
-	}
-
-	.event-image-wide {
-		height: 8rem;
-		width: 14rem;
 	}
 
 	.event-image-circle {

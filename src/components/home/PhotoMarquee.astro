@@ -18,6 +18,11 @@ const imageProps = {
 	sizes: "(min-width: 48rem) 24rem, 80vw",
 	widths: [320, 640, 960, 1280],
 };
+const viewerImageProps = {
+	loading: "lazy",
+	sizes: "100vw",
+	widths: [640, 960, 1280, 1600],
+} as const;
 ---
 
 <div
@@ -42,9 +47,19 @@ const imageProps = {
 				data-photo-marquee-slide
 				role="group"
 			>
-				<TimelineImage class="photo-marquee-image" radius="var(--radiusLarge)">
-					<Image alt={photo.alt} src={photo.image} {...imageProps} />
-				</TimelineImage>
+				<button
+					aria-label={`View larger: ${photo.alt}`}
+					class="photo-marquee-open"
+					data-photo-marquee-open={index}
+					type="button"
+				>
+					<TimelineImage
+						class="photo-marquee-image"
+						radius="var(--radiusLarge)"
+					>
+						<Image alt="" src={photo.image} {...imageProps} />
+					</TimelineImage>
+				</button>
 			</div>
 		))}
 		{loopedPhotos.map((photo) => (
@@ -53,6 +68,7 @@ const imageProps = {
 				class="photo-marquee-slide"
 				data-photo-marquee-loop
 				hidden
+				inert
 			>
 				<TimelineImage class="photo-marquee-image" radius="var(--radiusLarge)">
 					<Image alt="" src={photo.image} {...imageProps} />
@@ -83,6 +99,58 @@ const imageProps = {
 			</svg>
 		</button>
 	</div>
+	<dialog
+		aria-label={ariaLabel}
+		class="photo-marquee-viewer"
+		data-photo-marquee-viewer
+	>
+		<div class="photo-marquee-viewer-bar">
+			<p aria-live="polite" class="photo-marquee-viewer-count">
+				<span data-photo-marquee-viewer-count>1</span> of {photos.length}
+			</p>
+			<button
+				aria-label="Close"
+				class="photo-marquee-viewer-button"
+				data-photo-marquee-viewer-close
+				type="button"
+			>
+				<svg aria-hidden="true" viewBox="0 0 12 12">
+					<path d="M2 2l8 8M10 2l-8 8"></path>
+				</svg>
+			</button>
+		</div>
+		<div class="photo-marquee-viewer-track" data-photo-marquee-viewer-track>
+			{photos.map((photo, index) => (
+				<figure
+					aria-label={`${index + 1} of ${photos.length}`}
+					class="photo-marquee-viewer-slide"
+					data-photo-marquee-viewer-slide
+				>
+					<Image alt={photo.alt} src={photo.image} {...viewerImageProps} />
+				</figure>
+			))}
+		</div>
+		<button
+			aria-label="Previous photo"
+			class="photo-marquee-viewer-button photo-marquee-viewer-step"
+			data-photo-marquee-viewer-step="-1"
+			type="button"
+		>
+			<svg aria-hidden="true" viewBox="0 0 12 12">
+				<path d="M8 1.5 3.5 6 8 10.5"></path>
+			</svg>
+		</button>
+		<button
+			aria-label="Next photo"
+			class="photo-marquee-viewer-button photo-marquee-viewer-step"
+			data-photo-marquee-viewer-step="1"
+			type="button"
+		>
+			<svg aria-hidden="true" viewBox="0 0 12 12">
+				<path d="M4 1.5 8.5 6 4 10.5"></path>
+			</svg>
+		</button>
+	</dialog>
 </div>
 
 <style>
@@ -118,6 +186,23 @@ const imageProps = {
 
 	.photo-marquee-slide[hidden] {
 		display: none;
+	}
+
+	.photo-marquee-open {
+		appearance: none;
+		background: none;
+		border: none;
+		border-radius: var(--radiusLarge);
+		cursor: zoom-in;
+		display: block;
+		margin: 0;
+		padding: 0;
+		width: 100%;
+	}
+
+	.photo-marquee-open:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
 	}
 
 	.photo-marquee-image {
@@ -176,6 +261,120 @@ const imageProps = {
 		width: 0.85rem;
 	}
 
+	.photo-marquee-viewer {
+		background: rgb(from var(--colorBlue5) r g b / 94%);
+		border: none;
+		color: var(--colorWhite);
+		height: 100dvh;
+		inset: 0;
+		margin: 0;
+		max-height: none;
+		max-width: none;
+		overflow: hidden;
+		padding: 0;
+		width: 100vw;
+	}
+
+	.photo-marquee-viewer[open] {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.photo-marquee-viewer::backdrop {
+		background: rgb(from var(--colorBlue5) r g b / 70%);
+	}
+
+	.photo-marquee-viewer-bar {
+		align-items: center;
+		display: flex;
+		justify-content: space-between;
+		padding: 0.75rem 1rem;
+	}
+
+	.photo-marquee-viewer-count {
+		font-size: var(--fontSizeSmaller);
+		margin: 0;
+	}
+
+	.photo-marquee-viewer-track {
+		display: flex;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.photo-marquee-viewer-slide {
+		align-items: center;
+		display: flex;
+		flex: 0 0 100%;
+		justify-content: center;
+		margin: 0;
+		padding: 0 clamp(0.5rem, 5vw, 4.5rem) 1.5rem;
+		scroll-snap-align: start;
+	}
+
+	.photo-marquee-viewer-slide img {
+		border-radius: var(--radiusLarge);
+		height: auto;
+		max-height: 100%;
+		max-width: 100%;
+		object-fit: contain;
+		width: auto;
+	}
+
+	.photo-marquee-viewer-button {
+		appearance: none;
+		background: rgb(from var(--colorWhite) r g b / 12%);
+		border: none;
+		border-radius: var(--radiusPill);
+		color: inherit;
+		cursor: pointer;
+		display: grid;
+		height: 2.75rem;
+		margin: 0;
+		padding: 0;
+		place-items: center;
+		width: 2.75rem;
+	}
+
+	.photo-marquee-viewer-button:hover {
+		background: rgb(from var(--colorWhite) r g b / 22%);
+	}
+
+	.photo-marquee-viewer-button:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.photo-marquee-viewer-button svg {
+		fill: none;
+		height: 1rem;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.75;
+		width: 1rem;
+	}
+
+	.photo-marquee-viewer-step {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.photo-marquee-viewer-step[data-photo-marquee-viewer-step="-1"] {
+		left: 1rem;
+	}
+
+	.photo-marquee-viewer-step[data-photo-marquee-viewer-step="1"] {
+		right: 1rem;
+	}
+
+	:global(html:has([data-photo-marquee-viewer][open])) {
+		overflow: hidden;
+	}
+
 	@container timeline-entry (width < 30rem) {
 		.photo-marquee-slide {
 			flex-basis: 78%;
@@ -226,6 +425,7 @@ const imageProps = {
 			for (const [index, slide] of slides.entries()) {
 				const offset = (index - activeIndex + slides.length) % slides.length;
 				slide.setAttribute("aria-hidden", `${offset > 1}`);
+				slide.inert = offset > 1;
 			}
 		};
 
@@ -294,5 +494,107 @@ const imageProps = {
 				restartAutoAdvance();
 			});
 		}
+
+		setUpViewer(marquee, restartAutoAdvance);
+	}
+
+	function setUpViewer(marquee: HTMLElement, onToggle: () => void) {
+		const viewer = marquee.querySelector<HTMLDialogElement>(
+			"[data-photo-marquee-viewer]",
+		);
+		const track = viewer?.querySelector<HTMLElement>(
+			"[data-photo-marquee-viewer-track]",
+		);
+		const count = viewer?.querySelector<HTMLElement>(
+			"[data-photo-marquee-viewer-count]",
+		);
+		if (!viewer || !track || !count) {
+			return;
+		}
+
+		const slides = [
+			...track.querySelectorAll<HTMLElement>(
+				"[data-photo-marquee-viewer-slide]",
+			),
+		];
+		let activeIndex = 0;
+
+		const markActive = (index: number) => {
+			activeIndex = index;
+			count.textContent = `${index + 1}`;
+			for (const [slideIndex, slide] of slides.entries()) {
+				slide.inert = slideIndex !== index;
+			}
+		};
+
+		const show = (index: number, behavior: ScrollBehavior) => {
+			const wrapped = (index + slides.length) % slides.length;
+			track.scrollTo({
+				behavior: wrapped === index ? behavior : "instant",
+				left: wrapped * track.clientWidth,
+			});
+			markActive(wrapped);
+		};
+
+		const step = (direction: number) => {
+			show(
+				activeIndex + direction,
+				reducedMotionQuery.matches ? "instant" : "smooth",
+			);
+		};
+
+		for (const button of marquee.querySelectorAll<HTMLButtonElement>(
+			"[data-photo-marquee-open]",
+		)) {
+			button.addEventListener("click", () => {
+				viewer.showModal();
+				show(Number(button.dataset.photoMarqueeOpen), "instant");
+				onToggle();
+			});
+		}
+
+		for (const button of viewer.querySelectorAll<HTMLButtonElement>(
+			"[data-photo-marquee-viewer-step]",
+		)) {
+			button.addEventListener("click", () => {
+				step(Number(button.dataset.photoMarqueeViewerStep));
+			});
+		}
+
+		viewer
+			.querySelector("[data-photo-marquee-viewer-close]")
+			?.addEventListener("click", () => {
+				viewer.close();
+			});
+
+		viewer.addEventListener("click", (event) => {
+			if (
+				event.target === viewer ||
+				(event.target instanceof HTMLElement &&
+					"photoMarqueeViewerSlide" in event.target.dataset)
+			) {
+				viewer.close();
+			}
+		});
+
+		viewer.addEventListener("keydown", (event) => {
+			if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+				event.preventDefault();
+				step(event.key === "ArrowLeft" ? -1 : 1);
+			}
+		});
+
+		viewer.addEventListener("close", onToggle);
+
+		track.addEventListener(
+			"scroll",
+			() => {
+				const index = Math.round(track.scrollLeft / track.clientWidth);
+				if (index !== activeIndex && slides[index]) {
+					markActive(index);
+				}
+			},
+			{ passive: true },
+		);
 	}
 </script>

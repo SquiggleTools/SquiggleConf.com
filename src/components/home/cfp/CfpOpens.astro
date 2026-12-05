@@ -39,7 +39,7 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 					<CfpPerson person={person} />
 				))}
 			</ul>
-			<ul aria-label="Event hosts" class="cfp-opens-people cfp-opens-hosts">
+			<ul aria-label="Event hosts" class="cfp-opens-people">
 				{cfpHosts.map((person) => (
 					<CfpPerson person={person} />
 				))}
@@ -144,21 +144,23 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 	}
 
 	.cfp-opens-lineup {
-		display: grid;
+		display: flex;
+		flex-wrap: wrap;
 		gap: 2rem;
-		grid-template-columns: 3fr 4fr;
+		justify-content: center;
 	}
 
 	.cfp-opens-people {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem;
+		justify-content: center;
 		margin: 0;
 		padding: 0;
 	}
 
 	.cfp-opens-people :global(.cfp-person) {
-		flex: 1 1 0;
+		flex: 0 0 8.5rem;
 	}
 
 	.cfp-opens-people :global(.cfp-person):nth-child(odd) :global(.cfp-avatar) {
@@ -190,6 +192,7 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 		}
 
 		.cfp-opens-lineup {
+			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 		}
 
@@ -200,10 +203,6 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 
 		.cfp-opens-people :global(.cfp-person) {
 			grid-column: span 2;
-		}
-
-		.cfp-opens-hosts :global(.cfp-person):nth-child(odd) {
-			grid-column: 2 / span 2;
 		}
 	}
 </style>

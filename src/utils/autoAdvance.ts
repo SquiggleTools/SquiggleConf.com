@@ -18,6 +18,7 @@ export function startAutoAdvance({
 	const pause = carousel.querySelector<HTMLButtonElement>(
 		"[data-carousel-pause]",
 	);
+	const dialog = carousel.querySelector("dialog");
 	let hovered = false;
 	let paused = false;
 	let timer: number | undefined;
@@ -33,7 +34,8 @@ export function startAutoAdvance({
 			pause.hidden = !available;
 		}
 
-		const rotating = available && visible && !hovered && !paused;
+		const rotating =
+			available && visible && !hovered && !paused && !dialog?.open;
 		track.setAttribute("aria-live", rotating ? "off" : "polite");
 		if (rotating) {
 			timer = window.setInterval(advance, autoAdvanceInterval);
@@ -69,6 +71,7 @@ export function startAutoAdvance({
 		if (
 			!paused &&
 			event.target instanceof Element &&
+			!event.target.closest("dialog") &&
 			event.target.matches(":focus-visible")
 		) {
 			setPaused(true);
