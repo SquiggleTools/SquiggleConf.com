@@ -6,6 +6,7 @@ export type CollageLayout =
 	| "avatar-trio"
 	| "duo"
 	| "feature-five"
+	| "feature-pair"
 	| "trio"
 	| "trio-compact";
 
@@ -34,11 +35,34 @@ export interface LunchSpotData {
 	url: string;
 }
 
+export interface OverviewDayData {
+	date: string;
+	day: string;
+	events: readonly OverviewEventData[];
+}
+
+export interface OverviewEventData {
+	entryId: TimelineEntryId;
+	location: string;
+	name: string;
+	startHour: number;
+}
+
 export interface PersonCardData {
 	image: ImageMetadata;
 	name: string;
 	placeholder?: boolean;
 	qualification: string;
+}
+
+export interface PhotoData {
+	alt: string;
+	image: ImageMetadata;
+}
+
+export interface PhotoHighlightData extends PhotoData {
+	description: string;
+	title: string;
 }
 
 export interface TalkCardData extends PersonCardData {

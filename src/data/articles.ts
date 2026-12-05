@@ -31,11 +31,6 @@ export const articles = {
 			"How to get to and around Boston when you’re attending SquiggleConf.",
 		title: "Travel",
 	},
-	"volunteer-guide": {
-		description:
-			"All the information you'd need to know as a SquiggleConf volunteer.",
-		title: "Volunteer Guide",
-	},
 	// Retrospectives are listed after evergreen articles
 	"2024-financial-review": {
 		description:

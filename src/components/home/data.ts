@@ -132,7 +132,7 @@ export const exploreChoices = [
 		alt: "Duck boat on the water",
 		badgeLabel: "19 spots left",
 		description:
-			"A SquiggleConf tradition: an amphibious boat! See more of the city in one shot with a classic Boston ride.",
+			"A SquiggleConf tradition: an amphibious boat. See more of the city in one shot with a classic Boston ride.",
 		image: duck2,
 		title: "Duck Boat Tour",
 	},

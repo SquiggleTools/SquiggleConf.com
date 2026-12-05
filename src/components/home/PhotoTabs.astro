@@ -1,0 +1,198 @@
+---
+import { Image } from "astro:assets";
+
+import type { PhotoHighlightData } from "~/components/home/types";
+
+import TimelineCopy from "./timeline/TimelineCopy.astro";
+import TimelineImage from "./timeline/TimelineImage.astro";
+
+interface Props {
+	ariaLabel: string;
+	highlights: readonly PhotoHighlightData[];
+	id: string;
+}
+
+const { ariaLabel, highlights, id } = Astro.props;
+---
+
+<div class="photo-tabs" data-photo-tabs>
+	<div
+		aria-label={ariaLabel}
+		aria-orientation="vertical"
+		class="photo-tabs-list"
+		role="tablist"
+	>
+		{highlights.map((highlight, index) => (
+			<button
+				aria-controls={`${id}-panel-${index}`}
+				aria-label={highlight.title}
+				aria-selected={index === 0 ? "true" : "false"}
+				class="photo-tabs-tab"
+				data-photo-tab
+				id={`${id}-tab-${index}`}
+				role="tab"
+				tabindex={index === 0 ? 0 : -1}
+				type="button"
+			>
+				<Image alt="" sizes="8rem" src={highlight.image} widths={[160, 320]} />
+			</button>
+		))}
+	</div>
+	{highlights.map((highlight, index) => (
+		<div
+			aria-labelledby={`${id}-tab-${index}`}
+			class="photo-tabs-panel"
+			data-photo-tab-panel
+			hidden={index !== 0}
+			id={`${id}-panel-${index}`}
+			role="tabpanel"
+		>
+			<TimelineImage class="photo-tabs-image" radius="var(--radiusLarge)">
+				<Image
+					alt={highlight.alt}
+					sizes="(min-width: 48rem) 36rem, 75vw"
+					src={highlight.image}
+					widths={[480, 800, 1200, 1600]}
+				/>
+			</TimelineImage>
+			<TimelineCopy heading={highlight.title}>
+				<p>{highlight.description}</p>
+			</TimelineCopy>
+		</div>
+	))}
+</div>
+
+<style>
+	.photo-tabs {
+		--photo-tabs-gap: 0.6rem;
+
+		align-items: start;
+		column-gap: var(--photo-tabs-gap);
+		display: grid;
+		grid-template-columns: calc(25% - var(--photo-tabs-gap)) minmax(0, 1fr);
+		margin: 0.85rem 0;
+		max-width: 48rem;
+	}
+
+	.photo-tabs-list {
+		display: grid;
+		gap: var(--photo-tabs-gap);
+	}
+
+	.photo-tabs-tab {
+		appearance: none;
+		aspect-ratio: 3 / 2;
+		background: var(--colorWhite);
+		border: var(--sizeImageBorder) solid var(--colorImageBorder);
+		border-radius: var(--radiusMedium);
+		cursor: pointer;
+		margin: 0;
+		opacity: 0.65;
+		overflow: hidden;
+		padding: 0;
+		transition:
+			border-color var(--transitionNormal),
+			opacity var(--transitionNormal);
+	}
+
+	.photo-tabs-tab:hover,
+	.photo-tabs-tab[aria-selected="true"] {
+		opacity: 1;
+	}
+
+	.photo-tabs-tab[aria-selected="true"] {
+		border-color: var(--colorAccentMedium);
+	}
+
+	.photo-tabs-tab:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.photo-tabs-tab img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.photo-tabs-panel {
+		animation: photo-tabs-show var(--transitionNormal) ease-out;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.photo-tabs-panel[hidden] {
+		display: none;
+	}
+
+	.photo-tabs-image {
+		aspect-ratio: 3 / 2;
+	}
+
+	.photo-tabs-image img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	@keyframes photo-tabs-show {
+		from {
+			opacity: 0;
+		}
+	}
+</style>
+
+<script>
+	for (const container of document.querySelectorAll<HTMLElement>(
+		"[data-photo-tabs]",
+	)) {
+		const tabs = [
+			...container.querySelectorAll<HTMLButtonElement>("[data-photo-tab]"),
+		];
+		const panels = [
+			...container.querySelectorAll<HTMLElement>("[data-photo-tab-panel]"),
+		];
+
+		const select = (index: number, focus: boolean) => {
+			for (const [tabIndex, tab] of tabs.entries()) {
+				const selected = tabIndex === index;
+				tab.setAttribute("aria-selected", `${selected}`);
+				tab.tabIndex = selected ? 0 : -1;
+				const panel = panels.at(tabIndex);
+				if (panel) {
+					panel.hidden = !selected;
+				}
+			}
+
+			if (focus) {
+				tabs.at(index)?.focus();
+			}
+		};
+
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("click", () => {
+				select(index, false);
+			});
+
+			tab.addEventListener("keydown", (event) => {
+				const targets: Partial<Record<string, number>> = {
+					ArrowDown: index + 1,
+					ArrowLeft: index - 1,
+					ArrowRight: index + 1,
+					ArrowUp: index - 1,
+					End: tabs.length - 1,
+					Home: 0,
+				};
+				const target = targets[event.key];
+				if (target === undefined) {
+					return;
+				}
+
+				event.preventDefault();
+				select((target + tabs.length) % tabs.length, true);
+			});
+		}
+	}
+</script>

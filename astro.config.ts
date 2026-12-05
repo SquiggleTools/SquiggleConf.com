@@ -6,6 +6,8 @@ import { defineConfig, envField } from "astro/config";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
+import { articles } from "./src/data/articles";
+
 const require = createRequire(import.meta.url);
 
 const fontsource: FontProvider = {
@@ -130,17 +132,25 @@ export default defineConfig({
 	redirects: {
 		"/2024/about": "/",
 		"/2024/code-of-conduct": "/code-of-conduct",
-		"/2024/faqs": "/articles/faqs",
+		"/2024/faqs": "/info/faqs",
 		"/2024/schedule": "/2024/sessions",
-		"/2024/travel": "/articles/travel",
+		"/2024/travel": "/info/travel",
 		"/2025/schedule": "/2025/sessions",
 		"/about": "/",
-		"/faqs": "/articles/faqs",
+		"/articles": "/info",
+		...Object.fromEntries(
+			Object.keys(articles).map((slug) => [
+				`/articles/${slug}`,
+				`/info/${slug}`,
+			]),
+		),
+		"/articles/volunteer-guide": "/info",
+		"/faqs": "/info/faqs",
 		"/qr": { destination: "/", status: 302 },
 		"/schedule": { destination: "/", status: 302 },
 		"/sessions": { destination: "/2025/sessions", status: 302 },
 		"/speakers": { destination: "/2025/speakers", status: 302 },
-		"/travel": "/articles/travel",
+		"/travel": "/info/travel",
 	},
 	session: false,
 	site: "https://squiggleconf.com",

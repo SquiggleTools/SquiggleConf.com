@@ -31,6 +31,7 @@ const itemSizes = {
 	"avatar-trio": [128, 80, 80],
 	duo: [138, 143],
 	"feature-five": [424, 202, 202, 214, 195],
+	"feature-pair": [384, 312],
 	trio: [161, 146, 157],
 	"trio-compact": [132, 123, 108],
 } satisfies Record<CollageLayout, number[]>;
@@ -46,7 +47,7 @@ const itemSizes = {
 		<div class={`collage-item collage-item-${index + 1}`}>
 			<TimelineImage
 				alt={photo.alt}
-				columnWidth={layout === "feature-five" ? 668 : undefined}
+				columnWidth={layout.startsWith("feature-") ? 668 : undefined}
 				effect={
 					shape === "avatar" ? "zoom" : layout === "duo" ? undefined : "grow"
 				}
@@ -213,6 +214,34 @@ const itemSizes = {
 		z-index: 5;
 	}
 
+	.collage-feature-pair {
+		--collage-height: auto;
+		--collage-width: min(90%, 34rem);
+
+		aspect-ratio: 34 / 16;
+	}
+
+	.collage-feature-pair .collage-item {
+		aspect-ratio: 3 / 2;
+		height: auto;
+	}
+
+	.collage-feature-pair .collage-item-1 {
+		left: 0%;
+		rotate: -5deg;
+		top: 4%;
+		width: 57%;
+		z-index: 2;
+	}
+
+	.collage-feature-pair .collage-item-2 {
+		left: 51%;
+		rotate: 6deg;
+		top: 14%;
+		width: 57.5%;
+		z-index: 1;
+	}
+
 	.collage-avatar-duo {
 		--collage-height: 10rem;
 		--collage-width: 10rem;
@@ -286,6 +315,10 @@ const itemSizes = {
 	@media not (--widthLarge) {
 		.collage-avatar-duo {
 			margin-left: 1rem;
+		}
+
+		.collage-feature-pair {
+			--collage-width: 88%;
 		}
 	}
 </style>
