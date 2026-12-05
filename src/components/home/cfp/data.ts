@@ -14,7 +14,7 @@ export interface CfpPersonData extends PersonCardData {
 	detail?: string;
 }
 
-export const cfpLaunchSpeakers = [
+export const cfpLineup = [
 	{
 		detail: "launch speaker",
 		image: fredKSchott,
@@ -28,20 +28,6 @@ export const cfpLaunchSpeakers = [
 		qualification: "engineer at Expo",
 	},
 	{
-		detail: "launch speaker",
-		image: nickNisi,
-		name: "Nick Nisi",
-		qualification: "AI Dx at WorkOS",
-	},
-	{
-		image: dillonMulroy,
-		name: "Dillon Mulroy",
-		qualification: "engineer at Anthropic",
-	},
-] satisfies readonly CfpPersonData[];
-
-export const cfpHosts = [
-	{
 		image: thePrimeagen,
 		name: "ThePrimeagen",
 		qualification: "live podcast recording",
@@ -52,10 +38,21 @@ export const cfpHosts = [
 		qualification: "live podcast recording",
 	},
 	{
+		detail: "launch speaker",
+		image: nickNisi,
+		name: "Nick Nisi",
+		qualification: "AI Dx at WorkOS",
+	},
+	{
 		detail: "fireside chat",
 		image: ryanDahl,
 		name: "Ryan Dahl",
 		qualification: "creator of Node.js and Deno",
+	},
+	{
+		image: dillonMulroy,
+		name: "Dillon Mulroy",
+		qualification: "engineer at Anthropic",
 	},
 	{
 		detail: "MC",

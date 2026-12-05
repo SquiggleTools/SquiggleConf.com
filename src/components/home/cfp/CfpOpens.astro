@@ -6,7 +6,7 @@ import { currentYear } from "~/data/years";
 
 import TimelineHeading from "../timeline/TimelineHeading.astro";
 import CfpPerson from "./CfpPerson.astro";
-import { cfpHosts, cfpLaunchSpeakers } from "./data";
+import { cfpLineup } from "./data";
 ---
 
 <section
@@ -33,18 +33,11 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 			</TimelineHeading>
 		</div>
 		<p class="cfp-opens-label">Launch Lineup</p>
-		<div class="cfp-opens-lineup">
-			<ul aria-label="Launch speakers" class="cfp-opens-people">
-				{cfpLaunchSpeakers.map((person) => (
-					<CfpPerson person={person} />
-				))}
-			</ul>
-			<ul aria-label="Event hosts" class="cfp-opens-people">
-				{cfpHosts.map((person) => (
-					<CfpPerson person={person} />
-				))}
-			</ul>
-		</div>
+		<ul aria-label="Launch lineup" class="cfp-opens-people">
+			{cfpLineup.map((person) => (
+				<CfpPerson person={person} />
+			))}
+		</ul>
 	</div>
 </section>
 
@@ -143,24 +136,22 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 		height: 1px;
 	}
 
-	.cfp-opens-lineup {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 2rem;
-		justify-content: center;
-	}
-
 	.cfp-opens-people {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
-		justify-content: center;
-		margin: 0;
+		display: grid;
+		gap: 2rem 1rem;
+		grid-template-columns: repeat(10, minmax(0, 1fr));
+		margin: 0 auto;
+		max-width: 54rem;
 		padding: 0;
+		width: 100%;
 	}
 
 	.cfp-opens-people :global(.cfp-person) {
-		flex: 0 0 8.5rem;
+		grid-column: span 2;
+	}
+
+	.cfp-opens-people :global(.cfp-person):first-child {
+		grid-column: 2 / span 2;
 	}
 
 	.cfp-opens-people :global(.cfp-person):nth-child(odd) :global(.cfp-avatar) {
@@ -191,17 +182,13 @@ import { cfpHosts, cfpLaunchSpeakers } from "./data";
 			--cfp-avatar-size: min(5rem, 25vw);
 		}
 
-		.cfp-opens-lineup {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-		}
-
 		.cfp-opens-people {
-			display: grid;
+			gap: 2rem 1rem;
 			grid-template-columns: repeat(6, minmax(0, 1fr));
+			max-width: none;
 		}
 
-		.cfp-opens-people :global(.cfp-person) {
+		.cfp-opens-people :global(.cfp-person):first-child {
 			grid-column: span 2;
 		}
 	}
