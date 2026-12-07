@@ -1,0 +1,52 @@
+---
+import lunchMap from "~/assets/maps/svg/squiggleconf-map-lunch-walk.svg?raw";
+
+import { venues } from "./data";
+
+const origin = venues.aquarium.name;
+const destination = venues.quincyMarket.name;
+---
+
+<div class="lunch-map">
+	<button
+		aria-label="View larger: lunch walking map"
+		class="lunch-map-image"
+		data-image-viewer-alt={`Map of the walk from ${origin} to ${destination}`}
+		data-image-viewer-svg
+		type="button"
+	>
+		<Fragment set:html={lunchMap} />
+	</button>
+</div>
+
+<style>
+	.lunch-map {
+		width: 100%;
+	}
+
+	.lunch-map-image {
+		background: transparent;
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusLarge);
+		cursor: zoom-in;
+		display: block;
+		overflow: hidden;
+		padding: 0;
+		width: 100%;
+	}
+
+	.lunch-map-image:hover {
+		border-color: var(--colorAccentMedium);
+	}
+
+	.lunch-map-image:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.lunch-map-image :global(svg) {
+		display: block;
+		height: auto;
+		width: 100%;
+	}
+</style>

@@ -132,7 +132,7 @@ export const exploreChoices = [
 		alt: "Duck boat on the water",
 		badgeLabel: "19 spots left",
 		description:
-			"A SquiggleConf tradition: an amphibious boat! See more of the city in one shot with a classic Boston ride.",
+			"A SquiggleConf tradition: an amphibious boat. See more of the city in one shot with a classic Boston ride.",
 		image: duck2,
 		title: "Duck Boat Tour",
 	},
@@ -145,8 +145,7 @@ export const exploreChoices = [
 	},
 	{
 		alt: "Quiet place to rest up",
-		description:
-			"Take a quiet block to recharge, reset, and come back ready for the evening without over-scheduling the day.",
+		description: "Take a quiet block to recharge and reset.",
 		image: rest1,
 		objectPosition: "10% center",
 		title: "Rest Up",
@@ -185,12 +184,12 @@ export const timelineMCs = [
 	{
 		image: maddyMontaquila,
 		name: "Maddy Montaquila",
-		qualification: "Aspire product lead at Microsoft",
+		qualification: "Aspire product lead @ Microsoft",
 	},
 	{
 		image: tjDevries,
 		name: "TJ DeVries",
-		qualification: "neovim core team",
+		qualification: "Neovim core team",
 	},
 ];
 

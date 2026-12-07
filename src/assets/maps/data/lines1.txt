@@ -1,0 +1,325 @@
+N|Aquarium||901,407
+N|Long Wharf (North) Ferry Terminal|ferry_terminal|1104,530
+N|Long Wharf (South) Ferry Terminal|ferry_terminal|1054,393
+N|Aquarium Station - Outbound||935,428
+N|New England Aquarium Whale Watching|attraction|1101,389
+N|Aquarium||837,398
+N|Aquarium||967,416
+N|Marriott Vacation Club Pulse® at Custom House|hotel|735,358
+N|Cheers Faneuil Hall|bar|557,454
+N|Hyatt Centric Faneuil|hotel|382,275
+N|The Landing at Long Wharf|bar|1067,428
+N|History of the New England Aquarium|information|1249,348
+H|Stillman Street|residential|513,809 -3,2 -74,26
+H|Leman Place|service|865,104 -1,6 -9,22
+H|Board Alley|pedestrian|587,765 16,-9
+H|Langdon Place|residential|804,761 -5,35
+H|Harvard Place|service|185,172 31,-11
+H|Callahan Tunnel|motorway|688,697 35,27
+H|Well Street|unclassified|853,226 -55,22
+H|Batterymarch Street|residential|722,194 41,26
+H|Commercial Wharf|unclassified|995,676 9,0 6,-2
+H||service|1189,722 -20,5 -9,7 -3,5 0,8 11,32
+H||service|1135,787 2,7 38,-3 -7,-12
+H|Lewis Wharf|unclassified|1005,815 28,-5
+H|Friend Street|residential|142,769 -89,79
+H|School Street|secondary|55,250 211,-58
+H|Congress Street|primary|420,338 0,17 -24,83
+H|Hanover Street|residential|450,665 -45,-25
+H|Fulton Street|residential|784,688 53,48 72,62
+H|Ashburton Place|unclassified|-64,369 -77,-8 -9,-4 -24,-2 -15,1
+H|Marshall Street|service|389,581 5,2 6,5 7,18 3,27 -5,7
+H|Music Hall Place|pedestrian|-21,27 3,5 23,25
+H|Purchase Street|primary|894,-25 -22,-19 -27,-16 -80,-37
+H|John F. Fitzgerald Surface Road|primary|780,505 24,-19 18,-18 11,-14 9,-13 6,-12 9,-25
+H|Franklin Street|residential|831,194 42,62
+H|Washington Street|pedestrian|153,88 31,25 42,37
+H|Chapman Place|unclassified|63,154 64,76
+H|Devonshire Street|secondary|366,-6 -5,-16 -7,-13 -5,-3
+H|Wharf Street|residential|867,181 22,32
+H|Cross Street|primary|819,543 -49,30 -62,33 -90,44 -99,54
+H|New Chardon Street|primary|11,724 -66,-20 -19,-7 -13,-5 -28,-15 -22,-18 -18,-19 -8,-11
+H|Franklin Street|pedestrian|209,24 -5,3 -2,3
+H|Purchase Street|primary|949,118 1,-9 -1,-36 -7,-30 -8,-19 -10,-16 -19,-23 -11,-10
+H|Canal Street|secondary|201,806 -213,189
+H|Seaport Boulevard|primary|913,-35 -19,10
+H|Milk Street|secondary|294,125 -9,0 -16,4 -35,14 -8,7
+H|Oliver Street|residential|610,184 97,-73
+H|Chatham Row|residential|672,376 -12,41
+H|Sun Court Street|residential|791,844 24,-31 4,-6 3,-9
+H|Liberty Square|residential|591,243 -24,7 -7,0 -4,-2
+H|Washington Street|pedestrian|49,-5 95,87 9,6
+H|Bowker Street|unclassified|88,662 -72,53 -5,9
+H||motorway_link|639,597 31,-4 31,-10 15,-8 9,-7 9,-12 2,-6 0,-8 -3,-7 -3,-3
+H||motorway_link|610,727 -14,-19 -12,-11 -10,-7
+H|Sudbury Street|primary|7,576 14,8 188,90
+H|Cambridge Street|primary|-33,537 32,-11 12,-6 23,-13 23,-16 20,-19 10,-12 15,-24 10,-23
+H||motorway_link|404,772 -14,1 -12,6 -15,11 -18,15 -27,27 -22,27
+H|State Street|primary|857,404 -140,-24 -26,-3
+H||motorway_link|360,767 -20,16 -40,37
+H|North Square|residential|717,781 20,32
+H|Fulton Place|residential|670,732 21,-13
+H|Hawley Street|residential|209,24 -15,-15
+H|Fulton Street|secondary|784,688 -76,-82
+H|North Street|secondary|608,656 12,17 10,10 10,6 2,3 6,4 6,8 21,36 18,20
+H|Winter Place|pedestrian|-64,-10 35,41
+H|Richmond Street|residential|903,618 -7,6 -57,28 -55,36
+H|Province Street|residential|76,123 88,97
+H||motorway_link|636,626 -22,-3 -15,-4 -16,-12
+H|Bosworth Street|unclassified|-5,187 68,-33
+H|Pearl Street|secondary|765,-97 -68,71
+H|Kilby Place|residential|548,265 16,5 9,0 7,-2 6,1 27,10
+H|Court Street|primary|317,333 -79,17
+H|Central Street|unclassified|1013,368 -79,-12
+H|Wendell Street|residential|791,124 53,28 19,7 12,19
+H|North Street|residential|693,760 24,21
+H||motorway_link|610,727 -13,-9 -12,-11 -18,-8 -5,-1
+H|Quaker Lane|service|403,293 3,-33
+H|Pearl Street|primary|697,-26 -25,25 -61,57
+H|Atlantic Avenue|secondary|827,554 26,30 17,15 15,10 18,9 7,2 41,18 18,10 21,19 5,9 3,9 2,15
+H|Creek Square|service|407,608 6,-1 26,-17 9,-9 8,-18
+H|New Chardon Street|primary|256,838 -11,-4 -103,-65
+H|Boston HarborWalk|footway|1008,-29 11,-3 44,-18
+H|Exchange Place|residential|542,278 -50,-13 -47,-9
+H|Central Street|secondary|731,323 12,6 38,7 10,0 5,-2 12,0 66,11
+H|Central Street|residential|720,330 -57,-15
+H|Water Street|secondary|291,216 20,-5 36,-3 20,0
+H|Union Street|residential|426,488 -15,32 -5,28 -17,33
+H|Province Court|unclassified|113,164 2,-2 23,-10
+H|Bromfield Street|pedestrian|153,88 -77,35
+H|Lewis Street|residential|835,871 48,-49 51,-48 9,-3
+H|Milk Street|unclassified|942,327 65,11
+H|Wesleyan Place|unclassified|28,100 29,31
+H|Devonshire Street|secondary|298,-182 55,89 -2,41 -2,14
+H|Court Square|residential|238,350 -4,-5 -36,-72 -34,11 42,76
+H|Post Office Square|primary|525,140 -66,68
+H|Arch Street|secondary|185,-101 11,3 12,6 58,55 26,28
+H|Tremont Place|unclassified|-48,227 21,45
+H|Public Alley 102|pedestrian|408,614 14,5 9,1 6,-2 14,-13 1,-3 -1,-4 -12,-8
+H|Hawley Street|residential|209,24 33,29
+H|Congress Street|secondary|256,695 -2,6 -7,11 -20,13 -5,2
+H|Commercial Wharf West|residential|907,729 58,-43 17,-8 13,-2
+H|Salt Lane|service|404,552 52,11
+H|Franklin Street|secondary|248,2 -34,18 -5,4
+H|Salem Street|residential|467,735 1,7 64,96 12,24 8,110 8,17 34,48 5,10 29,44
+H|Quaker Lane|service|403,293 -30,3
+H|Snow Place|service|174,-9 56,-26 28,-9
+H|Jenton Way|service|745,131 -29,31 29,14
+H|Kilby Street|residential|610,184 -39,31
+H|Pi Alley|service|202,269 58,-9
+H|Franklin Avenue|service|238,350 0,4 17,62
+H|Hawes Street|service|556,248 -101,-24
+H|Kilby Street|residential|571,215 18,-45
+H|Hamilton Place|unclassified|-79,118 66,-33
+H|Crab Alley|service|619,234 6,6 22,9 44,13
+H|Gridley Street|service|732,-113 -63,61
+H|Custom House Street|unclassified|820,277 -46,-61
+H|Commercial Wharf East|pedestrian|1000,713 -14,3 -4,2 -31,24
+H|Water Street|residential|459,208 13,1 92,21
+H|Somerset Street|secondary|-50,277 0,41 -6,41 -2,4 -6,6
+H|Matthews Street|unclassified|465,-97 79,12 16,4 48,22
+H|Congress Street|primary|459,208 2,-19
+H|Hawkins Street|unclassified|-74,697 98,-69 64,34
+H|Sudbury Street|primary|349,728 17,6 26,15 3,3 9,20
+H|Summer Street|pedestrian|49,-5 17,-9 52,-37 4,-4
+H||motorway_link|958,-74 27,68 9,54
+H|Winter Street|pedestrian|-126,77 13,-7 162,-75
+H|Morton Street|service|378,810 28,1 29,-8 22,-14
+H|Commercial Street|residential|736,424 7,-39
+H|Blackstone Street|living_street|426,652 57,-52 8,-6 9,-6 48,-26
+H|Commercial Street|secondary|839,652 -69,-79
+H|Congress Street|primary|433,297 -8,28 -5,13
+H|McKinley Square|secondary|765,388 16,-52
+H|Oliver Street|residential|894,-25 -11,5 -103,77
+H|Mechanic Street|residential|570,746 21,-13
+H|Marsh Lane|service|398,564 50,17
+H|Bulfinch Place|residential|-126,668 51,-36 7,-8 72,-50
+H|Archway Street|residential|806,673 34,30 28,30
+H||service|-109,608 34,24
+H|Clinton Street|secondary|563,514 -32,-2 -10,4 -10,6
+H|Public Alley 101|service|738,590 73,80
+H|Wings Lane|service|494,512 -18,19 -11,17
+H|Merchants Row|residential|553,358 -18,38 -1,9
+H|Commercial Street|secondary|839,652 104,119
+H|Commercial Street|secondary|943,771 12,18 10,26 8,5 5,1 15,-2
+H||motorway_link|647,623 -10,3 -9,1 -11,4 -4,3 -6,6 -2,4 0,7 3,5
+H||motorway_link|312,786 53,-38
+H|Somerset Street|secondary|-33,537 -4,-9 -15,-92
+H|Beacon Street|primary|-50,277 23,-5 82,-22
+H|Summer Street|primary|122,-55 63,-46
+H||motorway_link|964,54 0,-4 -5,-15 -13,-29 -9,-14 -12,-15 -12,-12
+H||motorway_link|260,822 21,-10 31,-26
+H||motorway_link|385,760 -34,27 -23,21 -20,22 -19,26
+H|New Chardon Street|primary|120,753 28,7 27,11 7,4
+H|Richmond Street|secondary|725,734 -26,20 -6,6
+H||motorway|627,742 -17,-15
+H||motorway_link|641,655 40,34 7,8
+H||motorway_link|632,661 11,6 34,24 11,6
+H|Richmond Street|secondary^|740,723 -15,11
+H||motorway_link|761,567 -80,41
+H|Seaport Boulevard|primary|958,-74 -9,14 -21,17 -15,8
+H|Washington Street|secondary|226,150 40,42
+H|Washington Street|secondary|266,192 25,24 13,18 11,31 2,68
+H|Tremont Street|primary|55,250 -2,-5 -6,-7 -52,-51 -42,-38 -27,-27 -24,-21
+H|Hanover Street|residential|405,640 -64,-36
+H|Richmond Street|secondary|693,760 -12,8 -47,46
+H|North Street|residential|717,781 15,6 67,9 23,2 24,4 18,4 8,3 16,9
+H|Union Street|residential|389,581 -18,35 -3,3
+H|Merrimac Street|secondary|-224,837 206,-54 21,-4 15,0 3,1
+H|Merrimac Street|secondary|21,780 -4,3 -6,2 -186,48
+H|Boston HarborWalk|footway|1146,240 -2,-2 7,-21 -32,-9 8,-30 62,16 10,-10 2,-5 -2,-4 2,-4 -91,-23 1,-14 63,0 1,-6 2,-1 2,-5 -1,-5 -3,-4 0,-5 -65,0 -2,-24 -8,0 -5,-28 32,-6
+H||footway|1512,-53 -20,-19 -3,-6 0,-5 2,-4 7,-3
+H|Boston HarborWalk|footway|1096,427 -68,-12 1,-45 77,11 145,24 8,-27 -16,-2 8,-28 -43,-7 -1,4 -49,-7 -17,10 -12,-3 2,-4 -7,-17 -55,-12
+H||footway|1036,371 20,-61 9,1
+H|Boston HarborWalk|footway|1247,456 1,-4 79,6 -5,50 -66,-11 -80,-19
+H||footway|1037,369 12,-10 16,-5 70,9
+H|Rowes Wharf|footway|1031,35 78,-12
+H|Faneuil Hall Square|pedestrian|448,468 5,-33
+H|South Market Street|pedestrian|729,460 38,4
+H||footway|995,627 0,2 -4,5 -5,-1 -11,9
+H|Boston HarborWalk|footway|1007,935 132,-15 -2,-12 17,-3 -1,-4 11,-2 -11,-67 -23,1 -5,-27
+H||footway|955,596 -4,-5 -7,3 -31,-1 -26,-9 -12,-10 -5,-8 -4,-8 -1,-10
+H||footway|964,591 27,33 4,3 15,-3
+P|||1206,184 30,7
+P|||1201,7 -69,8
+P|||1230,204 12,-24
+P|||1228,55 -76,5
+H||service|93,618 36,-13 8,0 24,11 5,3 1,4 -2,15 0,15
+H|Kilby Street|residential|571,215 -7,15
+H|Kilby Street|residential|564,230 -55,120
+H|Water Street|residential|679,285 -27,-9 -41,-20 -14,-8 -6,-5
+H|Milk Street|secondary|525,140 13,3 51,27 111,78
+H||footway|-138,198 44,-39 -1,-3 2,-7 4,-4 17,-2 3,1 5,5 2,6 -1,1 22,21 8,-4
+H||footway|-41,177 7,7 18,9 3,4 -1,15 -31,8 -20,-32 7,-4
+H||footway|-41,177 -17,7 -15,-12 -3,-2 -5,-1 -10,-9 -3,-1
+H||service|591,75 -6,-3 -6,1 -25,25
+P|||1190,491 -7,21 3,0 -7,21 -18,-4
+H||service|506,87 12,-27 1,-5 -3,-4 -13,-6
+P|||1347,614 -90,-18
+P|||1257,596 -12,34 67,13 -13,33
+H||service|571,72 -26,25 0,6 6,7 1,3
+P|||1270,304 -97,-17 -3,7 -59,-10 2,-6
+H||service|480,98 12,-4 4,-3 14,-33
+P|||1231,540 35,6
+H||footway|-99,217 17,-12 8,-7 4,-7 5,-3
+P|||1132,567 29,6 -16,42 -84,25 -6,-12
+H|Boston HarborWalk|footway|1247,456 -119,-18 -10,-7
+P|||1254,604 -97,-20
+P|||1322,573 36,-15 -28,-38 -86,-15
+H||service|1007,338 21,2 4,4 0,5 -3,7 -16,12
+H|Cambridge Street|primary|172,372 -19,5
+H|Tremont Street|primary|93,300 -38,-50
+H|Beacon Street|primary|-175,240 102,35 8,2 15,0
+H||primary_link|43,774 7,-8 4,-10 -1,-10 -6,-12
+H|East India Row|residential|966,239 104,14
+H|Boston HarborWalk|footway|1109,23 -25,-43 -21,-30
+H|Commercial Street|pedestrian|719,522 17,-98
+H|Cambridge Street|primary|-106,559 73,-22
+H|Chatham Street|residential|534,405 126,12
+H|Pi Alley|service|260,260 37,-2
+H|North Street|secondary|583,607 -6,-6 -9,-13
+H|North Street|secondary|568,588 10,4 2,2 13,2 11,0
+H|Commercial Wharf East|pedestrian|951,742 -22,13
+H|Hanover Street|secondary|519,704 17,12 34,30 67,71
+H||footway|409,329 -9,-9 3,-4 0,-20
+H||footway|1047,382 2,1 -6,17 3,1 5,-18
+H||footway|1051,383 4,0 1,-3 45,7 0,2
+H||footway^|1239,439 -11,-1 -1,2 3,0 14,9
+H||footway|-89,210 11,14 6,4
+H||footway^|1178,399 -15,-2 1,-5 -7,-1
+P|||1122,56 -21,3 3,21 11,-1 2,25 65,0
+P|||1199,192 7,-8 1,-3 -1,-5 4,-8 -93,-23 0,-8 68,0 1,-28
+H|India Street|secondary|772,297 -52,33 -6,5 -7,10 -16,32
+H|Ashburton Place|footway|-34,217 2,3 -30,8 -1,-2
+H||primary|634,-85 58,53 5,6 70,67 9,9 14,21 8,9 9,6 23,11 11,3 24,4 60,13 24,1
+H|Broad Street|secondary|875,178 26,-10 15,-2 22,1
+H|Batterymarch Street|residential|722,194 14,-8 83,-94
+H|Franklin Street|secondary|831,194 -4,-4 -13,-22 -9,-7 -89,-45 -105,-60
+H|Batterymarch Street|residential|591,243 28,-9 103,-40
+H|Water Street|residential|564,230 15,6 12,7
+H|Congress Street|primary|367,540 -10,32 -16,32
+H|North Street|secondary|511,522 -26,-15 -21,-9 -38,-10
+H|Otis Street|secondary|349,-38 -15,-7 -10,-7 -22,-24 -60,-57 -4,-8
+P|||1328,683 -29,-7 -48,-8 -25,-6 -9,2 -19,-3 -109,31
+P|||1190,688 4,10 -137,39 1,-8
+H|Atlantic Avenue|primary|1022,142 0,6 -4,19 -7,16 -14,18 -20,18 -6,9 -5,11
+C|||973,-93 16,14 42,-26 26,35 -5,2 14,18 2,-1 44,72 27,40 9,2 3,6 -2,6 -8,3 -8,-2 -4,-6 3,-6 -9,-10 -24,4 3,24 10,0 2,24 63,0 0,5 3,3 2,7 -2,6 -3,3 0,5 -63,0 -1,11 92,22 -3,6 1,3 -1,7 -7,7 -4,7 -60,-14 -7,23 28,8 -5,22 11,2 -3,8 11,2 -3,14 -8,22 -22,-2 -49,-11 -10,38 51,13 9,21 7,0 16,-7 13,2 2,-5 6,1 -1,5 29,2 1,-4 49,9 -8,27 14,2 -8,31 -199,-30 -24,-6 1,6 11,5 -9,32 88,15 5,6 90,14 23,5 2,-10 31,4 0,3 4,0 1,-2 56,5 -1,9 -3,0 -1,3 2,0 -1,10 -3,12 6,1 -1,4 -3,-1 -1,3 3,1 -2,17 -23,-3 0,-2 -4,-1 0,2 -37,-5 1,-2 -4,0 0,2 -11,-2 1,-5 -32,-8 -43,-8 -9,27 -13,0 -24,5 -3,7 -11,1 -24,-6 -40,-7 -4,11 -4,-1 1,-1 -25,-5 0,56 -3,31 -1,32 3,0 17,-7 9,18 6,2 6,-2 2,3 91,-27 1,-6 -3,-1 9,-21 89,18 -7,23 68,14 -11,29 -76,-16 -2,4 -29,-5 -154,45
+P|||1024,733 4,13 23,-7 3,8
+P|||1357,715 8,-97 -18,-4
+P|||1258,764 -13,1 -2,-6 -42,4 1,7
+P|||1182,813 84,-5
+H|Portland Street|secondary|21,780 1,11 -1,5 -22,19
+H|John F. Fitzgerald Surface Road|primary|349,728 9,-7 42,-27 50,-29
+H|Bakers Alley|pedestrian|719,793 -12,13
+H||service|686,674 43,-21
+H||service|676,663 42,-22
+H||service|652,634 15,16
+H||service|667,654 -4,-1 -16,-17
+H||service|617,669 9,1 10,4 46,28 19,6
+H|Boston HarborWalk|footway|1016,510 -2,64 -3,40
+H||footway^|1050,517 46,8
+H|John F. Fitzgerald Surface Road|primary|906,239 6,-18 22,-43 6,-19 2,-3 7,-38
+H|Cambridge Street|primary|-77,567 -46,10 -30,3 -33,1
+H|Cambridge Street|primary|31,520 -44,25 -12,4
+H|New Sudbury Street|primary|-33,537 8,12
+H|Tremont Street|primary|119,354 -2,-10 -6,-18 -3,-6 -15,-20
+H|Clinton Street|secondary|730,532 -6,-3 -161,-15
+H|Hanover Street|residential|519,704 -69,-39
+H|North Street|secondary|384,482 -7,-3 -6,-6
+H|North Street|secondary|426,488 -10,1
+H|North Street|secondary|416,489 -32,-7
+H|North Street|secondary|371,473 5,-1 33,7 11,4 6,5
+H|Congress Street|primary|393,394 13,-42 3,-5 11,-9
+H|Congress Street|primary|358,519 13,-46
+H|Congress Street|primary|371,473 22,-79
+H|Congress Street|primary|396,438 -12,44
+H|State Street|primary|468,343 -29,-4 -19,-1
+H|Sudbury Street|primary|209,674 27,13 20,8
+H|Atlantic Avenue|primary|843,525 -15,12
+H|Mercantile Street|secondary|805,527 -10,-10 -15,-12
+H|Milk Street|secondary|883,318 59,9
+H|State Street|primary|918,413 -61,-9
+H|High Street|primary|971,118 52,0
+H||motorway_link|964,95 2,-16 0,-14 -2,-11
+H|Franklin Street|secondary|344,-9 -25,-2 -27,2
+H|Milk Street|secondary|467,132 19,3
+H|Milk Street|secondary|486,135 39,5
+H|Milk Street|secondary|368,125 65,4
+H|Milk Street|secondary|433,129 34,3
+H|Water Street|secondary|420,208 39,0
+H|India Street|tertiary|966,239 -15,-1 -23,-4 -16,1 -6,4
+H||footway|895,420 -3,20 -6,17 -8,12 -11,13
+H|Endicott Street|residential|380,788 -4,46
+H||footway|509,144 -31,33 -4,0 4,-36
+H|Cornhill|pedestrian|329,409 -74,7
+H||footway|956,-17 -1,-8 1,-30
+H|Jackson Place|pedestrian|-18,-15 24,30
+P|||1893,-135 -148,63 -63,21
+H|Congress Street|primary|464,149 3,-17
+H|Congress Street|primary|461,189 3,-40
+H|Congress Street|primary|472,117 20,-52 11,-20 14,-18 91,-86 26,-26
+H|High Street|primary|949,118 22,0
+H|John F. Fitzgerald Surface Road|primary|883,318 23,-79
+H|Milk Street|secondary|700,248 66,45 12,7 105,18
+H|Broad Street|secondary|700,248 -9,14 -42,80
+H|Pearl Street|primary|611,56 -59,57
+H|Franklin Street|secondary|611,56 -66,-38 -14,-5 -16,-4 -68,-9
+H||motorway_link|312,786 19,-21 25,-23
+H|North Street|secondary|548,562 -25,-29 -12,-11
+H|North Street|secondary|548,562 20,26
+H|Congress Street|primary|311,633 -10,11
+H||service|371,473 -5,-6 -6,-2 -6,0
+H||service|352,475 12,0 7,-2
+H||living_street|499,715 9,8 0,4 -2,4 -81,47 -14,4 -21,-1
+H||service|181,54 -5,-3 -2,-5 7,-9 12,-7 9,0
+H|Franklin Street|pedestrian|181,54 -28,34
+H|Franklin Street|pedestrian|202,30 -21,24
+H|Hawley Street|residential|194,9 -72,-64
+H||footway|865,548 2,-12 4,-8 6,-10 8,-8 16,-9 12,-5 19,-3 17,-1 30,11 14,11 14,19 7,17
+H||footway|979,584 7,-3 1,-4 5,-2
+H||footway|979,584 -48,-57
+H|Boston Harborwalk|footway|1011,638 25,-11 10,18 4,1 7,-2 6,10
+H||service|1217,625 3,-8 18,3 -3,13 4,7 -5,15
+H||footway|979,584 1,7 13,15 7,-3
+H||footway|995,598 -5,-2 -11,-12
+H||footway|931,527 -11,-4 -16,-17 3,-8

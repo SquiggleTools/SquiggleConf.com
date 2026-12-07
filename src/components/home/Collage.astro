@@ -31,6 +31,7 @@ const itemSizes = {
 	"avatar-trio": [128, 80, 80],
 	duo: [138, 143],
 	"feature-five": [424, 202, 202, 214, 195],
+	"feature-pair": [384, 312],
 	trio: [161, 146, 157],
 	"trio-compact": [132, 123, 108],
 } satisfies Record<CollageLayout, number[]>;
@@ -46,7 +47,7 @@ const itemSizes = {
 		<div class={`collage-item collage-item-${index + 1}`}>
 			<TimelineImage
 				alt={photo.alt}
-				columnWidth={layout === "feature-five" ? 668 : undefined}
+				columnWidth={layout.startsWith("feature-") ? 668 : undefined}
 				effect={
 					shape === "avatar" ? "zoom" : layout === "duo" ? undefined : "grow"
 				}
@@ -115,52 +116,51 @@ const itemSizes = {
 
 	.collage-trio .collage-item-1 {
 		aspect-ratio: 8.9 / 6.5;
-		left: 0.9%;
-		rotate: -12deg;
-		top: 12.8%;
+		left: 1%;
+		rotate: 9deg;
+		top: 4%;
 	}
 
 	.collage-trio .collage-item-2 {
 		aspect-ratio: 8.9 / 6.3;
-		left: 27.1%;
-		rotate: -2deg;
-		top: 1.1%;
+		left: 30%;
+		top: 15%;
 	}
 
 	.collage-trio .collage-item-3 {
-		left: 57.8%;
-		rotate: 9deg;
-		top: 9.4%;
+		left: 59%;
+		rotate: -9deg;
+		top: 4%;
 	}
 
 	.collage-trio-compact {
 		--collage-height: 8rem;
-		--collage-width: 18.6rem;
+		--collage-width: min(100%, 22rem);
 	}
 
 	.collage-trio-compact .collage-item-1 {
-		height: 5.7rem;
-		left: 0.25rem;
+		aspect-ratio: 7.5 / 5.7;
+		left: 1%;
 		rotate: -8deg;
 		top: 1rem;
-		width: 7.5rem;
+		width: 34%;
 	}
 
 	.collage-trio-compact .collage-item-2 {
-		height: 5.8rem;
-		left: 5.4rem;
+		aspect-ratio: 7.5 / 5.8;
+		left: 37%;
 		rotate: 2deg;
 		top: 0.2rem;
-		width: 7.5rem;
+		width: 34%;
 		z-index: 1;
 	}
 
 	.collage-trio-compact .collage-item-3 {
-		height: 5rem;
-		left: 11rem;
+		aspect-ratio: 6 / 5;
+		left: 74%;
 		rotate: 10deg;
 		top: 2rem;
-		width: 6rem;
+		width: 26%;
 	}
 
 	.collage-feature-five {
@@ -211,6 +211,34 @@ const itemSizes = {
 		top: 49%;
 		width: 30%;
 		z-index: 5;
+	}
+
+	.collage-feature-pair {
+		--collage-height: auto;
+		--collage-width: min(90%, 34rem);
+
+		aspect-ratio: 34 / 16;
+	}
+
+	.collage-feature-pair .collage-item {
+		aspect-ratio: 3 / 2;
+		height: auto;
+	}
+
+	.collage-feature-pair .collage-item-1 {
+		left: 0%;
+		rotate: -5deg;
+		top: 4%;
+		width: 57%;
+		z-index: 2;
+	}
+
+	.collage-feature-pair .collage-item-2 {
+		left: 51%;
+		rotate: 6deg;
+		top: 7%;
+		width: 57.5%;
+		z-index: 1;
 	}
 
 	.collage-avatar-duo {
@@ -286,6 +314,10 @@ const itemSizes = {
 	@media not (--widthLarge) {
 		.collage-avatar-duo {
 			margin-left: 1rem;
+		}
+
+		.collage-feature-pair {
+			--collage-width: 88%;
 		}
 	}
 </style>

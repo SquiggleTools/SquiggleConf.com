@@ -1,0 +1,266 @@
+---
+import { Image } from "astro:assets";
+
+import type { PhotoHighlightData } from "~/components/home/types";
+
+import TimelineCopy from "./timeline/TimelineCopy.astro";
+import TimelineImage from "./timeline/TimelineImage.astro";
+import TimelineLink from "./timeline/TimelineLink.astro";
+
+interface Props {
+	ariaLabel: string;
+	highlights: readonly PhotoHighlightData[];
+	id: string;
+}
+
+const { ariaLabel, highlights, id } = Astro.props;
+---
+
+<div class="photo-tabs" data-photo-tabs>
+	<div
+		aria-label={ariaLabel}
+		aria-orientation="vertical"
+		class="photo-tabs-list"
+		role="tablist"
+	>
+		{highlights.map((highlight, index) => (
+			<button
+				aria-controls={`${id}-panel-${index}`}
+				aria-label={highlight.title}
+				aria-selected={index === 0 ? "true" : "false"}
+				class="photo-tabs-tab"
+				data-photo-tab
+				id={`${id}-tab-${index}`}
+				role="tab"
+				tabindex={index === 0 ? 0 : -1}
+				type="button"
+			>
+				<Image alt="" sizes="8rem" src={highlight.image} widths={[160, 320]} />
+				<span class="photo-tabs-label">{highlight.title}</span>
+			</button>
+		))}
+	</div>
+	{highlights.map((highlight, index) => (
+		<div
+			aria-labelledby={`${id}-tab-${index}`}
+			class="photo-tabs-panel"
+			data-photo-tab-panel
+			hidden={index !== 0}
+			id={`${id}-panel-${index}`}
+			role="tabpanel"
+		>
+			<TimelineImage
+				alt={highlight.alt}
+				class="photo-tabs-image"
+				radius="var(--radiusLarge)"
+				size={480}
+				src={highlight.image}
+			/>
+			<TimelineCopy heading={highlight.title}>
+				{highlight.description && <p>{highlight.description}</p>}
+				{highlight.url && (
+					<p>
+						<TimelineLink href={highlight.url}>
+							View restaurant details
+						</TimelineLink>
+					</p>
+				)}
+			</TimelineCopy>
+		</div>
+	))}
+</div>
+
+<style>
+	.photo-tabs {
+		--photo-tabs-gap: 0.6rem;
+
+		align-items: start;
+		column-gap: var(--photo-tabs-gap);
+		display: grid;
+		grid-template-columns: calc(25% - var(--photo-tabs-gap)) minmax(0, 1fr);
+		margin: 0.85rem 0;
+		max-width: 38.4rem;
+		width: 80%;
+	}
+
+	.photo-tabs-list {
+		display: grid;
+		gap: var(--photo-tabs-gap);
+	}
+
+	.photo-tabs-tab {
+		appearance: none;
+		aspect-ratio: 3 / 2;
+		background: var(--colorBlue5);
+		border: var(--sizeImageBorder) solid transparent;
+		border-radius: var(--radiusMedium);
+		cursor: pointer;
+		margin: 0;
+		overflow: hidden;
+		padding: 0;
+		position: relative;
+		transition: border-color var(--transitionNormal);
+	}
+
+	.photo-tabs-tab[aria-selected="true"] {
+		border-color: var(--colorWhite);
+	}
+
+	.photo-tabs-tab:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.photo-tabs-tab img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0.65;
+		transition: opacity var(--transitionNormal);
+		width: 100%;
+	}
+
+	.photo-tabs-tab[aria-selected="true"] img {
+		opacity: 1;
+	}
+
+	.photo-tabs-label {
+		backdrop-filter: blur(0.35rem);
+		background: rgb(from var(--colorBlue5) r g b / 70%);
+		color: var(--colorWhite);
+		font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+		font-weight: var(--fontWeightMedium);
+		left: 0;
+		line-height: 1.15;
+		opacity: 0.8;
+		padding: 0.3rem 0.2rem;
+		position: absolute;
+		right: 0;
+		text-align: center;
+		top: 0;
+	}
+
+	.photo-tabs-tab[aria-selected="true"] .photo-tabs-label {
+		font-weight: var(--fontWeightBold);
+		opacity: 1;
+	}
+
+	.photo-tabs-panel {
+		animation: photo-tabs-show var(--transitionNormal) ease-out;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.photo-tabs-panel[hidden] {
+		display: none;
+	}
+
+	.photo-tabs-image {
+		aspect-ratio: 3 / 2;
+	}
+
+	@container timeline-entry (width < 38rem) {
+		.photo-tabs {
+			width: 100%;
+		}
+	}
+
+	@container timeline-entry (width < 25rem) {
+		.photo-tabs {
+			gap: var(--photo-tabs-gap);
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.photo-tabs-list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.photo-tabs-list:has(.photo-tabs-tab:nth-child(4)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.photo-tabs-tab {
+			aspect-ratio: 1 / 1;
+		}
+	}
+
+	@keyframes photo-tabs-show {
+		from {
+			opacity: 0;
+		}
+	}
+</style>
+
+<script>
+	for (const container of document.querySelectorAll<HTMLElement>(
+		"[data-photo-tabs]",
+	)) {
+		const tabs = [
+			...container.querySelectorAll<HTMLButtonElement>("[data-photo-tab]"),
+		];
+		const panels = [
+			...container.querySelectorAll<HTMLElement>("[data-photo-tab-panel]"),
+		];
+		const list = container.querySelector<HTMLElement>('[role="tablist"]');
+
+		if (list && tabs.length > 1) {
+			const updateOrientation = () => {
+				const horizontal =
+					tabs[0].getBoundingClientRect().top ===
+					tabs[1].getBoundingClientRect().top;
+				list.setAttribute(
+					"aria-orientation",
+					horizontal ? "horizontal" : "vertical",
+				);
+			};
+			updateOrientation();
+			new ResizeObserver(updateOrientation).observe(container);
+		}
+
+		const select = (index: number, focus: boolean) => {
+			for (const [tabIndex, tab] of tabs.entries()) {
+				const selected = tabIndex === index;
+				tab.setAttribute("aria-selected", `${selected}`);
+				tab.tabIndex = selected ? 0 : -1;
+				const panel = panels.at(tabIndex);
+				if (panel) {
+					panel.hidden = !selected;
+				}
+			}
+
+			if (focus) {
+				tabs.at(index)?.focus();
+			}
+		};
+
+		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "mouse") {
+					select(index, false);
+				}
+			});
+
+			tab.addEventListener("click", () => {
+				select(index, false);
+			});
+
+			tab.addEventListener("keydown", (event) => {
+				const targets: Partial<Record<string, number>> = {
+					ArrowDown: index + 1,
+					ArrowLeft: index - 1,
+					ArrowRight: index + 1,
+					ArrowUp: index - 1,
+					End: tabs.length - 1,
+					Home: 0,
+				};
+				const target = targets[event.key];
+				if (target === undefined) {
+					return;
+				}
+
+				event.preventDefault();
+				select((target + tabs.length) % tabs.length, true);
+			});
+		}
+	}
+</script>

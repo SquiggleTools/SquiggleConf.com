@@ -1,0 +1,190 @@
+---
+import Button from "~/components/Button.astro";
+import FadedPanel from "~/components/FadedPanel.astro";
+import { cfpCloseDate, cfpCloseDateIso } from "~/data/event";
+import { links } from "~/data/links";
+import { currentYear } from "~/data/years";
+
+import TimelineHeading from "../timeline/TimelineHeading.astro";
+---
+
+<section aria-labelledby="cfp-apply-heading" class="cfp-apply">
+	<FadedPanel class="cfp-apply-panel">
+		<p class="cfp-apply-eyebrow" id="call-for-proposals">
+			<a href="#call-for-proposals">Call for proposals</a>
+		</p>
+		<TimelineHeading
+			class="cfp-apply-heading"
+			id="cfp-apply-heading"
+			level="h2"
+		>
+			Open Until{" "}
+			<span class="cfp-apply-date">
+				{cfpCloseDate}, {currentYear}
+			</span>
+		</TimelineHeading>
+		<div
+			aria-label="Time remaining until the CFP closes"
+			class="cfp-countdown"
+			data-cfp-countdown
+			data-end={cfpCloseDateIso}
+			hidden
+			role="timer"
+		>
+			{[
+				{ label: "Days", short: "Days" },
+				{ label: "Hours", short: "Hrs" },
+				{ label: "Minutes", short: "Min" },
+				{ label: "Seconds", short: "Sec" },
+			].map((unit) => (
+				<div class="cfp-countdown-unit">
+					<span class="cfp-countdown-value" data-cfp-value>
+						00
+					</span>
+					<abbr class="cfp-countdown-label" title={unit.label}>
+						{unit.short}
+					</abbr>
+				</div>
+			))}
+		</div>
+		<Button
+			as="a"
+			class="cfp-apply-button"
+			href={links.cfp}
+			variant="emphasized"
+		>
+			Apply to Speak
+		</Button>
+	</FadedPanel>
+</section>
+
+<style>
+	.cfp-apply {
+		margin: 0 auto 4rem;
+		max-width: var(--sizeContentAreaWide);
+		padding: 0 0.35rem;
+		position: relative;
+		z-index: 1;
+	}
+
+	.cfp-apply :global(.cfp-apply-panel) {
+		display: grid;
+		gap: 1.5rem;
+		justify-items: center;
+		padding-block: clamp(2rem, 5vw, 3rem);
+		text-align: center;
+	}
+
+	.cfp-apply-eyebrow {
+		color: color-mix(
+			in srgb,
+			var(--colorBlue4),
+			var(--colorBlue1) var(--themeDarknessText)
+		);
+		font-family: var(--fontFamilyHeading);
+		font-size: var(--fontSizeSmall);
+		font-weight: var(--fontWeightSemibold);
+		letter-spacing: 0.08em;
+		margin: 0;
+		scroll-margin-top: 2rem;
+		text-transform: uppercase;
+	}
+
+	.cfp-apply-eyebrow a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.cfp-apply-eyebrow a:is(:hover, :focus-visible) {
+		text-decoration: underline;
+	}
+
+	.cfp-apply-heading {
+		font-size: min(clamp(1.5rem, 3vw, 2.5rem), 9vw);
+		font-style: italic;
+		line-height: 1.05;
+		margin: 0;
+	}
+
+	.cfp-apply-date {
+		color: color-mix(
+			in srgb,
+			var(--colorBlue3),
+			var(--colorBlue2) var(--themeDarknessText)
+		);
+		text-shadow: 0 0 2rem rgb(from var(--colorBlue2) r g b / 15%);
+		white-space: nowrap;
+	}
+
+	.cfp-countdown:not([hidden]) {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: 24rem;
+		width: 100%;
+	}
+
+	.cfp-countdown-unit {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0 0.15rem;
+	}
+
+	.cfp-countdown-unit + .cfp-countdown-unit {
+		border-left: 1px solid
+			color-mix(in srgb, var(--colorAccentMedium) 30%, transparent);
+	}
+
+	.cfp-countdown-value {
+		color: var(--colorAccentMedium);
+		font-size: clamp(1.3rem, 3vw, 1.8rem);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--fontWeightSemibold);
+		line-height: 1;
+	}
+
+	.cfp-countdown-label {
+		color: var(--colorMuted);
+		font-size: clamp(0.65rem, 2.5vw, var(--fontSizeCaption));
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	@media (--widthLarge) {
+		.cfp-apply {
+			/* Match the centered panel's left edge to the timeline rail. */
+			max-width: calc(var(--sizeContentAreaWide) * 0.7 + 0.3rem);
+			padding-inline: 0;
+			width: calc(70% + 0.3rem);
+		}
+	}
+</style>
+
+<script>
+	for (const countdown of document.querySelectorAll<HTMLElement>(
+		"[data-cfp-countdown]",
+	)) {
+		const end = Date.parse(`${countdown.dataset.end}T00:00:00`);
+		const values = countdown.querySelectorAll<HTMLElement>("[data-cfp-value]");
+		if (!Number.isFinite(end) || values.length !== 4) {
+			throw new Error("Invalid CFP countdown configuration");
+		}
+
+		const update = () => {
+			let remaining = Math.max(0, Math.ceil((end - Date.now()) / 1_000));
+			const days = Math.floor(remaining / 86_400);
+			remaining %= 86_400;
+			const hours = Math.floor(remaining / 3_600);
+			remaining %= 3_600;
+			const minutes = Math.floor(remaining / 60);
+			const seconds = remaining % 60;
+
+			[days, hours, minutes, seconds].forEach((value, index) => {
+				values[index].textContent = String(value).padStart(2, "0");
+			});
+			countdown.hidden = false;
+		};
+
+		update();
+		setInterval(update, 1_000);
+	}
+</script>

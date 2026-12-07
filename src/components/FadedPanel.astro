@@ -1,0 +1,83 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["faded-panel", className]} {...rest}>
+	<slot />
+</div>
+
+<style>
+	.faded-panel {
+		backdrop-filter: var(--backdropFrosted);
+		background:
+			linear-gradient(
+				180deg,
+				color-mix(
+					in srgb,
+					rgb(from var(--colorWhite) r g b / 72%),
+					rgb(from var(--colorBlue1) r g b / 12%) var(--themeDarkness)
+				),
+				color-mix(
+					in srgb,
+					rgb(from var(--colorFrost1) r g b / 58%),
+					rgb(from var(--colorBlue1) r g b / 3%) var(--themeDarkness)
+				)
+			),
+			color-mix(
+				in srgb,
+				rgb(from var(--colorBlue1) r g b / 52%),
+				rgb(from var(--colorBlue5) r g b / 42%) var(--themeDarkness)
+			);
+		border-radius: 2rem;
+		box-shadow:
+			inset 0 1px 0
+				color-mix(
+					in srgb,
+					rgb(from var(--colorWhite) r g b / 70%),
+					rgb(from var(--colorWhite) r g b / 10%) var(--themeDarkness)
+				),
+			0 1.1rem 2.4rem
+				color-mix(
+					in srgb,
+					rgb(from var(--colorBlue3) r g b / 14%),
+					transparent var(--themeDarkness)
+				),
+			0 1.5rem 3rem
+				color-mix(
+					in srgb,
+					transparent,
+					rgb(from var(--colorBlue5) r g b / 34%) var(--themeDarkness)
+				);
+		overflow: hidden;
+		padding: clamp(1.4rem, 3vw, 2rem);
+		position: relative;
+	}
+
+	.faded-panel::before {
+		background: radial-gradient(
+			circle at top left,
+			rgb(from var(--colorBlue1) r g b / 18%),
+			transparent 28%
+		);
+		content: "";
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+	}
+
+	.faded-panel > :global(*) {
+		position: relative;
+		z-index: 1;
+	}
+
+	@media not (--widthSmall) {
+		.faded-panel {
+			border-radius: var(--radiusLarge);
+			padding: 1.1rem 0.9rem;
+		}
+	}
+</style>

@@ -5,17 +5,18 @@ import TimelineHeading from "./timeline/TimelineHeading.astro";
 import TimelineImage from "./timeline/TimelineImage.astro";
 
 interface Props {
+	imageAlt?: string;
 	/** With a talk title, the title leads and the name moves under it. */
 	person: PersonCardData | TalkCardData;
 }
 
-const { person } = Astro.props;
+const { imageAlt, person } = Astro.props;
 const title = "title" in person ? person.title : undefined;
 ---
 
 <article class:list={["person-card", title && "person-card-talk"]}>
 	<TimelineImage
-		alt=""
+		alt={imageAlt ?? `${person.name} portrait`}
 		class="person-card-image"
 		effect="zoom"
 		placeholder={person.placeholder}

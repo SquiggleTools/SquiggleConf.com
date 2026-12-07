@@ -12,7 +12,7 @@ const entries = Object.entries<Article>(articles);
 	<ul>
 		{entries.map(([slug, article]) => (
 			<li>
-				<a href={`/articles/${slug}`}>
+				<a href={`/info/${slug}`}>
 					<Heading level="h2">{article.listTitle ?? article.title}</Heading>
 				</a>
 				<BodyText>{article.description}</BodyText>

@@ -5,39 +5,36 @@ import bigRav from "~/assets/2027/bigrav.webp";
 import harborwalk from "~/assets/2027/boston-harborwalk.webp";
 import funrun1 from "~/assets/2027/fun-run-1.webp";
 import funrun2 from "~/assets/2027/fun-run-2.webp";
+import lunchBostonChowda from "~/assets/2027/lunch-boston-chowda.webp";
 import milkcookies1 from "~/assets/2027/milkcookies-1.webp";
 import milkcookies2 from "~/assets/2027/milkcookies-2.webp";
 import milkcookies3 from "~/assets/2027/milkcookies-3.webp";
+import simonsTheaterSeats from "~/assets/2027/simons-theater-seats.webp";
 import simonsTheater from "~/assets/2027/simons-theater.webp";
-import urbanwild1 from "~/assets/2027/urbanwild-1.webp";
-import urbanwild2 from "~/assets/2027/urbanwild-2.webp";
-import urbanwild3 from "~/assets/2027/urbanwild-3.webp";
-import urbanwild4 from "~/assets/2027/urbanwild-4.webp";
-import urbanwild5 from "~/assets/2027/urbanwild-5.webp";
-import urbanwildLogo from "~/assets/2027/urbanwild-logo.webp";
 import dillonMulroy from "~/assets/avatars/dillon-mulroy.webp";
 import ryanDahl from "~/assets/avatars/ryan-dahl.webp";
 import scottTolinski from "~/assets/avatars/scott-tolinski.webp";
 import thePrimeagen from "~/assets/avatars/theprimeagen.webp";
 import wesBos from "~/assets/avatars/wes-bos.webp";
-import syntax from "~/assets/logos/syntax.svg";
 import networking from "~/assets/stills/attendees-networking.webp";
 import harbor from "~/assets/stills/boston-harbor.webp";
 import Button from "~/components/Button.astro";
 import DeepSeaSurface from "~/components/DeepSeaSurface.astro";
 import Hero from "~/components/hero/Hero.astro";
+import CfpApply from "~/components/home/cfp/CfpApply.astro";
 import CfpOpens from "~/components/home/cfp/CfpOpens.astro";
 import Collage from "~/components/home/Collage.astro";
 import {
 	exploreChoices,
-	lunchSpots,
 	talkBlocks,
 	timelineMCs,
 } from "~/components/home/data";
 import ExploreChoiceCard from "~/components/home/ExploreChoiceCard.astro";
 import HomeHeroLockup from "~/components/home/HomeHeroLockup.astro";
-import LunchCarousel from "~/components/home/LunchCarousel.astro";
+import LocationsMap from "~/components/home/LocationsMap.astro";
+import LunchMap from "~/components/home/LunchMap.astro";
 import PersonCard from "~/components/home/PersonCard.astro";
+import PhotoTabs from "~/components/home/PhotoTabs.astro";
 import PostcardGallery from "~/components/home/PostcardGallery.astro";
 import TerminalShopButton from "~/components/home/TerminalShopButton.astro";
 import TimelineCopy from "~/components/home/timeline/TimelineCopy.astro";
@@ -48,16 +45,21 @@ import TimelineGrid from "~/components/home/timeline/TimelineGrid.astro";
 import TimelineHeading from "~/components/home/timeline/TimelineHeading.astro";
 import TimelineImage from "~/components/home/timeline/TimelineImage.astro";
 import TimelineLink from "~/components/home/timeline/TimelineLink.astro";
-import TimelineLinkList from "~/components/home/timeline/TimelineLinkList.astro";
 import TimelineList from "~/components/home/timeline/TimelineList.astro";
 import TimelineMedia from "~/components/home/timeline/TimelineMedia.astro";
 import TimelineRail from "~/components/home/timeline/TimelineRail.astro";
 import TimelineSection from "~/components/home/timeline/TimelineSection.astro";
 import TimelineTalksTurtle from "~/components/home/timeline/TimelineTalksTurtle.astro";
 import TimelineVenue from "~/components/home/timeline/TimelineVenue.astro";
+import {
+	urbanWildAfterPartyHighlights,
+	urbanWildVenuePhotos,
+} from "~/components/home/urbanWildPhotos";
 import Registration from "~/components/Registration.astro";
 import SponsorsAndPartners from "~/components/SponsorsAndPartners.astro";
 import {
+	cfpCloseDateIso,
+	ctaCountdownStartDateIso,
 	eventDate,
 	eventDateEve,
 	eventDateIso,
@@ -120,25 +122,47 @@ const eventSchema = {
 					SquiggleConf is a conference focused on software developer tools: AI
 					tools, linters, code editors, performance and security tools,
 					debuggers, and more. We mix heavy talks with fun events.
-					<span class="top-intro-tagline">
-						Think of it like your devtools field trip.
-					</span>
 				</p>
 				<div class="top-actions">
-					<Button
-						as="a"
-						href={links.tickets}
-						target="_blank"
-						variant="emphasized"
-					>
-						Get {currentYear} tickets
-					</Button>
-					<Button as="a" href={links.cfp} variant="ghost">
-						Apply to the CFP
-					</Button>
-					<Button as="a" href="#newsletter" variant="ghost">
-						Subscribe for updates
-					</Button>
+					<div class="top-action">
+						<Button
+							as="a"
+							href={links.tickets}
+							target="_blank"
+							variant="emphasized"
+						>
+							Get Tickets
+						</Button>
+						<div
+							class="top-countdown"
+							data-countdown
+							data-end={eventDateIso}
+							data-start={ctaCountdownStartDateIso}
+							hidden
+						>
+							<div aria-hidden="true" class="top-countdown-track">
+								<span class="top-countdown-fill"></span>
+							</div>
+							<span class="top-countdown-label"></span>
+						</div>
+					</div>
+					<div class="top-action">
+						<Button as="a" href={links.cfp} variant="ghost">
+							Apply to Speak
+						</Button>
+						<div
+							class="top-countdown"
+							data-countdown
+							data-end={cfpCloseDateIso}
+							data-start={ctaCountdownStartDateIso}
+							hidden
+						>
+							<div aria-hidden="true" class="top-countdown-track">
+								<span class="top-countdown-fill"></span>
+							</div>
+							<span class="top-countdown-label"></span>
+						</div>
+					</div>
 				</div>
 			</div>
 			<PostcardGallery />
@@ -148,11 +172,13 @@ const eventSchema = {
 		<TimelineSection>
 			<TimelineFishLayer swimUntil="talks-morning" />
 			<CfpOpens />
+			<LocationsMap />
+			<CfpApply />
 			<TimelineGrid>
 				<TimelineDayCap date={eventDateEve} day="Thursday">
 					<div class="timeline-grid-intro">
 						<TimelineHeading class="timeline-grid-intro-heading" level="h3">
-							SquiggleConf 2027
+							{currentYear} Schedule
 						</TimelineHeading>
 						<p>{eventLocation}</p>
 					</div>
@@ -163,11 +189,17 @@ const eventSchema = {
 
 				<TimelineEntry
 					entryId="launch-party"
-					heading="Launch Party!"
+					heading="Launch Party"
 					time="6-9pm"
 					timeMode="range"
 					venue="nedDevines"
 				>
+					<TimelineCopy>
+						<p>
+							Kick off the weekend with lite bites, drinks, and tool-loving
+							people. Settle in and start the conference with a little momentum.
+						</p>
+					</TimelineCopy>
 					<Collage
 						ariaLabel="Launch party collage"
 						class="launch-party-collage"
@@ -181,13 +213,6 @@ const eventSchema = {
 							},
 						]}
 					/>
-					<TimelineCopy>
-						<p>
-							Kick off the weekend with snacks, drinks, and an easy room full of
-							tool-loving people. It is the place to settle in, say hi, and
-							start the conference with a little momentum.
-						</p>
-					</TimelineCopy>
 				</TimelineEntry>
 
 				<TimelineDayCap date={eventDate} day="Friday" />
@@ -204,11 +229,11 @@ const eventSchema = {
 					venue="aquarium"
 				>
 					<div class="fun-run-body">
-						<TimelineCopy class="fun-run-copy">
+						<TimelineCopy>
 							<p>
-								Optional for some, best way to start the day for others! This
-								SquiggleConf tradition is a casual yet eventful 5k through the
-								Boston shoreline.
+								This SquiggleConf tradition is a casual, yet eventful 5K along
+								the Boston Harbor. Optional for some, best way to start the day
+								for others.
 							</p>
 						</TimelineCopy>
 						<div class="fun-run-collage">
@@ -242,8 +267,8 @@ const eventSchema = {
 				>
 					<TimelineCopy>
 						<p>
-							Pick up your badge, settle in, and grab a terminal.shop coffee
-							before the first sessions start.
+							Grab your badge and a cup of terminal.shop coffee before the first
+							sessions start.
 						</p>
 						<TerminalShopButton />
 					</TimelineCopy>
@@ -255,30 +280,35 @@ const eventSchema = {
 					time="8am"
 					venue="aquarium"
 				>
-					<TimelineMedia>
-						<TimelineImage
-							alt="Presenter on stage inside the Simons IMAX Theater"
-							class="event-image-wide"
-							effect="zoom"
-							size={224}
-							src={simonsTheater}
-							zoomOrigin="top right"
-						/>
-						<TimelineCopy>
-							<p>
-								The talks take place in an IMAX theater. That means super
-								comfortable seats, great visibility, and a 60ft high screen.
-							</p>
-							<p>Also, a penguin exhibit next door.</p>
-						</TimelineCopy>
-					</TimelineMedia>
+					<TimelineCopy>
+						<p>
+							The talks take place in an IMAX theater: super comfortable seats,
+							great visibility, and a 60ft high screen. Also, a penguin exhibit
+							next door.
+						</p>
+					</TimelineCopy>
+					<Collage
+						ariaLabel="Simons IMAX Theater photos"
+						class="imax-collage"
+						layout="feature-pair"
+						photos={[
+							{
+								alt: "Presenter on stage inside the Simons IMAX Theater",
+								src: simonsTheater,
+							},
+							{
+								alt: "Rows of seats facing the Simons IMAX Theater screen",
+								src: simonsTheaterSeats,
+							},
+						]}
+					/>
 				</TimelineEntry>
 
 				<TimelineRail span={2} time="9am" />
 
 				<TimelineEntry
 					entryId="meet-your-mcs"
-					heading="Meet your MCs!"
+					heading="Meet your MCs"
 					time="9am"
 					venue="aquarium"
 				>
@@ -312,28 +342,20 @@ const eventSchema = {
 					variant="break"
 					venue="aquarium"
 				>
-					<TimelineMedia>
-						<Collage
-							ariaLabel="Milk and Cookies break collage"
-							layout="trio-compact"
-							photos={[
-								{ alt: "Milk and cookies spread", src: milkcookies3 },
-								{ alt: "Cookies at the break", src: milkcookies1 },
-								{
-									alt: "Milk and cookies break crowd",
-									objectPosition: "10% 0%",
-									src: milkcookies2,
-								},
-							]}
-						/>
-						<TimelineCopy class="break-copy">
-							<p>A SquiggleConf classic!</p>
-							<p>
-								Catch up with people you just met, and trade notes on the
-								morning’s talks.
-							</p>
-						</TimelineCopy>
-					</TimelineMedia>
+					<Collage
+						ariaLabel="Milk and Cookies break collage"
+						class="cookies-collage"
+						layout="trio-compact"
+						photos={[
+							{ alt: "Milk and cookies spread", src: milkcookies3 },
+							{ alt: "Cookies at the break", src: milkcookies1 },
+							{
+								alt: "Milk and cookies break crowd",
+								objectPosition: "10% 0%",
+								src: milkcookies2,
+							},
+						]}
+					/>
 				</TimelineEntry>
 
 				<TimelineRail time="11am" />
@@ -357,32 +379,40 @@ const eventSchema = {
 
 				<TimelineEntry
 					entryId="lunch"
-					heading="Lunch"
+					heading="Lunch at Quincy Market"
 					time="12pm"
 					venue="quincyMarket"
 				>
-					<TimelineMedia mediaWidth="10rem">
-						<LunchCarousel spots={lunchSpots} />
-						<TimelineCopy class="lunch-copy">
+					<TimelineMedia mediaWidth="50%">
+						<LunchMap />
+						<TimelineCopy>
 							<p>
-								Head out together into
-								<TimelineLink href="https://faneuilhallmarketplace.com/dining">
-									Faneuil Hall Marketplace
+								Many{" "}
+								<TimelineLink href="/info/travel#lunch-options">
+									amazing food options
 								</TimelineLink>{" "}
-								at Quincy Market, keep conversations moving, and treat the
-								middle of the day like your devtools field trip lunch break.
+								at the famous Faneuil Hall Marketplace at Quincy Market.
 							</p>
-							<TimelineLinkList
-								links={lunchSpots.map(({ name, url }) => ({
-									href: url,
-									text: name,
-								}))}
-							/>
 							<p>
-								Fast options, easy wandering, and enough variety that everyone
-								can grab something good before heading back for the afternoon
-								block.
+								Enough variety (and time) for everyone to grab something good to
+								eat before heading back for the afternoon block.
 							</p>
+						</TimelineCopy>
+					</TimelineMedia>
+					<TimelineMedia class="lunch-highlight">
+						<TimelineImage
+							alt="Boston & Maine Fish Company seafood plate"
+							class="lunch-highlight-image"
+							radius="var(--radiusLarge)"
+							size={240}
+							src={lunchBostonChowda}
+						/>
+						<TimelineCopy class="lunch-copy" heading="Lobster Rolls!">
+							<p>
+								Boston is known around the world for its Lobster Rolls and fresh
+								fish.
+							</p>
+							<p>Now's your chance!</p>
 						</TimelineCopy>
 					</TimelineMedia>
 				</TimelineEntry>
@@ -436,95 +466,104 @@ const eventSchema = {
 					time="6pm"
 					venue="urbanWild"
 				>
-					<TimelineMedia>
-						<TimelineImage
-							alt="Urban Wild Boston logo"
-							class="event-image-wide"
-							effect="zoom"
-							size={224}
-							src={urbanwildLogo}
-							zoomOrigin="top right"
-						/>
-						<TimelineCopy>
-							<p>
-								The rest of the night takes place at Urban Wild Boston. Also the
-								last clue of the Scavenger Hunt may or may not be here.......
-							</p>
-						</TimelineCopy>
-					</TimelineMedia>
+					<TimelineCopy>
+						<p>
+							<TimelineLink href="https://maps.app.goo.gl/NnTnFpXjLDjF1TLv9">
+								Urban Wild Boston
+							</TimelineLink>{" "}
+							is a nearby entertainment venue, bar, and restaurant. The stage
+							will host the rest of the night's events.
+						</p>
+					</TimelineCopy>
+					<div
+						aria-label="Urban Wild venue photos"
+						class="urban-wild-photos"
+						role="group"
+					>
+						{urbanWildVenuePhotos.map((photo) => (
+							<TimelineImage
+								alt={photo.alt}
+								effect="grow"
+								loading="lazy"
+								size={384}
+								src={photo.image}
+							/>
+						))}
+					</div>
 				</TimelineEntry>
 
 				<TimelineEntry
 					entryId="live-podcast-recording"
-					heading="Live Podcast Recording"
+					heading="Syntax.fm Live"
 					time="6pm"
 					venue="urbanWild"
 				>
-					<TimelineMedia>
-						<Collage
-							ariaLabel="Podcast recording live guests"
-							layout="avatar-pair"
-							photos={[
-								{ alt: "Syntax logo", src: syntax },
-								{ alt: "ThePrimeagen portrait", src: thePrimeagen },
-							]}
-							shape="avatar"
+					<div class="guest-media">
+						<PersonCard
+							person={{
+								image: thePrimeagen,
+								name: "ThePrimeagen",
+								qualification: "video game dev",
+								title: "Developer Life and Work in 2027",
+							}}
 						/>
-						<TimelineCopy heading="Developer Life and Work in 2027">
-							<p>
-								Join Syntax.fm and ThePrimeagen in a live podcast recording
-								discussing the ins and outs of how to succeed and be happy in
-								today's tech industry.
-							</p>
-							<div class="podcast-hosts">
-								<TimelineImage
-									alt="Wes Bos portrait"
-									class="podcast-host-image"
-									radius="var(--radiusPill)"
-									size={44}
-									src={wesBos}
-								/>
-								<TimelineImage
-									alt="Scott Tolinski portrait"
-									class="podcast-host-image"
-									radius="var(--radiusPill)"
-									size={44}
-									src={scottTolinski}
-								/>
-								<p class="fireside-host">
-									Hosted by Wes Bos and Scott Tolinski
-								</p>
+						<div class="event-hosts">
+							<TimelineImage
+								alt="Wes Bos portrait"
+								class="event-host-image"
+								effect="zoom"
+								size={80}
+								src={wesBos}
+							/>
+							<TimelineImage
+								alt="Scott Tolinski portrait"
+								class="event-host-image"
+								effect="zoom"
+								size={80}
+								src={scottTolinski}
+							/>
+							<div class="event-host-copy">
+								<p class="fireside-host">hosted by:</p>
+								<p class="event-host-name">Wes Bos and Scott Tolinski</p>
+								<p class="event-host-role">Syntax.fm</p>
 							</div>
-						</TimelineCopy>
-					</TimelineMedia>
+						</div>
+					</div>
 				</TimelineEntry>
 
 				<TimelineRail time="7pm" />
 
 				<TimelineEntry
 					entryId="fireside-chat"
-					heading="Fireside Chat: The Fight for the JavaScript Trademark"
+					heading="Fireside Chat"
 					time="7pm"
 					venue="urbanWild"
 				>
-					<TimelineMedia>
-						<Collage
-							ariaLabel="Fireside chat guests"
-							layout="avatar-duo"
-							photos={[
-								{ alt: "Ryan Dahl's tiger avatar", src: ryanDahl },
-								{ alt: "Dillon Mulroy portrait", src: dillonMulroy },
-							]}
-							shape="avatar"
+					<div class="guest-media">
+						<PersonCard
+							imageAlt="Ryan Dahl's tiger avatar"
+							person={{
+								image: ryanDahl,
+								name: "Ryan Dahl",
+								qualification: "creator of Node.js and Deno",
+								title: "The Fight for the JavaScript Trademark",
+							}}
 						/>
-						<TimelineCopy class="fireside-copy">
-							<p>
-								Join us for a fireside chat with Ryan Dahl, creator of Node.js
-								and Deno, about a pressing issue in the technical space.
-							</p>
-							<p class="fireside-host">hosted by Dillon Mulroy</p>
-						</TimelineCopy>
-					</TimelineMedia>
+						<div class="event-hosts">
+							<TimelineImage
+								alt="Dillon Mulroy portrait"
+								class="event-host-image"
+								effect="zoom"
+								size={80}
+								src={dillonMulroy}
+							/>
+							<div class="event-host-copy">
+								<p class="fireside-host">hosted by:</p>
+								<p class="event-host-name">Dillon Mulroy</p>
+								<p class="event-host-role">Anthropic</p>
+							</div>
+						</div>
+					</div>
 				</TimelineEntry>
 
 				<TimelineRail time="7:30pm" />
@@ -536,41 +575,11 @@ const eventSchema = {
 					timeMode="range"
 					venue="urbanWild"
 				>
-					<Collage
-						ariaLabel="After party collage"
-						class="afterparty-collage"
-						layout="feature-five"
-						photos={[
-							{
-								alt: "Urban Wild lounge with orange sofas under string lights",
-								src: urbanwild1,
-							},
-							{
-								alt: "Bowler mid-throw on a lane with a glowing score display",
-								src: urbanwild2,
-							},
-							{
-								alt: "Urban Wild bar and lounge seating under purple lights",
-								src: urbanwild3,
-							},
-							{
-								alt: "Mural-covered entrance tunnel at Urban Wild",
-								src: urbanwild4,
-							},
-							{
-								alt: "Friends bowling beneath overhead scoreboards",
-								src: urbanwild5,
-							},
-						]}
+					<PhotoTabs
+						ariaLabel="After party highlights"
+						highlights={urbanWildAfterPartyHighlights}
+						id="after-party-highlights"
 					/>
-					<TimelineCopy>
-						<p>
-							After the podcast and fireside chat, we'll switch into party mode
-							at Urban Wild: video arcade bowling, lots of light bites and
-							refreshments, and most of all—a chance to hang with everyone you
-							just met at the conference!
-						</p>
-					</TimelineCopy>
 				</TimelineEntry>
 
 				<TimelineRail bottom time="9pm" />
@@ -612,6 +621,49 @@ const eventSchema = {
 	<SponsorsAndPartners />
 </PageLayout>
 
+<script>
+	const countdowns = [
+		...document.querySelectorAll<HTMLElement>("[data-countdown]"),
+	].map((element) => {
+		const start = Date.parse(`${element.dataset.start}T00:00:00`);
+		const end = Date.parse(`${element.dataset.end}T00:00:00`);
+		const endDay = Date.parse(`${element.dataset.end}T00:00:00Z`);
+		const fill = element.querySelector<HTMLElement>(".top-countdown-fill");
+		const label = element.querySelector<HTMLElement>(".top-countdown-label");
+
+		if (
+			!Number.isFinite(start) ||
+			!Number.isFinite(end) ||
+			end <= start ||
+			!fill ||
+			!label
+		) {
+			throw new Error("Invalid countdown configuration");
+		}
+
+		return { element, end, endDay, fill, label, start };
+	});
+
+	const updateCountdowns = () => {
+		const now = new Date();
+		const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+		for (const { element, end, endDay, fill, label, start } of countdowns) {
+			const daysLeft = Math.max(0, Math.round((endDay - today) / 86_400_000));
+			const remaining = Math.max(
+				0,
+				Math.min(1, (end - now.getTime()) / (end - start)),
+			);
+			fill.style.width = `${remaining * 100}%`;
+			label.textContent = `${daysLeft} days left`;
+			element.hidden = false;
+		}
+	};
+
+	updateCountdowns();
+	setInterval(updateCountdowns, 1_000);
+</script>
+
 <style>
 	.top {
 		padding-top: 5rem;
@@ -647,17 +699,53 @@ const eventSchema = {
 		text-wrap: pretty;
 	}
 
-	.top-intro-tagline {
-		display: block;
-		margin-top: 0.5lh;
-	}
-
 	.top-actions {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
 		gap: 0.75rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		justify-content: center;
 		margin: 2.25rem 0 5rem;
+		width: min(100%, 21.25rem);
+	}
+
+	.top-action {
+		display: flex;
+		flex-direction: column;
+		max-width: 100%;
+	}
+
+	.top-action :global(.button) {
+		font-weight: var(--fontWeightBold);
+		justify-content: center;
+	}
+
+	.top-countdown:not([hidden]) {
+		display: grid;
+		gap: 0.3rem;
+		margin-top: 0.55rem;
+	}
+
+	.top-countdown-track {
+		background: rgb(from var(--colorBlue3) r g b / 75%);
+		border-radius: var(--radiusPill);
+		height: 0.25rem;
+		margin-inline: var(--radiusLarge);
+		overflow: hidden;
+	}
+
+	.top-countdown-fill {
+		background: var(--colorAccentMedium);
+		border-radius: inherit;
+		display: block;
+		height: 100%;
+	}
+
+	.top-countdown-label {
+		color: var(--colorMuted);
+		font-size: var(--fontSizeCaption);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.2;
+		text-align: center;
 	}
 
 	.top :global(.postcard-gallery) {
@@ -669,6 +757,13 @@ const eventSchema = {
 	.top :global(.postcard-flip) {
 		margin: 0;
 		padding-bottom: 1.6rem;
+	}
+
+	@media not (--widthXSmall) {
+		.top-actions {
+			grid-template-columns: minmax(0, 1fr);
+			width: min(100%, 10.25rem);
+		}
 	}
 
 	@media (--widthSmall) {
@@ -750,21 +845,58 @@ const eventSchema = {
 		transform-origin: bottom right;
 	}
 
-	.break-copy {
-		align-content: start;
-	}
-
 	.lunch-copy {
 		align-content: start;
 		padding-top: 0.2rem;
 	}
 
-	.launch-party-collage {
-		margin-bottom: 1rem;
+	.lunch-highlight {
+		grid-template-columns: minmax(0, 7.225rem) minmax(0, 1fr);
 	}
 
-	.afterparty-collage {
-		margin: 1.9rem 0 1.1rem;
+	.lunch-copy p {
+		max-width: 31ch;
+	}
+
+	.lunch-highlight-image {
+		aspect-ratio: 1 / 1;
+		width: 100%;
+	}
+
+	.launch-party-collage {
+		margin-top: 1rem;
+	}
+
+	.cookies-collage {
+		margin-top: 0.85rem;
+	}
+
+	.imax-collage {
+		margin-top: 1.9rem;
+	}
+
+	.urban-wild-photos {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 2rem;
+		max-width: 34rem;
+	}
+
+	.urban-wild-photos :global(.timeline-image) {
+		aspect-ratio: 3 / 2;
+	}
+
+	.urban-wild-photos :global(.timeline-image):first-child {
+		rotate: -2deg;
+	}
+
+	.urban-wild-photos :global(.timeline-image):last-child {
+		rotate: 2deg;
+	}
+
+	.fun-run-body {
+		position: static;
 	}
 
 	.fun-run-collage {
@@ -773,19 +905,31 @@ const eventSchema = {
 		top: 1rem;
 	}
 
-	.fun-run-body > .fun-run-copy {
-		max-width: 50%;
+	.guest-media {
+		display: grid;
+		gap: 0.85rem;
+		margin-top: 0.85rem;
+		max-width: 44rem;
+	}
+
+	.guest-media :global(.person-card) {
+		column-gap: 1.5rem;
 		position: relative;
 	}
 
-	.fireside-copy {
-		align-content: center;
-		align-self: center;
-	}
-
-	.event-image-wide {
-		height: 8rem;
-		width: 14rem;
+	.guest-media :global(.person-card)::after {
+		border-bottom: 1.5px solid
+			color-mix(in srgb, var(--colorAccentMedium) 65%, transparent);
+		border-bottom-left-radius: 0.4rem;
+		border-left: 1.5px solid
+			color-mix(in srgb, var(--colorAccentMedium) 65%, transparent);
+		bottom: -2.85rem;
+		content: "";
+		left: 1.25rem;
+		pointer-events: none;
+		position: absolute;
+		top: calc(50% + 2.5rem);
+		width: 1.25rem;
 	}
 
 	.event-image-circle {
@@ -797,21 +941,39 @@ const eventSchema = {
 		font-style: italic;
 	}
 
-	.podcast-hosts {
+	.event-hosts {
 		align-items: center;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-		margin-top: 0.5rem;
+		margin-left: 2.5rem;
 	}
 
-	.podcast-host-image {
-		height: 2.75rem;
-		width: 2.75rem;
+	.event-host-image {
+		height: 4rem;
+		width: 4rem;
 	}
 
-	.podcast-hosts .fireside-host {
-		margin: 0 0 0 0.5rem;
+	.event-host-copy {
+		color: var(--colorMuted);
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.event-host-copy p {
+		line-height: 1.25;
+		margin: 0;
+	}
+
+	.event-host-name {
+		font-size: var(--fontSizeSmaller);
+		font-weight: var(--fontWeightSemibold);
+	}
+
+	.event-host-role,
+	.event-host-copy .fireside-host {
+		font-size: var(--fontSizeCaption);
+		font-weight: var(--fontWeightLight);
 	}
 
 	@media not (--widthLarge) {
@@ -832,11 +994,6 @@ const eventSchema = {
 			grid-template-columns: minmax(0, 1fr) 8rem;
 		}
 
-		.fun-run-body > .fun-run-copy {
-			margin-top: 0.15rem;
-			max-width: none;
-		}
-
 		.fun-run-collage {
 			justify-self: end;
 			left: auto;
@@ -849,6 +1006,27 @@ const eventSchema = {
 		.timeline-venue-decoration-turtle {
 			transform: scale(0.82) rotate(4deg);
 			transform-origin: bottom right;
+		}
+	}
+
+	@container timeline-entry (width < 20rem) {
+		.fun-run-body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.fun-run-collage {
+			grid-row: 1;
+		}
+	}
+
+	@container timeline-entry (width < 38rem) {
+		.guest-media :global(.person-card) {
+			column-gap: 0.8rem;
+		}
+
+		.lunch-highlight:global(.timeline-media) {
+			display: grid;
+			grid-template-columns: minmax(5rem, 33%) minmax(0, 1fr);
 		}
 	}
 </style>

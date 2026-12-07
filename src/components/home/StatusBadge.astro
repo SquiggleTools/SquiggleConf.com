@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["status-badge", className]} {...rest}>
+	<slot />
+</span>
+
+<style>
+	.status-badge {
+		background: color-mix(
+			in srgb,
+			var(--colorFrost1),
+			var(--colorBlue3) var(--themeDarkness)
+		);
+		border: 1px solid var(--colorImageBorder);
+		border-radius: var(--radiusMedium);
+		color: color-mix(
+			in srgb,
+			var(--colorBlue4),
+			var(--colorWhite) var(--themeDarknessText)
+		);
+		font-size: 0.8em;
+		font-variant: tabular-nums;
+		padding: 8px 10px;
+		position: absolute;
+		right: -1em;
+		text-transform: uppercase;
+		top: -1em;
+	}
+</style>

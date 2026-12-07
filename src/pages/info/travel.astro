@@ -1,8 +1,12 @@
 ---
+import cityMap from "~/assets/maps/svg/squiggleconf-map-city-site.svg?raw";
 import clockTower from "~/assets/stills/clock-tower.webp";
 import duckBoatTourAfter from "~/assets/stills/duck-boat-tour-after.webp";
 import BodyText from "~/components/BodyText.astro";
 import CommonContent from "~/components/CommonContent.astro";
+import { lunchSpots } from "~/components/home/data";
+import PhotoTabs from "~/components/home/PhotoTabs.astro";
+import ImageViewer from "~/components/home/timeline/ImageViewer.astro";
 import ImagesAndTextTwoColumn from "~/components/ImagesAndTextTwoColumn.astro";
 import Registration from "~/components/Registration.astro";
 import { articles } from "~/data/articles";
@@ -25,6 +29,16 @@ const loganTransit =
 			for SquiggleConf banners outside the theater to confirm you're in the
 			right place.
 		</p>
+		<button
+			aria-label="View larger: map of Boston and the surrounding area"
+			class="city-map"
+			data-image-viewer-alt="Map of Boston showing SquiggleConf, Logan Airport, MIT, Boston Common, Fenway Park, the Museum of Fine Arts, and TD Garden."
+			data-image-viewer-svg
+			id="boston-area-map"
+			type="button"
+		>
+			<Fragment set:html={cityMap} />
+		</button>
 		<iframe
 			allowfullscreen=""
 			height="320"
@@ -77,6 +91,29 @@ const loganTransit =
 			</a>{" "}
 			at 296 State St, right next to the venue on the harbor.
 		</p>
+	</CommonContent>
+
+	<CommonContent heading="Lunch at Quincy Market">
+		<p class="lunch-options-intro" id="lunch-options">
+			Explore a few of the food options at
+			<a href="https://faneuilhallmarketplace.com/dining">
+				Faneuil Hall Marketplace
+			</a>
+			.
+		</p>
+		<div class="lunch-options">
+			<PhotoTabs
+				ariaLabel="Quincy Market lunch options"
+				highlights={lunchSpots.map((spot) => ({
+					alt: spot.alt,
+					image: spot.image,
+					title: spot.name,
+					url: spot.url,
+				}))}
+				id="lunch-highlights"
+			/>
+		</div>
+		<ImageViewer />
 	</CommonContent>
 
 	<CommonContent heading="Public Transportation">
@@ -162,6 +199,33 @@ const loganTransit =
 </ArticleLayout>
 
 <style>
+	.lunch-options-intro {
+		scroll-margin-top: 2rem;
+	}
+
+	.city-map {
+		background: transparent;
+		border: 1px solid var(--colorAccentMedium);
+		border-radius: var(--radiusLarge);
+		cursor: zoom-in;
+		display: block;
+		margin-top: 1.5rem;
+		overflow: hidden;
+		padding: 0;
+		width: 100%;
+	}
+
+	.city-map:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.city-map :global(svg) {
+		display: block;
+		height: auto;
+		width: 100%;
+	}
+
 	iframe {
 		border: 1px solid var(--colorAccentMedium);
 		margin: 1.5rem auto 0;
@@ -180,6 +244,14 @@ const loganTransit =
 
 	.parking {
 		padding-bottom: 5rem;
+	}
+
+	.lunch-options {
+		--timeline-entry-copy-color: var(--colorCopy);
+		--timeline-image-shadow: 0 0.25rem 0.7rem
+			rgb(from var(--colorBlue5) r g b / 12%);
+
+		container: timeline-entry / inline-size;
 	}
 
 	.explore-list li {

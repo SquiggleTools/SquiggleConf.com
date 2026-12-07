@@ -6,6 +6,7 @@ export type CollageLayout =
 	| "avatar-trio"
 	| "duo"
 	| "feature-five"
+	| "feature-pair"
 	| "trio"
 	| "trio-compact";
 
@@ -39,6 +40,17 @@ export interface PersonCardData {
 	name: string;
 	placeholder?: boolean;
 	qualification: string;
+}
+
+export interface PhotoData {
+	alt: string;
+	image: ImageMetadata;
+}
+
+export interface PhotoHighlightData extends PhotoData {
+	description?: string;
+	title: string;
+	url?: string;
 }
 
 export interface TalkCardData extends PersonCardData {
