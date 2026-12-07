@@ -11,7 +11,7 @@ The displayed SVGs leave the water transparent so the page background shows thro
 | Lunch walk | `svg/squiggleconf-map-lunch-walk.svg` | Walking route from the theater to Quincy Market, with a badge reading "right across the street / ~3 min walk"                                                                                         |
 | City       | `svg/squiggleconf-map-city-site.svg`  | Zoomed out from Cambridge to Winthrop: SquiggleConf, Boston Logan Airport, MIT, Boston Common, Fenway Park, Museum of Fine Arts, TD Garden, BOSTON, BOSTON HARBOR                                     |
 
-```
+```text
 svg/            themeable SVGs for the site (CSS variables; inline them)
 svg/previews/   generated maps with literal dark/light colors (for previews, PNG export)
 png/            generated 3840x2160 renders of every map in dark and light
@@ -51,7 +51,7 @@ An `<img>` can't read those, so it shows the dark-theme fallback colors.
 
 ## Rebuilding
 
-```
+```sh
 ./build.sh        # needs python3 + Pillow, rsvg-convert (librsvg), and the Inter font installed
 ```
 
