@@ -35,19 +35,6 @@ export interface LunchSpotData {
 	url: string;
 }
 
-export interface OverviewDayData {
-	date: string;
-	day: string;
-	events: readonly OverviewEventData[];
-}
-
-export interface OverviewEventData {
-	entryId: TimelineEntryId;
-	location: string;
-	name: string;
-	startHour: number;
-}
-
 export interface PersonCardData {
 	image: ImageMetadata;
 	name: string;
@@ -61,8 +48,9 @@ export interface PhotoData {
 }
 
 export interface PhotoHighlightData extends PhotoData {
-	description: string;
+	description?: string;
 	title: string;
+	url?: string;
 }
 
 export interface TalkCardData extends PersonCardData {

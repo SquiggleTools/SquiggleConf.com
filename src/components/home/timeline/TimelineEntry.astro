@@ -129,9 +129,10 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 		border-radius: var(--radiusLarge);
 		content: "";
 		inset: 0.35rem -0.8rem 0.45rem 0.85rem;
+		max-width: 47rem;
 		pointer-events: none;
 		position: absolute;
-		z-index: 0;
+		z-index: -1;
 	}
 
 	.timeline-content::before {
@@ -175,7 +176,7 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 	}
 
 	.timeline-heading {
-		font-size: var(--fontSizeDisplay);
+		font-size: var(--timeline-heading-size);
 		line-height: 1;
 		margin: 0;
 		transition:
@@ -190,6 +191,12 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 		flex-wrap: wrap;
 		gap: 0.35rem 0.7rem;
 		margin-bottom: 1.1rem;
+	}
+
+	.timeline-heading-line,
+	.timeline-content > :global(.timeline-media),
+	.timeline-content :global(.timeline-copy) {
+		max-width: 44rem;
 	}
 
 	.timeline-subtitle {
@@ -241,6 +248,8 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 			--timeline-image-scale: 1.25;
 			--timeline-image-shadow: var(--timeline-image-shadow-active);
 			--timeline-image-zoom: 1.1;
+
+			z-index: 2;
 		}
 
 		.timeline-content:is(:hover, :focus-within)::before {
@@ -322,6 +331,8 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 			--timeline-image-scale: 1.12;
 			--timeline-image-shadow: var(--timeline-image-shadow-active);
 			--timeline-image-zoom: 1.07;
+
+			z-index: 2;
 		}
 
 		.timeline-content[data-mobile-active]::after {
@@ -393,13 +404,21 @@ const mobileLocationHref = venue && venues[venue].mapUrl;
 		card.addEventListener("pointermove", (event) => {
 			if (!mobileQuery.matches) {
 				const rect = card.getBoundingClientRect();
+				const overlay = getComputedStyle(card, "::after");
+				const scale = rect.width / card.offsetWidth;
+				const left = rect.left + parseFloat(overlay.left) * scale;
+				const top = rect.top + parseFloat(overlay.top) * scale;
 				card.style.setProperty(
 					"--timeline-card-pointer-x",
-					toPercent((event.clientX - rect.left) / rect.width),
+					toPercent(
+						(event.clientX - left) / (parseFloat(overlay.width) * scale),
+					),
 				);
 				card.style.setProperty(
 					"--timeline-card-pointer-y",
-					toPercent((event.clientY - rect.top) / rect.height),
+					toPercent(
+						(event.clientY - top) / (parseFloat(overlay.height) * scale),
+					),
 				);
 			}
 		});

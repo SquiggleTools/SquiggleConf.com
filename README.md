@@ -25,6 +25,10 @@ pnpm dev
 To get the newsletter API running, copy `.env.template` to an `.env` file and fill in the Brevo API key value from our password manager.
 This is not necessary unless you want to work on the newsletter API.
 
+### Maps
+
+The map assets, source data, and regeneration instructions are in [src/assets/maps](src/assets/maps/README.md).
+
 ## Cloudflare Deployment
 
 This project deploys to Cloudflare Workers and does not use GitHub Actions.

@@ -10,4 +10,8 @@ export const cfpOpenDate = "Nov 16th";
 
 export const cfpCloseDate = "Jan 15th";
 
+export const cfpCloseDateIso = "2027-01-15";
+
+export const ctaCountdownStartDateIso = "2026-11-16";
+
 export const cfpResponseDate = "Jan 29th";

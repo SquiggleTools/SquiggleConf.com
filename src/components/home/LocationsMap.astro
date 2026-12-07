@@ -1,0 +1,96 @@
+---
+import locationsMap from "~/assets/maps/svg/squiggleconf-map-locations.svg?raw";
+
+import TimelineCopy from "./timeline/TimelineCopy.astro";
+import TimelineHeading from "./timeline/TimelineHeading.astro";
+import TimelineLink from "./timeline/TimelineLink.astro";
+---
+
+<section aria-labelledby="locations-map-heading" class="locations-map">
+	<TimelineHeading
+		class="locations-map-heading"
+		id="locations-map-heading"
+		level="h2"
+	>
+		Your DevTools Field Trip
+	</TimelineHeading>
+	<TimelineCopy class="locations-map-copy">
+		<p>
+			SquiggleConf takes place right on the Boston harbor at the New England
+			Aquarium. Historic landmarks, lively markets, and great food are all just
+			a short walk away.{" "}
+			<TimelineLink href="/info/travel#boston-area-map">
+				See more about visiting Boston.
+			</TimelineLink>
+		</p>
+	</TimelineCopy>
+	<button
+		aria-label="View larger: map of downtown Boston and the waterfront"
+		class="locations-map-image"
+		data-image-viewer-alt="Map of downtown Boston showing Faneuil Hall Marketplace, Boston Marriott Long Wharf, New England Aquarium, and SquiggleConf at the Simons Theatre."
+		data-image-viewer-svg
+		type="button"
+	>
+		<Fragment set:html={locationsMap} />
+	</button>
+</section>
+
+<style>
+	.locations-map {
+		--timeline-entry-copy-color: var(--colorCopy);
+
+		margin: 0 auto 5rem;
+		max-width: 54rem;
+		padding: 0 1rem;
+		position: relative;
+		z-index: 1;
+	}
+
+	.locations-map :global(.locations-map-heading) {
+		font-size: var(--timeline-heading-size);
+		line-height: 1;
+		margin: 0 0 1.1rem;
+		text-align: center;
+	}
+
+	.locations-map :global(.locations-map-copy) {
+		justify-items: center;
+		margin: 0 auto 1.5rem;
+		text-align: center;
+	}
+
+	.locations-map-image {
+		background: transparent;
+		border: 1px solid var(--timeline-rail-border-color);
+		border-radius: var(--radiusLarge);
+		cursor: zoom-in;
+		display: block;
+		margin: 0 auto;
+		overflow: hidden;
+		padding: 0;
+		width: 75%;
+	}
+
+	.locations-map-image:focus-visible {
+		outline: 2px solid var(--colorAccentMedium);
+		outline-offset: 2px;
+	}
+
+	.locations-map-image :global(svg) {
+		display: block;
+		height: auto;
+		width: 100%;
+	}
+
+	@media not (--widthLarge) {
+		.locations-map-image {
+			width: 100%;
+		}
+	}
+
+	@media (--widthLarge) {
+		.locations-map {
+			margin-bottom: 6rem;
+		}
+	}
+</style>

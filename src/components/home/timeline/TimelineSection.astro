@@ -1,9 +1,15 @@
+---
+import ImageViewer from "./ImageViewer.astro";
+---
+
 <section aria-label="Timeline preview" class="timeline-section" data-theme-lazy>
 	<slot />
+	<ImageViewer />
 </section>
 
 <style>
 	.timeline-section {
+		--timeline-heading-size: clamp(1.8rem, 2.8vw, 2.25rem);
 		--timeline-rail-background: color-mix(
 			in srgb,
 			rgb(from var(--colorWhite) r g b / 42%),

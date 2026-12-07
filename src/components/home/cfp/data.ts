@@ -4,9 +4,10 @@ import kadiKraman from "~/assets/avatars/kadi-kraman.webp";
 import maddyMontaquila from "~/assets/avatars/maddy-montaquila.webp";
 import nickNisi from "~/assets/avatars/nick-nisi.webp";
 import ryanDahl from "~/assets/avatars/ryan-dahl.webp";
+import scottTolinski from "~/assets/avatars/scott-tolinski.webp";
 import thePrimeagen from "~/assets/avatars/theprimeagen.webp";
 import tjDevries from "~/assets/avatars/tj-devries.webp";
-import syntax from "~/assets/logos/syntax.svg";
+import wesBos from "~/assets/avatars/wes-bos.webp";
 
 import type { PersonCardData } from "../types";
 
@@ -16,35 +17,41 @@ export interface CfpPersonData extends PersonCardData {
 
 export const cfpLineup = [
 	{
-		detail: "launch speaker",
 		image: fredKSchott,
 		name: "Fred K. Schott",
 		qualification: "co-creator of Astro",
 	},
 	{
-		detail: "launch speaker",
 		image: kadiKraman,
 		name: "Kadi Kraman",
-		qualification: "engineer at Expo",
+		qualification: "engineer @ Expo",
 	},
 	{
 		image: thePrimeagen,
 		name: "ThePrimeagen",
-		qualification: "live podcast recording",
+		qualification: "video game dev",
 	},
 	{
-		image: syntax,
-		name: "Syntax.fm",
-		qualification: "live podcast recording",
+		image: wesBos,
+		name: "Wes Bos",
+		qualification: "Syntax.fm host",
 	},
 	{
-		detail: "launch speaker",
-		image: nickNisi,
-		name: "Nick Nisi",
-		qualification: "AI Dx at WorkOS",
+		image: scottTolinski,
+		name: "Scott Tolinski",
+		qualification: "Syntax.fm host",
 	},
 	{
-		detail: "fireside chat",
+		image: maddyMontaquila,
+		name: "Maddy Montaquila",
+		qualification: "Aspire product lead",
+	},
+	{
+		image: tjDevries,
+		name: "TJ DeVries",
+		qualification: "Neovim core team",
+	},
+	{
 		image: ryanDahl,
 		name: "Ryan Dahl",
 		qualification: "creator of Node.js and Deno",
@@ -52,18 +59,11 @@ export const cfpLineup = [
 	{
 		image: dillonMulroy,
 		name: "Dillon Mulroy",
-		qualification: "engineer at Anthropic",
+		qualification: "engineer @ Anthropic",
 	},
 	{
-		detail: "MC",
-		image: tjDevries,
-		name: "TJ DeVries",
-		qualification: "neovim core team",
-	},
-	{
-		detail: "MC",
-		image: maddyMontaquila,
-		name: "Maddy Montaquila",
-		qualification: "Aspire product lead",
+		image: nickNisi,
+		name: "Nick Nisi",
+		qualification: "AI DX @ WorkOS",
 	},
 ] satisfies readonly CfpPersonData[];

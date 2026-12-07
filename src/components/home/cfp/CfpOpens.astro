@@ -1,6 +1,7 @@
 ---
 import Bubbles from "~/components/Bubbles.astro";
 import LightRays from "~/components/LightRays.astro";
+import { currentYear } from "~/data/years";
 
 import CfpPerson from "./CfpPerson.astro";
 import { cfpLineup } from "./data";
@@ -15,9 +16,9 @@ import { cfpLineup } from "./data";
 	<Bubbles class="cfp-opens-bubbles" count={42} />
 	<div class="cfp-opens-inner">
 		<h2 class="cfp-opens-label" id="cfp-opens-label">
-			Launch Lineup
+			{currentYear} Launch Lineup
 		</h2>
-		<ul aria-labelledby="cfp-opens-label" class="cfp-opens-people">
+		<ul class="cfp-opens-people">
 			{cfpLineup.map((person) => (
 				<CfpPerson person={person} />
 			))}
@@ -32,9 +33,9 @@ import { cfpLineup } from "./data";
 
 		border-top: 1px solid var(--timeline-rail-border-color);
 		isolation: isolate;
-		margin: -2rem calc(-1 * clamp(0.15rem, 0.5vw, 1rem)) 3rem;
+		margin: -2rem calc(-1 * clamp(0.15rem, 0.5vw, 1rem)) 1.5rem;
 		overflow: clip;
-		padding: 2.75rem 1rem clamp(3.5rem, 7vw, 5.5rem);
+		padding: 2.75rem 1rem clamp(1.75rem, 3.5vw, 2.75rem);
 		position: relative;
 	}
 
@@ -44,7 +45,7 @@ import { cfpLineup } from "./data";
 
 	.cfp-opens-inner {
 		display: grid;
-		gap: clamp(2.5rem, 5vw, 4rem);
+		gap: 1.5rem;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0 auto;
 		max-width: var(--sizeContentAreaWide);
@@ -61,7 +62,7 @@ import { cfpLineup } from "./data";
 		font-weight: var(--fontWeightBold);
 		gap: 0.75rem;
 		letter-spacing: 0.1em;
-		margin: 0 0 calc(-1 * clamp(1rem, 2.5vw, 2rem));
+		margin: 0;
 		text-transform: uppercase;
 	}
 
@@ -71,6 +72,15 @@ import { cfpLineup } from "./data";
 		content: "";
 		flex: 1;
 		height: 1px;
+		transform: scaleX(0.4);
+	}
+
+	.cfp-opens-label::before {
+		transform-origin: right;
+	}
+
+	.cfp-opens-label::after {
+		transform-origin: left;
 	}
 
 	.cfp-opens-people {
@@ -85,10 +95,6 @@ import { cfpLineup } from "./data";
 
 	.cfp-opens-people :global(.cfp-person) {
 		grid-column: span 2;
-	}
-
-	.cfp-opens-people :global(.cfp-person):first-child {
-		grid-column: 2 / span 2;
 	}
 
 	.cfp-opens-people :global(.cfp-person):nth-child(odd) :global(.cfp-avatar) {
@@ -119,10 +125,6 @@ import { cfpLineup } from "./data";
 			gap: 2rem 1rem;
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 			max-width: none;
-		}
-
-		.cfp-opens-people :global(.cfp-person):first-child {
-			grid-column: span 2;
 		}
 	}
 </style>

@@ -1,0 +1,137 @@
+<dialog aria-label="Image preview" class="image-viewer" data-image-viewer>
+	<button class="image-viewer-close" type="button">
+		Close
+	</button>
+	<div class="image-viewer-content"></div>
+</dialog>
+
+<style>
+	.image-viewer {
+		background: transparent;
+		border: 0;
+		color: var(--colorWhite);
+		height: min(94dvh, 60rem);
+		max-height: 94dvh;
+		max-width: 96vw;
+		overflow: visible;
+		padding: 0;
+		width: min(96vw, 90rem);
+	}
+
+	.image-viewer::backdrop {
+		background: rgb(from var(--colorBlue5) r g b / 85%);
+	}
+
+	.image-viewer-close {
+		background: rgb(from var(--colorBlue5) r g b / 85%);
+		border: 1px solid var(--colorBlue1);
+		border-radius: var(--radiusMedium);
+		color: var(--colorWhite);
+		cursor: pointer;
+		padding: 0.5rem 0.8rem;
+		position: absolute;
+		right: 0;
+		top: 0;
+		z-index: 1;
+	}
+
+	.image-viewer-close:focus-visible {
+		outline: 2px solid var(--colorBlue2);
+		outline-offset: 2px;
+	}
+
+	.image-viewer-content {
+		display: grid;
+		height: 100%;
+		place-items: center;
+	}
+
+	.image-viewer-content :global(img),
+	.image-viewer-content :global(svg) {
+		border-radius: var(--radiusLarge);
+		display: block;
+		height: auto;
+		max-height: 100%;
+		max-width: 100%;
+		object-fit: contain;
+		width: auto;
+	}
+
+	.image-viewer-content :global(svg) {
+		width: 100%;
+	}
+
+	:global(html:has(.image-viewer[open])) {
+		overflow: hidden;
+	}
+</style>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>(
+		"[data-image-viewer]",
+	);
+	const content = viewer?.querySelector<HTMLElement>(".image-viewer-content");
+
+	if (viewer && content) {
+		document.addEventListener("click", (event) => {
+			if (!(event.target instanceof Element)) {
+				return;
+			}
+
+			const trigger = event.target.closest<HTMLButtonElement>(
+				"[data-image-viewer-src], [data-image-viewer-svg]",
+			);
+			if (!trigger) {
+				return;
+			}
+
+			if (trigger.dataset.imageViewerSrc) {
+				const image = document.createElement("img");
+				image.alt = trigger.dataset.imageViewerAlt ?? "";
+				image.src = trigger.dataset.imageViewerSrc;
+				content.replaceChildren(image);
+			} else {
+				const svg = trigger.querySelector("svg")?.cloneNode(true);
+				if (!(svg instanceof SVGSVGElement)) {
+					throw new Error("Image viewer trigger is missing its SVG");
+				}
+				const ids = new Set(
+					[...svg.querySelectorAll("[id]")].map((element) => element.id),
+				);
+				for (const element of svg.querySelectorAll("*")) {
+					for (const name of element.getAttributeNames()) {
+						const value = element.getAttribute(name);
+						if (value === null) {
+							continue;
+						}
+						const updated = value
+							.replace(/url\(#([^)]+)\)/g, (match, id: string) =>
+								ids.has(id) ? `url(#viewer-${id})` : match,
+							)
+							.replace(/^#(.+)$/, (match, id: string) =>
+								ids.has(id) ? `#viewer-${id}` : match,
+							);
+						element.setAttribute(name, updated);
+					}
+					if (element.id && ids.has(element.id)) {
+						element.id = `viewer-${element.id}`;
+					}
+				}
+				svg.setAttribute("aria-label", trigger.dataset.imageViewerAlt ?? "");
+				content.replaceChildren(svg);
+			}
+
+			viewer.showModal();
+			viewer.dispatchEvent(new Event("image-viewer-open"));
+		});
+
+		viewer.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				viewer.close();
+			}
+		});
+		viewer.addEventListener("click", () => viewer.close());
+		viewer.addEventListener("close", () => content.replaceChildren());
+	}
+</script>

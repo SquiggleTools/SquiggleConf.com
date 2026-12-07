@@ -1,7 +1,7 @@
 ---
 import Button from "~/components/Button.astro";
 import FadedPanel from "~/components/FadedPanel.astro";
-import { cfpCloseDate } from "~/data/event";
+import { cfpCloseDate, cfpCloseDateIso } from "~/data/event";
 import { links } from "~/data/links";
 import { currentYear } from "~/data/years";
 
@@ -18,19 +18,42 @@ import TimelineHeading from "../timeline/TimelineHeading.astro";
 			id="cfp-apply-heading"
 			level="h2"
 		>
-			CFP Open Until{" "}
+			Open Until{" "}
 			<span class="cfp-apply-date">
 				{cfpCloseDate}, {currentYear}
 			</span>
 		</TimelineHeading>
+		<div
+			aria-label="Time remaining until the CFP closes"
+			class="cfp-countdown"
+			data-cfp-countdown
+			data-end={cfpCloseDateIso}
+			hidden
+			role="timer"
+		>
+			{[
+				{ label: "Days", short: "Days" },
+				{ label: "Hours", short: "Hrs" },
+				{ label: "Minutes", short: "Min" },
+				{ label: "Seconds", short: "Sec" },
+			].map((unit) => (
+				<div class="cfp-countdown-unit">
+					<span class="cfp-countdown-value" data-cfp-value>
+						00
+					</span>
+					<abbr class="cfp-countdown-label" title={unit.label}>
+						{unit.short}
+					</abbr>
+				</div>
+			))}
+		</div>
 		<Button
 			as="a"
 			class="cfp-apply-button"
 			href={links.cfp}
-			size="large"
 			variant="emphasized"
 		>
-			Apply to the CFP
+			Apply to Speak
 		</Button>
 	</FadedPanel>
 </section>
@@ -39,14 +62,14 @@ import TimelineHeading from "../timeline/TimelineHeading.astro";
 	.cfp-apply {
 		margin: 0 auto 4rem;
 		max-width: var(--sizeContentAreaWide);
-		padding: 0 1rem;
+		padding: 0 0.35rem;
 		position: relative;
 		z-index: 1;
 	}
 
 	.cfp-apply :global(.cfp-apply-panel) {
 		display: grid;
-		gap: 0.25rem;
+		gap: 1.5rem;
 		justify-items: center;
 		padding-block: clamp(2rem, 5vw, 3rem);
 		text-align: center;
@@ -77,7 +100,7 @@ import TimelineHeading from "../timeline/TimelineHeading.astro";
 	}
 
 	.cfp-apply-heading {
-		font-size: min(clamp(2rem, 5vw, 3.75rem), 11vw);
+		font-size: min(clamp(1.5rem, 3vw, 2.5rem), 9vw);
 		font-style: italic;
 		line-height: 1.05;
 		margin: 0;
@@ -93,7 +116,75 @@ import TimelineHeading from "../timeline/TimelineHeading.astro";
 		white-space: nowrap;
 	}
 
-	.cfp-apply :global(.cfp-apply-button) {
-		margin-top: 1.5rem;
+	.cfp-countdown:not([hidden]) {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: 24rem;
+		width: 100%;
+	}
+
+	.cfp-countdown-unit {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0 0.15rem;
+	}
+
+	.cfp-countdown-unit + .cfp-countdown-unit {
+		border-left: 1px solid
+			color-mix(in srgb, var(--colorAccentMedium) 30%, transparent);
+	}
+
+	.cfp-countdown-value {
+		color: var(--colorAccentMedium);
+		font-size: clamp(1.3rem, 3vw, 1.8rem);
+		font-variant-numeric: tabular-nums;
+		font-weight: var(--fontWeightSemibold);
+		line-height: 1;
+	}
+
+	.cfp-countdown-label {
+		color: var(--colorMuted);
+		font-size: clamp(0.65rem, 2.5vw, var(--fontSizeCaption));
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	@media (--widthLarge) {
+		.cfp-apply {
+			/* Match the centered panel's left edge to the timeline rail. */
+			max-width: calc(var(--sizeContentAreaWide) * 0.7 + 0.3rem);
+			padding-inline: 0;
+			width: calc(70% + 0.3rem);
+		}
 	}
 </style>
+
+<script>
+	for (const countdown of document.querySelectorAll<HTMLElement>(
+		"[data-cfp-countdown]",
+	)) {
+		const end = Date.parse(`${countdown.dataset.end}T00:00:00`);
+		const values = countdown.querySelectorAll<HTMLElement>("[data-cfp-value]");
+		if (!Number.isFinite(end) || values.length !== 4) {
+			throw new Error("Invalid CFP countdown configuration");
+		}
+
+		const update = () => {
+			let remaining = Math.max(0, Math.ceil((end - Date.now()) / 1_000));
+			const days = Math.floor(remaining / 86_400);
+			remaining %= 86_400;
+			const hours = Math.floor(remaining / 3_600);
+			remaining %= 3_600;
+			const minutes = Math.floor(remaining / 60);
+			const seconds = remaining % 60;
+
+			[days, hours, minutes, seconds].forEach((value, index) => {
+				values[index].textContent = String(value).padStart(2, "0");
+			});
+			countdown.hidden = false;
+		};
+
+		update();
+		setInterval(update, 1_000);
+	}
+</script>

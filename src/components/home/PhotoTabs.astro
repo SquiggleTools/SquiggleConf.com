@@ -5,6 +5,7 @@ import type { PhotoHighlightData } from "~/components/home/types";
 
 import TimelineCopy from "./timeline/TimelineCopy.astro";
 import TimelineImage from "./timeline/TimelineImage.astro";
+import TimelineLink from "./timeline/TimelineLink.astro";
 
 interface Props {
 	ariaLabel: string;
@@ -35,6 +36,7 @@ const { ariaLabel, highlights, id } = Astro.props;
 				type="button"
 			>
 				<Image alt="" sizes="8rem" src={highlight.image} widths={[160, 320]} />
+				<span class="photo-tabs-label">{highlight.title}</span>
 			</button>
 		))}
 	</div>
@@ -47,16 +49,22 @@ const { ariaLabel, highlights, id } = Astro.props;
 			id={`${id}-panel-${index}`}
 			role="tabpanel"
 		>
-			<TimelineImage class="photo-tabs-image" radius="var(--radiusLarge)">
-				<Image
-					alt={highlight.alt}
-					sizes="(min-width: 48rem) 36rem, 75vw"
-					src={highlight.image}
-					widths={[480, 800, 1200, 1600]}
-				/>
-			</TimelineImage>
+			<TimelineImage
+				alt={highlight.alt}
+				class="photo-tabs-image"
+				radius="var(--radiusLarge)"
+				size={480}
+				src={highlight.image}
+			/>
 			<TimelineCopy heading={highlight.title}>
-				<p>{highlight.description}</p>
+				{highlight.description && <p>{highlight.description}</p>}
+				{highlight.url && (
+					<p>
+						<TimelineLink href={highlight.url}>
+							View restaurant details
+						</TimelineLink>
+					</p>
+				)}
 			</TimelineCopy>
 		</div>
 	))}
@@ -71,7 +79,8 @@ const { ariaLabel, highlights, id } = Astro.props;
 		display: grid;
 		grid-template-columns: calc(25% - var(--photo-tabs-gap)) minmax(0, 1fr);
 		margin: 0.85rem 0;
-		max-width: 48rem;
+		max-width: 38.4rem;
+		width: 80%;
 	}
 
 	.photo-tabs-list {
@@ -82,26 +91,19 @@ const { ariaLabel, highlights, id } = Astro.props;
 	.photo-tabs-tab {
 		appearance: none;
 		aspect-ratio: 3 / 2;
-		background: var(--colorWhite);
-		border: var(--sizeImageBorder) solid var(--colorImageBorder);
+		background: var(--colorBlue5);
+		border: var(--sizeImageBorder) solid transparent;
 		border-radius: var(--radiusMedium);
 		cursor: pointer;
 		margin: 0;
-		opacity: 0.65;
 		overflow: hidden;
 		padding: 0;
-		transition:
-			border-color var(--transitionNormal),
-			opacity var(--transitionNormal);
-	}
-
-	.photo-tabs-tab:hover,
-	.photo-tabs-tab[aria-selected="true"] {
-		opacity: 1;
+		position: relative;
+		transition: border-color var(--transitionNormal);
 	}
 
 	.photo-tabs-tab[aria-selected="true"] {
-		border-color: var(--colorAccentMedium);
+		border-color: var(--colorWhite);
 	}
 
 	.photo-tabs-tab:focus-visible {
@@ -113,7 +115,34 @@ const { ariaLabel, highlights, id } = Astro.props;
 		display: block;
 		height: 100%;
 		object-fit: cover;
+		opacity: 0.65;
+		transition: opacity var(--transitionNormal);
 		width: 100%;
+	}
+
+	.photo-tabs-tab[aria-selected="true"] img {
+		opacity: 1;
+	}
+
+	.photo-tabs-label {
+		backdrop-filter: blur(0.35rem);
+		background: rgb(from var(--colorBlue5) r g b / 70%);
+		color: var(--colorWhite);
+		font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+		font-weight: var(--fontWeightMedium);
+		left: 0;
+		line-height: 1.15;
+		opacity: 0.8;
+		padding: 0.3rem 0.2rem;
+		position: absolute;
+		right: 0;
+		text-align: center;
+		top: 0;
+	}
+
+	.photo-tabs-tab[aria-selected="true"] .photo-tabs-label {
+		font-weight: var(--fontWeightBold);
+		opacity: 1;
 	}
 
 	.photo-tabs-panel {
@@ -130,11 +159,29 @@ const { ariaLabel, highlights, id } = Astro.props;
 		aspect-ratio: 3 / 2;
 	}
 
-	.photo-tabs-image img {
-		display: block;
-		height: 100%;
-		object-fit: cover;
-		width: 100%;
+	@container timeline-entry (width < 38rem) {
+		.photo-tabs {
+			width: 100%;
+		}
+	}
+
+	@container timeline-entry (width < 25rem) {
+		.photo-tabs {
+			gap: var(--photo-tabs-gap);
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.photo-tabs-list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.photo-tabs-list:has(.photo-tabs-tab:nth-child(4)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.photo-tabs-tab {
+			aspect-ratio: 1 / 1;
+		}
 	}
 
 	@keyframes photo-tabs-show {
@@ -154,6 +201,21 @@ const { ariaLabel, highlights, id } = Astro.props;
 		const panels = [
 			...container.querySelectorAll<HTMLElement>("[data-photo-tab-panel]"),
 		];
+		const list = container.querySelector<HTMLElement>('[role="tablist"]');
+
+		if (list && tabs.length > 1) {
+			const updateOrientation = () => {
+				const horizontal =
+					tabs[0].getBoundingClientRect().top ===
+					tabs[1].getBoundingClientRect().top;
+				list.setAttribute(
+					"aria-orientation",
+					horizontal ? "horizontal" : "vertical",
+				);
+			};
+			updateOrientation();
+			new ResizeObserver(updateOrientation).observe(container);
+		}
 
 		const select = (index: number, focus: boolean) => {
 			for (const [tabIndex, tab] of tabs.entries()) {
@@ -172,6 +234,12 @@ const { ariaLabel, highlights, id } = Astro.props;
 		};
 
 		for (const [index, tab] of tabs.entries()) {
+			tab.addEventListener("pointerenter", (event) => {
+				if (event.pointerType === "mouse") {
+					select(index, false);
+				}
+			});
+
 			tab.addEventListener("click", () => {
 				select(index, false);
 			});
